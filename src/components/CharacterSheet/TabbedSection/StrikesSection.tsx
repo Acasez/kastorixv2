@@ -48,6 +48,10 @@ export default function StrikesSection() {
                 weapon={weapon}
                 onReplaceWeapon={openWeaponModal}
                 onRemoveWeapon={onRemoveWeapon}
+                fixedProficiency={
+                  character.weaponProficiencies[weapon.weaponGroup] ??
+                  "Untrained"
+                }
               />
             ))}
         </div>

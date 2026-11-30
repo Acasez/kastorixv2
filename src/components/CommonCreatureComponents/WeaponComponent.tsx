@@ -1,5 +1,6 @@
 import { getProficiency } from "../../constants/Proficiency";
 import type { ProficiencyTierName } from "../../constants/Proficiency";
+import { profColors } from "../../constants/TailwindColors";
 import { useCharacterStore } from "../../stores/useCharacterStore";
 import type { Weapon } from "../../types/Weapons";
 import type { StatKey } from "../../types/StatKey";
@@ -166,7 +167,9 @@ export default function WeaponComponent({
               onProficiencyChange={onProficiencyChange}
             />
           ) : fixedProficiency ? (
-            <span className="rounded bg-slate-600 px-1.5 py-0.5 text-xs text-white">
+            <span
+              className={`rounded px-1.5 py-0.5 text-xs text-text-black ${profColors[fixedProficiency]}`}
+            >
               {fixedProficiency}
             </span>
           ) : (
