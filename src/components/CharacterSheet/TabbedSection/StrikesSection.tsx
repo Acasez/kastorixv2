@@ -3,6 +3,8 @@ import WeaponComponent from "../../CommonCreatureComponents/WeaponComponent";
 import weapons from "../../../data/weapons";
 import { useWeaponModal } from "../../../hooks/useModalActions";
 import AddButton from "./AddButton";
+import ProficiencyMarker from "../../CommonCreatureComponents/ProficiencyMarker";
+import { WEAPON_GROUPS } from "../../../constants/Weapons";
 
 export default function StrikesSection() {
   const { character, updateCharacter } = useCharacter();
@@ -15,11 +17,22 @@ export default function StrikesSection() {
   };
   return (
     <div className="p-4 text-white">
-      <div className="flex flex-row gap-4">
-        <h2 className="text-xl mb-2">Weapons and Strikes</h2>
-        <AddButton onClick={() => openWeaponModal()} />
+      <div className="flex flex-wrap gap-3  bg-bg-obsidian p-2 rounded-2xl">
+        {WEAPON_GROUPS.map((weaponGroup) => (
+          <div className="flex flex-row gap-2 border-aquamarine border-dashed border">
+            <p className="text-center">{weaponGroup}</p>
+            <ProficiencyMarker
+              skillName={weaponGroup}
+              defaultTier="Untrained"
+            />
+          </div>
+        ))}
       </div>
 
+      <div className="flex flex-row gap-4">
+        <h2 className="text-xl mb-2">Add Weapon</h2>
+        <AddButton onClick={() => openWeaponModal()} />
+      </div>
       <div className="flex justify-between items-center mb-4">
         <div className="flex flex-col gap-2 mt-3">
           {weapons

@@ -29,7 +29,7 @@ export default function TabbedSection() {
   const tabs: { label: string; key: TabKey }[] = [
     { label: "Spells", key: "Spells" },
     { label: "Techniques", key: "Techniques" },
-    { label: "Strikes", key: "Strikes" },
+    { label: "Weapons", key: "Strikes" },
     { label: "Actions", key: "Actions" },
     { label: "Inventory", key: "Inventory" },
     ...(hasGadgetAccess ? [{ label: "Gadgets", key: "Gadgets" as const }] : []),
@@ -53,7 +53,7 @@ export default function TabbedSection() {
   };
 
   return (
-    <div className="flex flex-col bg-gray-700 border-x-2 rounded-lg max-w-375">
+    <div className="flex flex-col bg-gray-700 border-x-2 rounded-lg max-w-340">
       {/* Tab Headers */}
       <div className="flex flex-row m-1 gap-5 border-b-3 border-striking">
         {tabs.map((tab) => (
