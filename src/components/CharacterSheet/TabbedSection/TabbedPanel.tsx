@@ -1,6 +1,6 @@
 import { useState } from "react";
 import SpellsSection from "./SpellsSection";
-import StrikesSection from "./StrikesSection";
+import StrikesSection from "./WeaponsSection";
 import ActionsSection from "./ActionsSection";
 import InventorySection from "./InventorySection";
 import GadgetSection from "./GadgetSection";

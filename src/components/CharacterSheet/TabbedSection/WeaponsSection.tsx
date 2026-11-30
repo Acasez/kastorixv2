@@ -3,8 +3,7 @@ import WeaponComponent from "../../CommonCreatureComponents/WeaponComponent";
 import weapons from "../../../data/weapons";
 import { useWeaponModal } from "../../../hooks/useModalActions";
 import AddButton from "./AddButton";
-import ProficiencyMarker from "../../CommonCreatureComponents/ProficiencyMarker";
-import { WEAPON_GROUPS } from "../../../constants/Weapons";
+import WeaponProficiencyTab from "../../CommonCreatureComponents/WeaponProficiencyTab";
 
 export default function StrikesSection() {
   const { character, updateCharacter } = useCharacter();
@@ -17,22 +16,7 @@ export default function StrikesSection() {
   };
   return (
     <div className="p-4 text-white">
-      <div className=" bg-bg-obsidian p-2 rounded-2xl mb-3">
-        <h1 className="block text-center text-2xl mb-3 underline">
-          Weapon Groups
-        </h1>
-        <div className="flex flex-wrap gap-3 m-2">
-          {WEAPON_GROUPS.map((weaponGroup) => (
-            <div className="flex flex-row gap-2 border-aquamarine border rounded-md px-1 py-0.5">
-              <p className="text-center">{weaponGroup}</p>
-              <ProficiencyMarker
-                skillName={weaponGroup}
-                category="WeaponGroups"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      <WeaponProficiencyTab />
 
       <div className="flex flex-row justify-between">
         <div className="flex justify-between items-center mb-4">

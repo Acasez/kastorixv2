@@ -1,0 +1,23 @@
+import { WEAPON_GROUPS } from "../../constants/Weapons";
+import ProficiencyMarker from "./ProficiencyMarker";
+
+export default function WeaponProficiencyTab() {
+  return (
+    <div className=" bg-bg-obsidian p-2 rounded-2xl mb-3">
+      <h1 className="block text-center text-2xl mb-3 underline">
+        Weapon Groups
+      </h1>
+      <div className="flex flex-wrap gap-3 m-2">
+        {WEAPON_GROUPS.map((weaponGroup) => (
+          <div className="flex flex-row gap-2 border-aquamarine border rounded-md px-1 py-0.5">
+            <p className="text-center">{weaponGroup}</p>
+            <ProficiencyMarker
+              skillName={weaponGroup}
+              category="WeaponGroups"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
