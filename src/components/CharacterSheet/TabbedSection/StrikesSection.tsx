@@ -23,7 +23,7 @@ export default function StrikesSection() {
         </h1>
         <div className="flex flex-wrap gap-3 m-2">
           {WEAPON_GROUPS.map((weaponGroup) => (
-            <div className="flex flex-row gap-2 border-aquamarine border rounded-md">
+            <div className="flex flex-row gap-2 border-aquamarine border rounded-md px-1 py-0.5">
               <p className="text-center">{weaponGroup}</p>
               <ProficiencyMarker
                 skillName={weaponGroup}
