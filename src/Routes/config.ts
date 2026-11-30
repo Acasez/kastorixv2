@@ -69,3 +69,6 @@ export const routes: RouteNode[] = [
     createHeader: true,
   },
 ];
+
+/** Flat list for your <Routes> setup */
+export const flatRoutes: RoutableRoute[] = flattenRoutes(routes);

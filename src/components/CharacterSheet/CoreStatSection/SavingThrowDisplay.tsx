@@ -38,7 +38,7 @@ export default function SavingThrowDisplay() {
               <span className="text-aquamarine font-semibold">
                 {save.name} ({save.stat}):
               </span>
-              <ProficiencyMarker skillName={save.name} category="saves" />
+              <ProficiencyMarker skillName={save.name} category="Saves" />
               <Tooltip
                 align="center"
                 content={`${save.stat} ${bonus} + ${tier.fullName} ${tier.bonus}${save.name === "Reflex" ? ` + ${character.armor} ${heavyArmorPenalty}` : ""}`}

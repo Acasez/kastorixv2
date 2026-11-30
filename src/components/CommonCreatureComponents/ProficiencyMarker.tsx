@@ -4,10 +4,11 @@ import {
   getProficiency,
   type ProficiencyTierName,
 } from "../../constants/Proficiency";
+import type { ProficiencyCategories } from "../../types/Proficiency";
 
 type ProficiencyMarkerProps = {
   skillName: string;
-  category?: "skills" | "saves";
+  category?: ProficiencyCategories;
   defaultTier?: ProficiencyTierName;
   proficiency?: ProficiencyTierName;
   onProficiencyChange?: (tier: ProficiencyTierName) => void;
@@ -28,7 +29,7 @@ function cycle(
 
 export default function ProficiencyMarker({
   skillName,
-  category = "skills",
+  category = "Skills",
   defaultTier = "Untrained",
   proficiency,
   onProficiencyChange,
@@ -43,9 +44,11 @@ export default function ProficiencyMarker({
 
   const currentTierName: ProficiencyTierName =
     proficiency ??
-    (category === "saves"
+    (category === "Saves"
       ? character.saveProficiencies[skillName]
-      : character.skillProficiencies[skillName]) ??
+      : category === "WeaponGroups"
+        ? character.weaponProficiencies[skillName]
+        : character.skillProficiencies[skillName]) ??
     defaultTier;
   const currentTier = getProficiency(currentTierName);
 
@@ -57,11 +60,11 @@ export default function ProficiencyMarker({
     }
 
     const proficiencies =
-      category === "saves"
+      category === "Saves"
         ? character.saveProficiencies
         : character.skillProficiencies;
     updateCharacter({
-      [category === "skills" ? "skillProficiencies" : "saveProficiencies"]: {
+      [category === "Skills" ? "skillProficiencies" : "saveProficiencies"]: {
         ...proficiencies,
         [skillName]: nextTier,
       },

@@ -27,7 +27,7 @@ export default function StrikesSection() {
               <p className="text-center">{weaponGroup}</p>
               <ProficiencyMarker
                 skillName={weaponGroup}
-                defaultTier="Untrained"
+                category="WeaponGroups"
               />
             </div>
           ))}

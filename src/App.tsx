@@ -1,12 +1,11 @@
 // App.tsx
-import { Routes, Route, useLocation } from "react-router-dom";
-import { Suspense, useEffect } from "react";
-import { routes } from "./routes/config.ts";
 import Header from "./components/PageStructure/Header.tsx";
 import Footer from "./components/PageStructure/Footer.tsx";
 import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
 import { HelmetProvider } from "react-helmet-async";
 import { ModalProvider } from "./components/ModalViews/ModalProvider.tsx";
+import AppRouter from "./components/PageStructure/AppRouter.tsx";
+import { Suspense } from "react";
 
 function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   return (
@@ -23,25 +22,17 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   );
 }
 
+// App.tsx
+
 export default function App() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0); // Scroll to top on route change
-  }, [pathname]);
-
   return (
     <>
       <ModalProvider />
+      <Header />
       <HelmetProvider>
         <ErrorBoundary FallbackComponent={ErrorFallback}>
-          <Header />
           <Suspense fallback={<div>Loading...</div>}>
-            <Routes>
-              {routes.map(({ path, component: Component }) => (
-                <Route key={path} path={path} element={<Component />} />
-              ))}
-            </Routes>
+            <AppRouter />
           </Suspense>
           <Footer />
         </ErrorBoundary>
