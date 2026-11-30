@@ -55,6 +55,13 @@ export default function ModalWrapper({
     <ChoiceModalFrame title={request.title} closeModal={closeModal}>
       <ChoiceModal
         items={choiceData[request.type as keyof typeof choiceData] || []}
+        weaponProficiencies={
+          request.type === "weapon"
+            ? request.owner === "golem"
+              ? character.golem?.weaponProficiencies
+              : character.weaponProficiencies
+            : undefined
+        }
         confirmLabel={request.title}
         initialValue={currentValue}
         initialChoice={

@@ -1,9 +1,12 @@
 import type { SetStateAction } from "react";
 import type { ChoiceItem } from "./ChoiceItem";
 import ActionIcon from "../Actions/ActionIcon";
+import { profColors } from "../../constants/TailwindColors";
+import type { ProficiencyTierName } from "../../constants/Proficiency";
 
 interface ModalItemButtonProps {
   item: ChoiceItem;
+  weaponProficiencies?: Record<string, ProficiencyTierName>;
   isDisabled: (item: ChoiceItem) => boolean;
   selectedName: string;
   setSelectedName: (value: SetStateAction<string>) => void;
@@ -14,6 +17,7 @@ interface ModalItemButtonProps {
 
 export default function ModalItemButton({
   item,
+  weaponProficiencies,
   isDisabled,
   selectedName,
   setSelectedName,
@@ -21,6 +25,10 @@ export default function ModalItemButton({
   initialValue,
   initialChoice,
 }: ModalItemButtonProps) {
+  const weaponProficiency = item.weaponGroup
+    ? (weaponProficiencies?.[item.weaponGroup] ?? "Untrained")
+    : undefined;
+
   return (
     <button
       type="button"
@@ -46,6 +54,13 @@ export default function ModalItemButton({
           <ActionIcon key={`${item.name}-action-${index}`} icon={icon} />
         ))}
         {item.level !== undefined && ` [${item.level}]`}
+        {weaponProficiency && weaponProficiency != "Untrained" && (
+          <span
+            className={`rounded px-1.5 py-0.5 text-xs text-text-black ${profColors[weaponProficiency]}`}
+          >
+            {weaponProficiency}
+          </span>
+        )}
       </span>
     </button>
   );

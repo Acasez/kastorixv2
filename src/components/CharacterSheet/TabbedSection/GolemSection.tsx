@@ -34,7 +34,7 @@ interface GolemPanelProps {
 
 function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
   const { character, updateCharacter } = useCharacter();
-  const { openWeaponModal } = useWeaponModal();
+  const { openWeaponModal } = useWeaponModal("golem");
 
   const onRemoveWeapon = (weapon: string) => {
     updateCharacter({

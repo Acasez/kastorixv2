@@ -5,9 +5,11 @@ import DropDownMenu from "../DropDownMenu";
 import ModalItemButton from "./ModalItemButton";
 import type { UnlockableItem } from "../../utils/selectionUtils";
 import type { ChoiceItem } from "./ChoiceItem";
+import type { ProficiencyTierName } from "../../constants/Proficiency";
 
 interface ChoiceModalProps {
   items: ChoiceItem[];
+  weaponProficiencies?: Record<string, ProficiencyTierName>;
   confirmLabel: string;
   initialValue: string | null;
   initialChoice?: string | null;
@@ -57,6 +59,7 @@ function getFilterValues(value: unknown): string[] {
 
 export default function ChoiceModal({
   items,
+  weaponProficiencies,
   confirmLabel,
   initialValue,
   initialChoice = null,
@@ -128,6 +131,7 @@ export default function ChoiceModal({
             <ModalItemButton
               key={item.name + " ModalItem"}
               item={item}
+              weaponProficiencies={weaponProficiencies}
               isDisabled={isDisabled}
               selectedName={selectedName}
               setSelectedName={setSelectedName}
