@@ -6,6 +6,10 @@ import TrackBar from "../../CommonCreatureComponents/TrackBar";
 import type { Golem, Track } from "../../../stores/useCharacterStore";
 import type { GolemModel } from "../../../types/Golems";
 import WeaponProficiencyTab from "../../CommonCreatureComponents/WeaponProficiencyTab";
+import AddButton from "./AddButton";
+import { useWeaponModal } from "../../../hooks/useModalActions";
+import WeaponComponent from "../../CommonCreatureComponents/WeaponComponent";
+import weapons from "../../../data/weapons";
 
 export default function GolemSection() {
   const { character } = useCharacter();
@@ -30,6 +34,13 @@ interface GolemPanelProps {
 
 function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
   const { character, updateCharacter } = useCharacter();
+  const { openWeaponModal } = useWeaponModal();
+
+  const onRemoveWeapon = (weapon: string) => {
+    updateCharacter({
+      weapons: character.weapons.filter((name) => name !== weapon),
+    });
+  };
   const golem = character.golem ?? initialGolem;
 
   const selectedUpgrades = golemUpgrades.filter((upgrade) =>
@@ -148,8 +159,31 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
         </section>
 
         <section>
-          <div className="mb-2 flex items-center gap-3">
+          <div className="mb-2 flex items-center justify-between">
             <h2 className="text-lg font-semibold">Strikes & Attacks</h2>
+            <div className="flex flex-row gap-4 bg-bg-obsidian w-50 h-15 p-2 rounded-xl text-center">
+              <h2 className="text-xl mb-2">Add Weapon</h2>
+              <AddButton onClick={() => openWeaponModal()} />
+            </div>
+          </div>
+          <div className="flex justify-between items-center mb-4">
+            <div className="flex flex-col gap-2 mt-3">
+              {weapons
+                .filter((weapon) => character.weapons.includes(weapon.name))
+                .map((weapon) => (
+                  <WeaponComponent
+                    key={weapon.name}
+                    weapon={weapon}
+                    creatureStats={golem.baseStats}
+                    onReplaceWeapon={openWeaponModal}
+                    onRemoveWeapon={onRemoveWeapon}
+                    fixedProficiency={
+                      golem.weaponProficiencies[weapon.weaponGroup] ??
+                      "Untrained"
+                    }
+                  />
+                ))}
+            </div>
           </div>
         </section>
       </div>
