@@ -1,11 +1,17 @@
 import { WEAPON_GROUPS } from "../../constants/Weapons";
 import ProficiencyMarker from "./ProficiencyMarker";
 
-export default function WeaponProficiencyTab() {
+interface WeaponProficiencyTabProps {
+  golem?: boolean;
+}
+
+export default function WeaponProficiencyTab({
+  golem,
+}: WeaponProficiencyTabProps) {
   return (
     <div className=" bg-bg-obsidian p-2 rounded-2xl mb-3">
       <h1 className="block text-center text-2xl mb-3 underline">
-        Weapon Groups
+        Weapon Groups {golem}
       </h1>
       <div className="flex flex-wrap gap-3 m-2">
         {WEAPON_GROUPS.map((weaponGroup) => (

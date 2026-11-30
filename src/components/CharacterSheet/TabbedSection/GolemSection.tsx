@@ -5,6 +5,7 @@ import golemUpgrades from "../../../data/golemUpgrades";
 import TrackBar from "../../CommonCreatureComponents/TrackBar";
 import type { Golem, Track } from "../../../stores/useCharacterStore";
 import type { GolemModel } from "../../../types/Golems";
+import WeaponProficiencyTab from "../../CommonCreatureComponents/WeaponProficiencyTab";
 
 export default function GolemSection() {
   const { character } = useCharacter();
@@ -119,6 +120,8 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
           ))}
         </dl>
       </section>
+
+      <WeaponProficiencyTab golem={true} />
 
       <div className="grid gap-6 md:grid-cols-2">
         <section>
