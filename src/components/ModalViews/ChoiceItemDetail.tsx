@@ -3,6 +3,8 @@ import ActionBox from "../Actions/ActionBox";
 import type { ChoiceItem } from "./ChoiceItem";
 import ActionIcon from "../Actions/ActionIcon";
 import type { UnlockableItem } from "../../utils/selectionUtils";
+import { traitsByName } from "../../data/traits";
+import TraitComponent from "../CommonCreatureComponents/TraitComponent";
 
 interface ChoiceItemDetailProps {
   selectedItem: ChoiceItem | undefined;
@@ -29,7 +31,7 @@ export default function ChoiceItemDetail({
     selectedItem?.techniques?.map((t) => t.name) ?? [];
   return (
     <>
-      <div className="border-amber-200 border-2 p-3 flex-1 overflow-hidden  text-text-black">
+      <div className="border-amber-200 border-2 p-3 flex-1 overflow-hidden text-text-black bg-gray-50">
         {selectedItem ? (
           <div className="flex flex-col h-full">
             <div className="flex items-center gap-2">
@@ -46,6 +48,41 @@ export default function ChoiceItemDetail({
                 selectedItem.details.map((detail) => {
                   const [firstLine, ...remainingLines] =
                     detail.valueKey.split("\n");
+                  if (detail.label === "Traits") {
+                    return (
+                      <div key={detail.label} className="mb-1">
+                        <span className="font-bold">{detail.label}:</span>{" "}
+                        <span className="inline-flex flex-wrap items-center gap-1">
+                          {detail.valueKey
+                            .split(",")
+                            .map((traitName) => traitName.trim())
+                            .map((traitValue, index) => {
+                              const match = traitValue.match(
+                                /^(.*?)\s*\(([^()]*)\)$/,
+                              );
+                              const name = match?.[1].trim() ?? traitValue;
+                              const trait = traitsByName[name];
+
+                              return trait ? (
+                                <TraitComponent
+                                  key={`${traitValue}-${index}`}
+                                  trait={
+                                    match
+                                      ? { ...trait, parameter: match[2] }
+                                      : trait
+                                  }
+                                />
+                              ) : (
+                                <span key={`${traitValue}-${index}`}>
+                                  {traitValue}
+                                </span>
+                              );
+                            })}
+                        </span>
+                      </div>
+                    );
+                  }
+
                   return (
                     <p key={detail.label} className="whitespace-pre-line">
                       {detail.flavor ? (
