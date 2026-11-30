@@ -4,7 +4,22 @@ import {
   getProficiency,
   type ProficiencyTierName,
 } from "../../constants/Proficiency";
+import type { Character } from "../../stores/useCharacterStore";
 import type { ProficiencyCategories } from "../../types/Proficiency";
+
+type ProficiencyProperty = keyof Pick<
+  Character,
+  "skillProficiencies" | "saveProficiencies" | "weaponProficiencies"
+>;
+
+const PROFICIENCY_PROPERTY_BY_CATEGORY: Record<
+  ProficiencyCategories,
+  ProficiencyProperty
+> = {
+  Skills: "skillProficiencies",
+  Saves: "saveProficiencies",
+  WeaponGroups: "weaponProficiencies",
+};
 
 type ProficiencyMarkerProps = {
   skillName: string;
@@ -42,14 +57,10 @@ export default function ProficiencyMarker({
     );
   }
 
+  const proficiencyProperty = PROFICIENCY_PROPERTY_BY_CATEGORY[category];
+  const proficiencies = character[proficiencyProperty];
   const currentTierName: ProficiencyTierName =
-    proficiency ??
-    (category === "Saves"
-      ? character.saveProficiencies[skillName]
-      : category === "WeaponGroups"
-        ? character.weaponProficiencies[skillName]
-        : character.skillProficiencies[skillName]) ??
-    defaultTier;
+    proficiency ?? proficiencies[skillName] ?? defaultTier;
   const currentTier = getProficiency(currentTierName);
 
   const update = (direction: 1 | -1) => {
@@ -59,12 +70,8 @@ export default function ProficiencyMarker({
       return;
     }
 
-    const proficiencies =
-      category === "Saves"
-        ? character.saveProficiencies
-        : character.skillProficiencies;
     updateCharacter({
-      [category === "Skills" ? "skillProficiencies" : "saveProficiencies"]: {
+      [proficiencyProperty]: {
         ...proficiencies,
         [skillName]: nextTier,
       },
