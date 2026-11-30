@@ -11,7 +11,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Blade Art"
+        "techniqueRank": "Grandmaster"
     },
     {
         "name": "Absorb Magic",
@@ -118,7 +118,7 @@
         "requirement": "You are holding a weapon with the Block trait",
         "manaCost": "",
         "focusCost": "",
-        "description": "Get ready to block incoming attacks and spells. \nYou have a +X bonus to your Reflex and Fortitude saves against targeted attacks and non-environmental area effects until the start of next turn.",
+        "description": "Get ready to block incoming attacks and spells. \nYou have a +X bonus to your Reflex and Fortitude saves against targeted attacks and non-environmental area effects until the start of next turn.\nThese bonuses don't apply to attacks flanking you.",
         "traits": "Defensive, Item",
         "skill": "",
         "sourceType": "Item",
@@ -137,7 +137,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Burrow",
@@ -207,7 +207,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Charge",
@@ -222,6 +222,20 @@
         "sourceType": "Technique",
         "source": "",
         "techniqueRank": "Simple"
+    },
+    {
+        "name": "Clear Mind",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "1",
+        "description": "End one condition affecting your mind (Confused, Drained, Frightened, Stupefied)",
+        "traits": "Mental",
+        "skill": "",
+        "sourceType": "General Feat",
+        "source": "Sound Mind",
+        "techniqueRank": ""
     },
     {
         "name": "Coil Up",
@@ -250,6 +264,20 @@
         "sourceType": "Technique",
         "source": "",
         "techniqueRank": "Simple"
+    },
+    {
+        "name": "Combat Pirouette",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "3",
+        "description": "Step, Feint, then Strike",
+        "traits": "Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Masterwork"
     },
     {
         "name": "Combat Regeneration",
@@ -291,7 +319,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Crash of the Titan",
@@ -305,7 +333,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Blade Art"
+        "techniqueRank": "Grandmaster"
     },
     {
         "name": "Crawl",
@@ -347,7 +375,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Complex"
+        "techniqueRank": "Superior"
     },
     {
         "name": "Deadshot",
@@ -361,7 +389,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Defensive Positions",
@@ -389,7 +417,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Double Slice",
@@ -501,7 +529,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Elemental Aura",
@@ -571,7 +599,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Complex"
+        "techniqueRank": "Superior"
     },
     {
         "name": "Fan The Hammer",
@@ -669,7 +697,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Fly",
@@ -767,7 +795,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Guide Cast",
@@ -810,6 +838,20 @@
         "sourceType": "Base",
         "source": "",
         "techniqueRank": ""
+    },
+    {
+        "name": "Hit and Run",
+        "actions": "2",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Stride or Step, then Strike with a weapon with the Light trait, then Stride or Step again.\nYou may Traverse with a another speed instead of striding if you have them.",
+        "traits": "Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Simple"
     },
     {
         "name": "Hold By Thread",
@@ -907,12 +949,12 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Complex"
+        "techniqueRank": "Superior"
     },
     {
         "name": "Intercept Hit",
         "actions": "Reaction",
-        "trigger": "An adjencent ally is targeted by a strike or attack spell.",
+        "trigger": "An adjacent ally is targeted by a strike or attack spell.",
         "requirement": "",
         "manaCost": "",
         "focusCost": "",
@@ -991,7 +1033,21 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Blade Art"
+        "techniqueRank": "Grandmaster"
+    },
+    {
+        "name": "Lucky Graze",
+        "actions": "Free",
+        "trigger": "You would lose health",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Reduce the health lost by 2d6",
+        "traits": "Defensive",
+        "skill": "",
+        "sourceType": "General Feat",
+        "source": "Lucky Graze",
+        "techniqueRank": ""
     },
     {
         "name": "Lunge",
@@ -1019,6 +1075,34 @@
         "skill": "",
         "sourceType": "Runegun Upgrade",
         "source": "Magazine Reload",
+        "techniqueRank": ""
+    },
+    {
+        "name": "Mana Slash",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "10",
+        "focusCost": "1",
+        "description": "Make a Strike with a melee weapon. For this strike, your weapon reach extends to 10 tiles, as the weapon projects a burst of mana. \nThe strike does normal damage, but does not apply secondary effects of the weapon.\nAs a burst of magical energy, it does half damage to Auras and magical defenses.",
+        "traits": "Blade Art, Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Superior"
+    },
+    {
+        "name": "Manaflood Device",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "You are adjacent to a lock or mechanical device",
+        "manaCost": "8",
+        "focusCost": "",
+        "description": "By flooding your mana into the device you analyze it's internal working.\nYou have advantage on your next Sleight of Hand to manipulate the device.",
+        "traits": "Mana",
+        "skill": "",
+        "sourceType": "Arcane Feat",
+        "source": "Manaflood Lock",
         "techniqueRank": ""
     },
     {
@@ -1092,6 +1176,20 @@
         "techniqueRank": "Blade Art"
     },
     {
+        "name": "Mordhau Strike",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "You are wielding a two handed sword.",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Make a melee attack with the pummel of your blade to hurt armored foes.\nIt deals 1d8 bludgeoning damage.",
+        "traits": "Attack, Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Simple"
+    },
+    {
         "name": "Open Dimensional Net",
         "actions": "2",
         "trigger": "",
@@ -1112,7 +1210,7 @@
         "requirement": "You are holding a weapon with the Parry trait",
         "manaCost": "",
         "focusCost": "",
-        "description": "Get ready to parry.\nUntil the start of your next turn, when you are attacked by a melee attack, you may defend with your weapon attack bonus instead of your Reflex save.",
+        "description": "Get ready to parry.\nUntil the start of your next turn, when you are attacked by a melee attack and aren't flanked, you may make parry. \nMake a roll with your weapon attack bonus and one with your Reflex save, and use the highest.",
         "traits": "Item, Defensive",
         "skill": "",
         "sourceType": "Item",
@@ -1232,20 +1330,6 @@
         "techniqueRank": ""
     },
     {
-        "name": "Won't Fall Now",
-        "actions": "Free",
-        "trigger": "",
-        "requirement": "You are about to make a Death Saving Throw",
-        "manaCost": "",
-        "focusCost": "1",
-        "description": "Roll your death saving throw with advantage.",
-        "traits": "",
-        "skill": "",
-        "sourceType": "",
-        "source": "",
-        "techniqueRank": ""
-    },
-    {
         "name": "Quick Draw",
         "actions": "1",
         "trigger": "",
@@ -1330,6 +1414,20 @@
         "techniqueRank": ""
     },
     {
+        "name": "Read Stance",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "1",
+        "description": "Attempt to spot weaknesses in the stance of a humanoid creature that you can see within 6 tiles.\nRoll Insight versus their Deception.\nSuccess: You can add a 1d4 to any saves they impose on you until the start of your next turn.\nCritical Success: Same as success, but it lasts a minute.\nCreatures affected can take an stance action or spend an action to shift their stance, removing any benefit you get from this.",
+        "traits": "Mental, Skill",
+        "skill": "",
+        "sourceType": "General Feat",
+        "source": "Read Stance",
+        "techniqueRank": ""
+    },
+    {
         "name": "Recall Knowledge",
         "actions": "1",
         "trigger": "",
@@ -1367,7 +1465,7 @@
         "description": "You catch your breath and focus. Refill your focus pool",
         "traits": "Exploration",
         "skill": "",
-        "sourceType": "",
+        "sourceType": "Base",
         "source": "",
         "techniqueRank": ""
     },
@@ -1411,7 +1509,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Riposte",
@@ -1439,7 +1537,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Complex"
+        "techniqueRank": "Superior"
     },
     {
         "name": "Running Reload",
@@ -1509,7 +1607,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Shove",
@@ -1552,6 +1650,20 @@
         "sourceType": "Technique",
         "source": "",
         "techniqueRank": "Simple"
+    },
+    {
+        "name": "Smell Magic",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Stick out your serpentine tongue and smell the magic in the air.\nYou have advantage on Mana Sensing checks and a +1 bonus on saves against spells and magical effects.\nThese benefits last until the start of your next turn.",
+        "traits": "",
+        "skill": "",
+        "sourceType": "Ancestry Feat",
+        "source": "Smell Magic",
+        "techniqueRank": ""
     },
     {
         "name": "Snap Out of It",
@@ -1621,7 +1733,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Spot Weak Point",
@@ -1789,7 +1901,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Sustain",
@@ -1876,6 +1988,20 @@
         "techniqueRank": ""
     },
     {
+        "name": "Taunt",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "You heckle a creature within 10 tiles with harsh words.\nMake an Intimidation check against their Will save.\nSuccess: They have a -2 penalty on attacks targeting other creatures other you until the start of your next turn.\nCritical Success: Same as success, but the penalty is -4.",
+        "traits": "Skill, Verbal",
+        "skill": "Intimidation",
+        "sourceType": "Base",
+        "source": "",
+        "techniqueRank": ""
+    },
+    {
         "name": "Telekinetic Grab",
         "actions": "2",
         "trigger": "",
@@ -1901,7 +2027,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Throw Bomb",
@@ -1946,6 +2072,34 @@
         "techniqueRank": ""
     },
     {
+        "name": "Rip Away",
+        "actions": "Reaction",
+        "trigger": "A creature misses you with a melee weapon attack",
+        "requirement": "You have one hand free",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Attempt a Disarm check to rip away the weapon. You have +1 bonus on the check",
+        "traits": "Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Refined"
+    },
+    {
+        "name": "Triple Thrust",
+        "actions": "2",
+        "trigger": "",
+        "requirement": "You are holding a melee weapon that does piercing damage",
+        "manaCost": "",
+        "focusCost": "2",
+        "description": "Make three Strikes against the same target with the weapon.\nEach strike takes a -2 penalty, but your multiple attack penalty increases first after all attacks are done.",
+        "traits": "Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Superior"
+    },
+    {
         "name": "Transfer Mana",
         "actions": "1",
         "trigger": "",
@@ -1955,6 +2109,20 @@
         "description": "Transfer some of your mana to an adjacent creature. A fast but dangerous way to give a creature mana.\nSpecify the amount of mana you wish to transfer, then make a Channeling skill check against a DC of twice the amount of mana to transfer.\nCritical Success: You transfer the chosen mana.\nSuccess: You transfer the chosen mana, and the target gets one level of mana poisoning.\nFailure: You transfer half of the chosen mana, losing the rest, and the target gets one level of mana poisoning.\nCritical Failure: You lose all of the chosen mana and the target gets two levels of mana poisoning.\nIf you spend two actions on this action, you get a +2 bonus on the roll; if you spend three actions, you get a +5 bonus.",
         "traits": "Mana, Skill",
         "skill": "Channeling",
+        "sourceType": "Base",
+        "source": "",
+        "techniqueRank": ""
+    },
+    {
+        "name": "Turn Around",
+        "actions": "Reaction",
+        "trigger": "",
+        "requirement": "You are not immobilized",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Turn around, choosing a new direction to face.\nYou may do this in reaction to a saving throw, if you do may apply bonuses from Block or Parry to that save ",
+        "traits": "",
+        "skill": "",
         "sourceType": "Base",
         "source": "",
         "techniqueRank": ""
@@ -1988,6 +2156,20 @@
         "techniqueRank": "Simple"
     },
     {
+        "name": "Um, Actually",
+        "actions": "Reaction",
+        "trigger": "You hear a statement you believe to wrong about a skill or lore you are trained in.",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Make a Recall Knowlegde check, then briefly (if smugly) describe what your know.",
+        "traits": "Mental, Verbal",
+        "skill": "",
+        "sourceType": "General Feat",
+        "source": "Academic",
+        "techniqueRank": ""
+    },
+    {
         "name": "Whirlwind Strike",
         "actions": "2",
         "trigger": "",
@@ -1999,7 +2181,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Wild Strike",
@@ -2014,5 +2196,19 @@
         "sourceType": "Technique",
         "source": "",
         "techniqueRank": "Simple"
+    },
+    {
+        "name": "Won't Fall Now",
+        "actions": "Free",
+        "trigger": "",
+        "requirement": "You are about to make a Death Saving Throw",
+        "manaCost": "",
+        "focusCost": "1",
+        "description": "Roll your death saving throw with advantage.",
+        "traits": "",
+        "skill": "",
+        "sourceType": "Base",
+        "source": "",
+        "techniqueRank": ""
     }
 ]

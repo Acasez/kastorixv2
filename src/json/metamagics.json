@@ -75,7 +75,7 @@
         "name": "Obscure Spell",
         "trait": "",
         "aspect": "",
-        "effect": "You weave the mana in an unorthodox fashion for the spell, giving any attempts to Identify it a -5 penalty.\nAlternatively, you may attempt to make the spell appear as another spell you are trained in.",
+        "effect": "You weave the mana in an unorthodox fashion for the spell, giving any attempts to Identify it a -5 penalty.\nAlternatively, you may attempt to make the spell appear as another spell you are trained with.",
         "dc": "2",
         "level": "1"
     },

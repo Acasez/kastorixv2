@@ -15,7 +15,7 @@
     },
     {
         "name": "Dazzled",
-        "effect": "You have a -5 penalty visual perception checks and -2 penalty on ranged attacks and spells",
+        "effect": "You have a -5 penalty visual perception checks. \nAll creatures all obscured to you, unless you have another precise sense.",
         "type": "Binary",
         "disappears": "Timed/Conditional",
         "neutrality": "Negative"
@@ -29,9 +29,16 @@
     },
     {
         "name": "Dying",
-        "effect": "You only have one action per turn. \nAt the end of your turn you roll a Death Saving Throw, increasing dying on a failure and decreasing on success\nYou die if you reach Dying 4",
+        "effect": "You only have one action per turn. \nAt the end of your turn you roll a Death Saving Throw, increasing dying on a failure and decreasing on success\nIf you reach Dying 4, you get Death's Door.",
         "type": "Numeric",
         "disappears": "-1 per Successful Death Saving Throw",
+        "neutrality": "Negative"
+    },
+    {
+        "name": "Death's Door",
+        "effect": "You fall unconscious and get one level of Exhaustion.\nIf you aren't healed or stabilized in a turn you die.",
+        "type": "Binary",
+        "disappears": "",
         "neutrality": "Negative"
     },
     {

@@ -703,7 +703,7 @@
     },
     {
         "name": "Runeguns",
-        "appliesTo": "Progression, Weapons",
+        "appliesTo": "Progression",
         "flavor": "Runeguns use acceleration runes to propel bullets to high speeds.",
         "effect": "",
         "specialAction": "",

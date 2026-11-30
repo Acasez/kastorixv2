@@ -84,6 +84,20 @@
         "gadgets": ""
     },
     {
+        "name": "Basic Telekinesis",
+        "traits": "",
+        "description": "You've learned the basic of telekinesis, moving things with raw magic.\nYou have Telekinetic Grab action.\nYour proficiency level in Channeling increases (max Expert).",
+        "unlockedActions": "Telekinetic Grab",
+        "prerequisites": "",
+        "level": "1",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
         "name": "Focused Spellshaping",
         "traits": "",
         "description": "You've trained with complex spells that take longer to cast.\nYou have a +1 bonus to spellshaping checks when casting spells that cost 3 actions or more.\nLearn two apprentice spells that cost 3 actions or more.",
@@ -114,7 +128,7 @@
     {
         "name": "Knowledge Is Power",
         "traits": "",
-        "description": "Knowing how a spell works allows you to move to its edges and weak points.\nWhen you make saving throws against spells you know, or spells you successfully identify, you may add half your INT to the saving throw.",
+        "description": "Knowing how a spell works allows you to move to its edges and weak points.\nWhen you make saving throws against spells you know, or spells you successfully identify, you may add half your INT to the saving throw.\nYour proficiency level in Arcana increases (max Expert).",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "1",
@@ -127,7 +141,7 @@
     },
     {
         "name": "Metamagic Novice",
-        "traits": "",
+        "traits": "Metamagic",
         "description": "You've studied metamagics, ways of modifying spells you cast.\nYou learn 2 + your INT metamagics.\nYou can choose this feat multiple times.",
         "unlockedActions": "",
         "prerequisites": "",
@@ -240,7 +254,7 @@
     {
         "name": "Tools of the Trade",
         "traits": "",
-        "description": "You've learned a few tricks to vary your magic.\nYou learn one apprentice rank spell.\nYou learn one metamagic.\nYour proficiency level with Arcana, Crafting, Channeling, Mana Sensing, Alchemy Lore, Soul Lore or Dimensionalism Lore increases (max Trained).\nYou can choose this feat multiple times.",
+        "description": "You've learned a few tricks to vary your magic.\nYou learn one apprentice rank spell.\nYou learn one metamagic.\nYour proficiency level with Arcana, Crafting, Channeling, Mana Sensing, Alchemy Lore, Soul Lore or Dimensionalism Lore increases (max Expert).\nYou can choose this feat multiple times.",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "1",
@@ -271,6 +285,20 @@
         "description": "You've figured out how to draw a thread of mana to a target, allowing you to target them with magic at a range.\nYou have the Draw Mana Thread action.",
         "unlockedActions": "Draw Mana Thread",
         "prerequisites": "Trained in Channeling",
+        "level": "2",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
+        "name": "Manaflood Lock",
+        "traits": "",
+        "description": "You have trained to use your mana to flood locks to detect weaknesses in mundane devices.\nYou have the Manaflood Device action.\nYour proficiency level in Crafting, Mana Sensing or Sleight of Hand increases (max Expert).",
+        "unlockedActions": "Manaflood Lock",
+        "prerequisites": "",
         "level": "2",
         "repeatable": "",
         "unlockedFeats": "",
@@ -831,7 +859,7 @@
         "description": "You're a master at teleporting yourself and others.\nWhen you cast a spell with the Teleportation trait, increase its range by 2 tiles.\nYour proficiency level in spells with Teleportation increases (max Expert).\nYour proficiency level in Arcana or Dimensionalism Lore increases (max Master)",
         "unlockedActions": "",
         "prerequisites": "Trained in Dimensionalism Lore",
-        "level": "8",
+        "level": "6",
         "repeatable": "",
         "unlockedFeats": "",
         "spellsLearned": "",
@@ -948,6 +976,20 @@
         "unlockedFeats": "",
         "spellsLearned": "",
         "metamagicsLearned": "(1) Metamagic",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
+        "name": "Teleportation Mastery",
+        "traits": "",
+        "description": "You no longer find teleportation spells tricky.\nYou ignore the Complex trait on all spells with the Teleportation trait, \nYour proficiency level in spells with Teleportation trait increases (max Master).\nYour proficiency level in Arcana or Dimensionalism Lore increases (max Legendary)",
+        "unlockedActions": "",
+        "prerequisites": "Expert in Dimensionalism Lore",
+        "level": "11",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
         "choice": "",
         "gadgets": ""
     },

@@ -17,7 +17,9 @@
         "speeds": "(-1) Land",
         "resistances": "",
         "gadgets": "",
-        "unlockedActions": ""
+        "unlockedActions": "",
+        "halfbornReq": "Dragonkin",
+        "halfbornFeatures": "Magical Talents and Serpentine Body"
     },
     {
         "name": "Yirte",
@@ -37,7 +39,9 @@
         "speeds": "(1) Land, (4) Climb",
         "resistances": "",
         "gadgets": "",
-        "unlockedActions": ""
+        "unlockedActions": "",
+        "halfbornReq": "Vesper",
+        "halfbornFeatures": "Quick and Natural Camouflage"
     },
     {
         "name": "Gnome",
@@ -57,7 +61,9 @@
         "speeds": "",
         "resistances": "",
         "gadgets": "(1) Gadget",
-        "unlockedActions": "Absorb Magic"
+        "unlockedActions": "Absorb Magic",
+        "halfbornReq": "Human, Brannur, Troll",
+        "halfbornFeatures": "Absorb Magic, Font of Knowlegde"
     },
     {
         "name": "Vesper",
@@ -77,7 +83,9 @@
         "speeds": "(5) Fly",
         "resistances": "",
         "gadgets": "",
-        "unlockedActions": ""
+        "unlockedActions": "",
+        "halfbornReq": "Yirte",
+        "halfbornFeatures": "Cave Eyes, Sensitive Ears"
     },
     {
         "name": "Human",
@@ -97,7 +105,9 @@
         "speeds": "",
         "resistances": "",
         "gadgets": "",
-        "unlockedActions": ""
+        "unlockedActions": "",
+        "halfbornReq": "Gnome, Brannur, Troll",
+        "halfbornFeatures": "Endurance"
     },
     {
         "name": "Dragonkin",
@@ -117,7 +127,9 @@
         "speeds": "",
         "resistances": "",
         "gadgets": "",
-        "unlockedActions": "Steady by Tail"
+        "unlockedActions": "Steady by Tail",
+        "halfbornReq": "Naga",
+        "halfbornFeatures": "Tail, Scales"
     },
     {
         "name": "Aruna",
@@ -137,7 +149,9 @@
         "speeds": "(6) Glide, (4) Swim",
         "resistances": "",
         "gadgets": "",
-        "unlockedActions": ""
+        "unlockedActions": "",
+        "halfbornReq": "",
+        "halfbornFeatures": ""
     },
     {
         "name": "Troll",
@@ -157,7 +171,9 @@
         "speeds": "",
         "resistances": "(2) Physical",
         "gadgets": "",
-        "unlockedActions": ""
+        "unlockedActions": "",
+        "halfbornReq": "Human, Brannur, Gnome",
+        "halfbornFeatures": "Tough Hide"
     },
     {
         "name": "Brannur",
@@ -177,6 +193,8 @@
         "speeds": "",
         "resistances": "",
         "gadgets": "",
-        "unlockedActions": ""
+        "unlockedActions": "",
+        "halfbornReq": "Human, Gnome, Troll",
+        "halfbornFeatures": "Strong Build, Formidable"
     }
 ]
