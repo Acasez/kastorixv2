@@ -34,26 +34,28 @@ export default function StrikesSection() {
         </div>
       </div>
 
-      <div className="flex flex-row gap-4">
-        <h2 className="text-xl mb-2">Add Weapon</h2>
-        <AddButton onClick={() => openWeaponModal()} />
-      </div>
-      <div className="flex justify-between items-center mb-4">
-        <div className="flex flex-col gap-2 mt-3">
-          {weapons
-            .filter((weapon) => character.weapons.includes(weapon.name))
-            .map((weapon) => (
-              <WeaponComponent
-                key={weapon.name}
-                weapon={weapon}
-                onReplaceWeapon={openWeaponModal}
-                onRemoveWeapon={onRemoveWeapon}
-                fixedProficiency={
-                  character.weaponProficiencies[weapon.weaponGroup] ??
-                  "Untrained"
-                }
-              />
-            ))}
+      <div className="flex flex-row justify-between">
+        <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-col gap-2 mt-3">
+            {weapons
+              .filter((weapon) => character.weapons.includes(weapon.name))
+              .map((weapon) => (
+                <WeaponComponent
+                  key={weapon.name}
+                  weapon={weapon}
+                  onReplaceWeapon={openWeaponModal}
+                  onRemoveWeapon={onRemoveWeapon}
+                  fixedProficiency={
+                    character.weaponProficiencies[weapon.weaponGroup] ??
+                    "Untrained"
+                  }
+                />
+              ))}
+          </div>
+        </div>
+        <div className="flex flex-row gap-4 bg-bg-obsidian w-50 h-15 p-2 rounded-xl text-center">
+          <h2 className="text-xl mb-2">Add Weapon</h2>
+          <AddButton onClick={() => openWeaponModal()} />
         </div>
       </div>
     </div>
