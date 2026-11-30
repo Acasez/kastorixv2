@@ -17,16 +17,21 @@ export default function StrikesSection() {
   };
   return (
     <div className="p-4 text-white">
-      <div className="flex flex-wrap gap-3  bg-bg-obsidian p-2 rounded-2xl">
-        {WEAPON_GROUPS.map((weaponGroup) => (
-          <div className="flex flex-row gap-2 border-aquamarine border-dashed border">
-            <p className="text-center">{weaponGroup}</p>
-            <ProficiencyMarker
-              skillName={weaponGroup}
-              defaultTier="Untrained"
-            />
-          </div>
-        ))}
+      <div className=" bg-bg-obsidian p-2 rounded-2xl mb-3">
+        <h1 className="block text-center text-2xl mb-3 underline">
+          Weapon Groups
+        </h1>
+        <div className="flex flex-wrap gap-3 m-2">
+          {WEAPON_GROUPS.map((weaponGroup) => (
+            <div className="flex flex-row gap-2 border-aquamarine border rounded-md">
+              <p className="text-center">{weaponGroup}</p>
+              <ProficiencyMarker
+                skillName={weaponGroup}
+                defaultTier="Untrained"
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="flex flex-row gap-4">
