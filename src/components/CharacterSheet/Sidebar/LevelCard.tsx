@@ -111,6 +111,16 @@ export default function LevelCard({ level }: LevelCardProps) {
       selectedItem?.choice === "Golem Model - Choice"
         ? { golem: null }
         : {}),
+      ...(type === "golemUpgrade" && character.golem
+        ? {
+            golem: {
+              ...character.golem,
+              upgrades: character.golem.upgrades.filter(
+                (upgrade) => upgrade !== character.selections[selectionKey],
+              ),
+            },
+          }
+        : {}),
       ...(type === "background" ? { background: null } : {}),
     });
   };

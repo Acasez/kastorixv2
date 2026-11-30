@@ -125,6 +125,19 @@ export function createSelectionHandler(
           golemUpdate.golem = golem;
         }
       }
+      if (type === "golemUpgrade" && character.golem) {
+        const previousUpgrade = character.selections[selectionKey];
+        golemUpdate.golem = {
+          ...character.golem,
+          upgrades: [
+            ...character.golem.upgrades.filter(
+              (upgrade) =>
+                upgrade !== previousUpgrade && upgrade !== chosenItem.name,
+            ),
+            chosenItem.name,
+          ],
+        };
+      }
 
       const requestLevel = "level" in request ? request.level : 0;
 

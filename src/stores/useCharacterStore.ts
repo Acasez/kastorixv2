@@ -136,7 +136,7 @@ function mergeCharacter(current: Character, saved: Character): Character {
             ...saved.golem.health,
           },
         }
-      : (current.golem ?? null),
+      : null,
     baseStats: { ...current.baseStats, ...saved.baseStats },
     weaponProficiencies: saved.weaponProficiencies ?? {},
     health: { ...current.health, ...saved.health },
