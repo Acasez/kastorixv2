@@ -53,7 +53,7 @@ export type Character = {
 export type Golem = {
   model: string;
   weapons: string[];
-  weaponGroups: string[];
+  weaponProficiencies: Record<string, ProficiencyTierName>;
   health: Track;
   actions: string[];
   upgrades: string[];
@@ -130,6 +130,7 @@ function mergeCharacter(current: Character, saved: Character): Character {
     golem: saved.golem
       ? {
           ...saved.golem,
+          weaponProficiencies: saved.golem.weaponProficiencies ?? {},
           health: {
             ...current.golem?.health,
             ...saved.golem.health,

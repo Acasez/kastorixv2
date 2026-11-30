@@ -24,6 +24,7 @@ const PROFICIENCY_PROPERTY_BY_CATEGORY: Record<
 type ProficiencyMarkerProps = {
   skillName: string;
   category?: ProficiencyCategories;
+  golem?: boolean;
   defaultTier?: ProficiencyTierName;
   proficiency?: ProficiencyTierName;
   onProficiencyChange?: (tier: ProficiencyTierName) => void;
@@ -45,6 +46,7 @@ function cycle(
 export default function ProficiencyMarker({
   skillName,
   category = "Skills",
+  golem = false,
   defaultTier = "Untrained",
   proficiency,
   onProficiencyChange,
@@ -58,7 +60,9 @@ export default function ProficiencyMarker({
   }
 
   const proficiencyProperty = PROFICIENCY_PROPERTY_BY_CATEGORY[category];
-  const proficiencies = character[proficiencyProperty];
+  const proficiencies = golem
+    ? (character.golem?.weaponProficiencies ?? {})
+    : character[proficiencyProperty];
   const currentTierName: ProficiencyTierName =
     proficiency ?? proficiencies[skillName] ?? defaultTier;
   const currentTier = getProficiency(currentTierName);
@@ -67,6 +71,20 @@ export default function ProficiencyMarker({
     const nextTier = cycle(currentTierName, direction);
     if (onProficiencyChange) {
       onProficiencyChange(nextTier);
+      return;
+    }
+
+    if (golem) {
+      if (!character.golem) return;
+      updateCharacter({
+        golem: {
+          ...character.golem,
+          weaponProficiencies: {
+            ...proficiencies,
+            [skillName]: nextTier,
+          },
+        },
+      });
       return;
     }
 

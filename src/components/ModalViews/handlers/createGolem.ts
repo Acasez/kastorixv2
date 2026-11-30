@@ -13,12 +13,7 @@ export function createGolemFromModel(modelName: string): Golem | null {
   return {
     model: selectedModel.name,
     weapons: selectedModel.naturalWeapons.map((w) => w.name),
-    weaponGroups: selectedModel.weaponsProfs
-      ? selectedModel.weaponsProfs
-          .split(",")
-          .map((wg) => wg.trim())
-          .filter(Boolean)
-      : [],
+    weaponProficiencies: {},
     health: { current: 10, max: 10 },
     actions: [],
     upgrades: [],
