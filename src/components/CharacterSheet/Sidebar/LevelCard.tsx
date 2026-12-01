@@ -9,6 +9,7 @@ import { choiceConfig } from "../../../utils/choiceConfig";
 import {
   getUnlockedActionNames,
   getUnlockedTechniques,
+  getChoiceValueUpdates,
 } from "../../../utils/selectionUtils";
 
 type ChoiceType = Exclude<
@@ -107,6 +108,7 @@ export default function LevelCard({ level }: LevelCardProps) {
       unlockedActions: character.unlockedActions.filter(
         (actionName) => !newActions.includes(actionName),
       ),
+      ...getChoiceValueUpdates(selectedItem?.choiceValueTarget, null),
       ...(type === "advantage" &&
       selectedItem?.choice === "Golem Model - Choice"
         ? { golem: null }

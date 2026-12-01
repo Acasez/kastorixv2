@@ -5,6 +5,7 @@ import type { ModalRequest } from "../modalTypes";
 import {
   getUnlockedActionNames,
   getUnlockedTechniques,
+  getChoiceValueUpdates,
 } from "../../../utils/selectionUtils";
 import { createGolemFromModel } from "./createGolem";
 import { getChoiceData } from "../choiceData";
@@ -114,6 +115,17 @@ export function createSelectionHandler(
       const newActions: string[] =
         unlockedActionNames.concat(unlockedTechniques);
 
+      const previousItem = getChoiceData(request)[
+        type as keyof ReturnType<typeof getChoiceData>
+      ].find((item) => item.name === character.selections[selectionKey]);
+      const choiceValueUpdates = {
+        ...getChoiceValueUpdates(previousItem?.choiceValueTarget, null),
+        ...getChoiceValueUpdates(
+          chosenItem.choiceValueTarget,
+          choice ?? null,
+        ),
+      };
+
       const golemUpdate: Partial<Character> = {};
       if (
         type === "advantage" &&
@@ -152,6 +164,7 @@ export function createSelectionHandler(
           [selectionKey]: requestLevel,
         },
         ...golemUpdate,
+        ...choiceValueUpdates,
         unlockedActions: [
           ...new Set([...character.unlockedActions, ...newActions]),
         ],

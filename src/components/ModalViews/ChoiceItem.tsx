@@ -1,6 +1,7 @@
 import type { Action } from "../../types/Action";
 import type { Species } from "../../types/Species";
 import type { DetailField } from "./choiceData";
+import type { CharacterChoiceValueKey } from "../../stores/useCharacterStore";
 
 export interface ChoiceItem {
   name: string;
@@ -19,6 +20,7 @@ export interface ChoiceItem {
   techniques?: Action[];
   actionCost?: string;
   choice?: string;
+  choiceValueTarget?: CharacterChoiceValueKey;
   choiceOptions?: ChoiceItem[];
   species?: Species[];
 }

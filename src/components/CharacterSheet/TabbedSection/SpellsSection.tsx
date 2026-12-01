@@ -69,6 +69,11 @@ export default function SpellsSection() {
             })
           }
         />
+        {character.attunement && (
+          <h2 className="text-2xl">
+            Attunement <span className="underline">{character.attunement}</span>
+          </h2>
+        )}
       </div>
       <div className="flex flex-col gap-3">
         {SPELL_RANKS.map((rank) => (

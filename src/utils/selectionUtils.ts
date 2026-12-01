@@ -1,5 +1,8 @@
 //utils/selectionUtils.ts
-import type { Character } from "../stores/useCharacterStore";
+import type {
+  Character,
+  CharacterChoiceValueKey,
+} from "../stores/useCharacterStore";
 import type { ChoiceType } from "../types/Feats";
 import generalFeats from "../data/generalFeats";
 import arcaneFeats from "../data/arcaneFeats";
@@ -22,7 +25,24 @@ export type UnlockableItem = {
   name: string;
   unlockedActions?: Action[];
   techniques?: Action[];
+  choiceValueTarget?: CharacterChoiceValueKey;
 };
+
+const choiceValueUpdaters: Record<
+  CharacterChoiceValueKey,
+  (value: string | null) => Partial<Character>
+> = {
+  attunement: (attunement) => ({ attunement }),
+  background: (background) => ({ background }),
+  species: (species) => ({ species }),
+};
+
+export function getChoiceValueUpdates(
+  target: CharacterChoiceValueKey | undefined,
+  value: string | null,
+): Partial<Character> {
+  return target ? choiceValueUpdaters[target](value) : {};
+}
 
 export function getUnlockedActionNames(item: UnlockableItem): string[] {
   return item.unlockedActions?.map((a) => a.name) ?? [];

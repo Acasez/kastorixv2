@@ -51,6 +51,14 @@ export type Character = {
   unlockedActions: string[];
 };
 
+export type CharacterChoiceValueKey = {
+  [Key in keyof Character]: null extends Character[Key]
+    ? Character[Key] extends string | null
+      ? Key
+      : never
+    : never;
+}[keyof Character];
+
 export type Golem = {
   model: string;
   weapons: string[];

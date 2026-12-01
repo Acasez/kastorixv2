@@ -4,6 +4,7 @@ import type { Species } from "./Species";
 import type { Speed } from "./SpeedTypes";
 import type { SpellUnlock } from "./Spells";
 import type { Trait } from "./Trait";
+import type { CharacterChoiceValueKey } from "../stores/useCharacterStore";
 
 export type Background = {
   name: string;
@@ -28,6 +29,7 @@ export type GeneralFeat = {
   choice: string;
   quickAccessSlots: number;
   focusPoints: number;
+  choiceValueTarget?: CharacterChoiceValueKey;
 };
 
 export type ArcaneFeat = {
@@ -43,6 +45,7 @@ export type ArcaneFeat = {
   metamagicsLearned: string;
   choice: string;
   gadgets: string;
+  choiceValueTarget?: CharacterChoiceValueKey;
 };
 
 export type Advantage = {
@@ -61,6 +64,7 @@ export type Advantage = {
   health: string;
   mana: string;
   gadgets: string;
+  choiceValueTarget?: CharacterChoiceValueKey;
 };
 
 export type AncestryFeat = {

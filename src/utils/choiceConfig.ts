@@ -12,13 +12,19 @@ import metamagics from "../data/metamagics";
 import runegunUpgrades from "../data/runegunUpgrades";
 import spells from "../data/spells";
 import weapons from "../data/weapons";
-import type { ChoiceType, GeneralFeat, Unlock } from "../types/Feats";
+import type { CharacterChoiceValueKey } from "../stores/useCharacterStore";
+import type {
+  ChoiceType,
+  GeneralFeat,
+  Unlock,
+} from "../types/Feats";
 
 type UnlockableItem = {
   name: string;
   unlockedFeats?: Unlock[];
   generalFeat?: GeneralFeat | null;
   choice?: string;
+  choiceValueTarget?: CharacterChoiceValueKey;
 };
 export const choiceConfig: Record<
   ChoiceType,
