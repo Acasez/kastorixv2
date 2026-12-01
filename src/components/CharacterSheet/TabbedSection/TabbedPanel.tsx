@@ -53,7 +53,7 @@ export default function TabbedSection() {
   };
 
   return (
-    <div className="flex flex-col bg-gray-700 border-x-2 rounded-lg max-w-340">
+    <div className="flex flex-col bg-gray-700 border-x-2 rounded-lg w-323">
       {/* Tab Headers */}
       <div className="flex flex-row m-1 gap-5 border-b-3 border-striking">
         {tabs.map((tab) => (
