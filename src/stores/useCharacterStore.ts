@@ -23,6 +23,7 @@ export type Character = {
   metamagics: string[];
   weapons: string[];
   gadgets: string[];
+  attunement: string | null;
   golem: Golem | null;
   armor: string;
   selections: Record<string, string>;
@@ -88,6 +89,7 @@ const defaultCharacter: Character = {
   metamagics: [],
   weapons: [],
   gadgets: [],
+  attunement: null,
   golem: null,
   armor: "",
   selections: {},
