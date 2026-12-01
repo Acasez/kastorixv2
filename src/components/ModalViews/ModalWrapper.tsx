@@ -51,10 +51,16 @@ export default function ModalWrapper({
   }
 
   // Default: use ChoiceModal
+  const filterStorageKey = `${request.type}${
+    request.type === "weapon" ? `:${request.owner ?? "character"}` : ""
+  }`;
+
   return (
     <ChoiceModalFrame title={request.title} closeModal={closeModal}>
       <ChoiceModal
+        key={filterStorageKey}
         items={choiceData[request.type as keyof typeof choiceData] || []}
+        filterStorageKey={filterStorageKey}
         weaponProficiencies={
           request.type === "weapon"
             ? request.owner === "golem"

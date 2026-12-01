@@ -193,8 +193,22 @@ function featIsAvailableForSpecies(
 
 export function getChoiceData(request: ModalRequest): ChoiceData {
   const cache = useChoiceDataCache.getState();
+  const cacheKey = JSON.stringify([
+    request.type,
+    request.type === "spell" || request.type === "technique"
+      ? request.rank
+      : null,
+    request.type === "ancestryFeat" ? request.species : null,
+    request.type === "weapon"
+      ? [
+          request.excludedTypes,
+          request.includedTypes,
+          request.includedWeaponGroups,
+        ]
+      : null,
+  ]);
 
-  return cache.getOrCreate(`choiceData:${request.type}`, () => {
+  return cache.getOrCreate(`choiceData:${cacheKey}`, () => {
     // ... existing getChoiceData logic ...
     const spellItems = getSpellChoiceItems(
       request.type === "spell" ? request.rank : undefined,

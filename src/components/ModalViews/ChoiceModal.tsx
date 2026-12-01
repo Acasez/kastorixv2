@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ChoiceItemDetail from "./ChoiceItemDetail";
 import SearchField from "../SearchField";
 import DropDownMenu from "../DropDownMenu";
@@ -7,9 +7,12 @@ import type { UnlockableItem } from "../../utils/selectionUtils";
 import type { ChoiceItem } from "./ChoiceItem";
 import type { ProficiencyTierName } from "../../constants/Proficiency";
 
+const filterCache: Record<string, Record<string, string>> = {};
+
 interface ChoiceModalProps {
   items: ChoiceItem[];
   weaponProficiencies?: Record<string, ProficiencyTierName>;
+  filterStorageKey?: string;
   confirmLabel: string;
   initialValue: string | null;
   initialChoice?: string | null;
@@ -60,6 +63,7 @@ function getFilterValues(value: unknown): string[] {
 export default function ChoiceModal({
   items,
   weaponProficiencies,
+  filterStorageKey,
   confirmLabel,
   initialValue,
   initialChoice = null,
@@ -69,7 +73,14 @@ export default function ChoiceModal({
   onConfirm,
 }: ChoiceModalProps) {
   const [search, setSearch] = useState("");
-  const [filters, setFilters] = useState<Record<string, string>>({});
+  const [filters, setFilters] = useState<Record<string, string>>(
+    () => (filterStorageKey && filterCache[filterStorageKey]) || {},
+  );
+  useEffect(() => {
+    if (filterStorageKey) {
+      filterCache[filterStorageKey] = filters;
+    }
+  }, [filterStorageKey, filters]);
   const effectiveMaxLevel = Math.max(1, maxLevel);
   const disabledNameSet = new Set(disabledNames);
   const isWithinLevel = (item: ChoiceItem) =>
