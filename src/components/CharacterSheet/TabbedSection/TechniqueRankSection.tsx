@@ -16,7 +16,6 @@ interface TechniqueRanksSectionProps {
 
 export default function TechniqueRanksSection({
   rankName,
-  unlockedAtLevel,
   onAddTechnique: onAddTechnique,
   onReplaceTechnique: onReplaceTechnique,
   onRemoveTechnique: onRemoveTechnique,
@@ -24,8 +23,7 @@ export default function TechniqueRanksSection({
 }: TechniqueRanksSectionProps) {
   const { character } = useCharacter();
   const maxKnownTechniques = Math.max(
-    (character.level >= unlockedAtLevel ? character.baseStats.INT : 0) +
-      getCharacterTechniqueGrant(character, rankName),
+    getCharacterTechniqueGrant(character, rankName),
     0,
   );
 
