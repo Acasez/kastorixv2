@@ -264,7 +264,7 @@ export function getChoiceData(request: ModalRequest): ChoiceData {
             ? golemModelItems
             : choiceType === "Runegun Model"
               ? runegunModelItems
-              : choiceType?.startsWith("Aspects - ")
+              : choiceType?.startsWith("Aspects")
                 ? aspectChoiceItems
                 : undefined;
 
