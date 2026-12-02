@@ -8,6 +8,7 @@ import {
   getCharacterResistances,
   getCharacterSpeeds,
 } from "../utils/characterResistances";
+import { getFeatCollectionsFromSelections } from "../utils/featSelections";
 import { devtools } from "zustand/middleware";
 
 export type Track = { current: number; max: number };
@@ -135,10 +136,44 @@ function isCharacter(value: unknown): value is Character {
   );
 }
 
+function mergeFeatNames(
+  savedNames: string[] | undefined,
+  selectedNames: string[],
+) {
+  return [
+    ...new Set([
+      ...(Array.isArray(savedNames)
+        ? savedNames.filter((name): name is string => typeof name === "string")
+        : []),
+      ...selectedNames,
+    ]),
+  ];
+}
+
 function mergeCharacter(current: Character, saved: Character): Character {
+  const selectedFeatCollections = getFeatCollectionsFromSelections(
+    saved.selections,
+  );
+
   return {
     ...current,
     ...saved,
+    generalFeats: mergeFeatNames(
+      saved.generalFeats,
+      selectedFeatCollections.generalFeats,
+    ),
+    arcaneFeats: mergeFeatNames(
+      saved.arcaneFeats,
+      selectedFeatCollections.arcaneFeats,
+    ),
+    advantages: mergeFeatNames(
+      saved.advantages,
+      selectedFeatCollections.advantages,
+    ),
+    ancestryFeats: mergeFeatNames(
+      saved.ancestryFeats,
+      selectedFeatCollections.ancestryFeats,
+    ),
     attunement: saved.attunement ?? null,
     golem: saved.golem
       ? {
@@ -152,11 +187,14 @@ function mergeCharacter(current: Character, saved: Character): Character {
       : null,
     baseStats: { ...current.baseStats, ...saved.baseStats },
     weaponProficiencies: saved.weaponProficiencies ?? {},
+    spellProficiencies: saved.spellProficiencies ?? {},
     health: { ...current.health, ...saved.health },
     aura: { ...current.aura, ...saved.aura },
     mana: { ...current.mana, ...saved.mana },
     speeds: { ...current.speeds, ...saved.speeds },
     spellShaping: { ...current.spellShaping, ...saved.spellShaping },
+    quickAccessSlots: saved.quickAccessSlots ?? 3,
+    gadgets: saved.gadgets ?? {},
   };
 }
 
@@ -172,9 +210,28 @@ export const useCharacterStore = create<CharacterState>()(
           typeof characterOrFn === "function"
             ? characterOrFn(get().character)
             : characterOrFn;
+        const selectedFeatCollections = getFeatCollectionsFromSelections(
+          newCharacter.selections,
+        );
         set({
           character: {
             ...newCharacter,
+            generalFeats: mergeFeatNames(
+              newCharacter.generalFeats,
+              selectedFeatCollections.generalFeats,
+            ),
+            arcaneFeats: mergeFeatNames(
+              newCharacter.arcaneFeats,
+              selectedFeatCollections.arcaneFeats,
+            ),
+            advantages: mergeFeatNames(
+              newCharacter.advantages,
+              selectedFeatCollections.advantages,
+            ),
+            ancestryFeats: mergeFeatNames(
+              newCharacter.ancestryFeats,
+              selectedFeatCollections.ancestryFeats,
+            ),
             speeds: getCharacterSpeeds(newCharacter),
             resistances: getCharacterResistances(newCharacter),
           },
@@ -185,9 +242,14 @@ export const useCharacterStore = create<CharacterState>()(
 
       updateCharacter: (patch) => {
         const updated = { ...get().character, ...patch };
+        const selectedFeatCollections =
+          patch.selections === undefined
+            ? {}
+            : getFeatCollectionsFromSelections(updated.selections);
         set({
           character: {
             ...updated,
+            ...selectedFeatCollections,
             speeds: getCharacterSpeeds(updated),
             resistances: getCharacterResistances(updated),
           },
