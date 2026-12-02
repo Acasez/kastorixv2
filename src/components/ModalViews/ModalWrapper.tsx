@@ -60,6 +60,16 @@ export default function ModalWrapper({
       <ChoiceModal
         key={filterStorageKey}
         items={choiceData[request.type as keyof typeof choiceData] || []}
+        ownedPrerequisiteNames={[
+          ...character.generalFeats,
+          ...character.arcaneFeats,
+          ...character.advantages,
+          ...character.ancestryFeats,
+          ...(character.golem?.upgrades ?? []),
+          ...Object.entries(character.selections)
+            .filter(([key]) => !key.endsWith(":choice"))
+            .map(([, selectedName]) => selectedName),
+        ]}
         filterStorageKey={filterStorageKey}
         weaponProficiencies={
           request.type === "weapon"

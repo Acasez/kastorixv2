@@ -11,6 +11,7 @@ const filterCache: Record<string, Record<string, string>> = {};
 
 interface ChoiceModalProps {
   items: ChoiceItem[];
+  ownedPrerequisiteNames?: string[];
   weaponProficiencies?: Record<string, ProficiencyTierName>;
   filterStorageKey?: string;
   confirmLabel: string;
@@ -62,6 +63,7 @@ function getFilterValues(value: unknown): string[] {
 
 export default function ChoiceModal({
   items,
+  ownedPrerequisiteNames = [],
   weaponProficiencies,
   filterStorageKey,
   confirmLabel,
@@ -83,12 +85,58 @@ export default function ChoiceModal({
   }, [filterStorageKey, filters]);
   const effectiveMaxLevel = Math.max(1, maxLevel);
   const disabledNameSet = new Set(disabledNames);
+  const ownedPrerequisiteNameSet = new Set(ownedPrerequisiteNames);
   const isWithinLevel = (item: ChoiceItem) =>
     item.level === undefined || Number(item.level) <= effectiveMaxLevel;
+  const getMissingPrerequisites = (item: ChoiceItem) => {
+    if (!item.prerequisites || item.name === initialValue) return [];
+
+    const groups = item.prerequisites
+      .split(/\s+or\s+/i)
+      .map((group) =>
+        [...group.matchAll(/\[([^\]]+)\]/g)].map((match) => match[1].trim()),
+      )
+      .filter((group) => group.length > 0);
+
+    if (
+      groups.length === 0 ||
+      groups.some((group) =>
+        group.every((name) => ownedPrerequisiteNameSet.has(name)),
+      )
+    ) {
+      return [];
+    }
+
+    if (groups.length > 1) {
+      return groups.flat();
+    }
+
+    return groups[0].filter(
+      (name) => !ownedPrerequisiteNameSet.has(name),
+    );
+  };
+  const getDisabledReason = (item: ChoiceItem) => {
+    if (!isWithinLevel(item)) {
+      return `Level too low (requires level ${item.level})`;
+    }
+
+    const missingPrerequisites = getMissingPrerequisites(item);
+    if (missingPrerequisites.length > 0) {
+      const requirement =
+        item.prerequisites?.match(/\s+or\s+/i)
+          ? missingPrerequisites.join(" or ")
+          : missingPrerequisites.join(", ");
+      return `Requires ${requirement}`;
+    }
+
+    if (disabledNameSet.has(item.name) && item.name !== initialValue) {
+      return "Already chosen";
+    }
+
+    return undefined;
+  };
   const isDisabled = (item: ChoiceItem) => {
-    const duplicateBlocked =
-      disabledNameSet.has(item.name) && item.name !== initialValue;
-    return !isWithinLevel(item) || duplicateBlocked;
+    return getDisabledReason(item) !== undefined;
   };
   const firstSelectableItem = items.find((item) => !isDisabled(item));
   const [selectedName, setSelectedName] = useState(
@@ -142,6 +190,7 @@ export default function ChoiceModal({
             <ModalItemButton
               key={item.name + " ModalItem"}
               item={item}
+              disabledReason={getDisabledReason(item)}
               weaponProficiencies={weaponProficiencies}
               isDisabled={isDisabled}
               selectedName={selectedName}

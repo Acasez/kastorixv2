@@ -14,6 +14,7 @@ export interface ChoiceItem {
   type?: string;
   weaponGroup?: string;
   requirement?: string;
+  prerequisites?: string;
   level?: number | string;
   repeatable?: boolean;
   unlockedActions?: Action[];
