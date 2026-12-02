@@ -112,9 +112,10 @@ export default function SpellComponent({
           onRemoveSpell(spell.name);
         }}
         className={`
-          flex flex-col gap-1 border  rounded px-2 py-1${
-            attuned ? "border-5 border-aquamarine" : "border-gray-400"
+          flex flex-col gap-1 border rounded px-2 py-1 ${
+            attuned ? "border-aquamarine" : "border-gray-400"
           } 
+          ${spell.traits.some((trait) => trait.name === "Complex") ? "border-dashed border-2" : ""}
         `}
       >
         <div className="flex items-center gap-1">
