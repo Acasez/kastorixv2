@@ -222,6 +222,7 @@ export default function CreatureStrikeList({
             )}
             filterFields={weaponFilters}
             onConfirm={confirmWeapon}
+            baseStats={creature.stats}
           />
         </ChoiceModalFrame>
       )}

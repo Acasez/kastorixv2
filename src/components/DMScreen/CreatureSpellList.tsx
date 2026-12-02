@@ -161,6 +161,7 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
             )}
             filterFields={spellFilters}
             onConfirm={confirmSpell}
+            baseStats={creature.stats}
           />
         </ChoiceModalFrame>
       )}

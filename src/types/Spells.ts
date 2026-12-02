@@ -42,7 +42,7 @@ export type Aspect = {
   type: AspectType;
   attuneable: string;
   opposite: Aspect | null;
-  basicMagic: string;
+  elementalMagic: string;
   aura: string;
   infusion: string;
   elementalization: string;

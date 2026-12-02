@@ -12,7 +12,7 @@ for (const raw of rawAspects) {
     type: raw.type as AspectType,
     attuneable: raw.attuneable,
     opposite: null,
-    basicMagic: raw.basicMagic,
+    elementalMagic: raw.elementalMagic,
     aura: raw.aura,
     infusion: raw.infusion,
     elementalization: raw.elementalization,

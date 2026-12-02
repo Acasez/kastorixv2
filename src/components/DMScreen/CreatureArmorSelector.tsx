@@ -49,6 +49,7 @@ export default function CreatureArmorSelector({
             confirmLabel="Select Armor"
             initialValue={creature.armor || null}
             maxLevel={Infinity}
+            baseStats={creature.stats}
             onConfirm={(armor) => {
               const armorName = armor.name;
               const armorResistances = getCharacterResistances({
