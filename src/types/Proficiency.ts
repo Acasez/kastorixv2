@@ -1,1 +1,5 @@
-export type ProficiencyCategories = "Skills" | "Saves" | "WeaponGroups";
+export type ProficiencyCategories =
+  | "Skills"
+  | "Saves"
+  | "Spells"
+  | "WeaponGroups";

@@ -128,9 +128,14 @@ export default function SpellComponent({
               skillName={spell.name}
               proficiency={proficiencyTier}
               onProficiencyChange={onProficiencyChange}
+              category="Spells"
             />
           ) : (
-            <ProficiencyMarker skillName={spell.name} defaultTier="Trained" />
+            <ProficiencyMarker
+              skillName={spell.name}
+              defaultTier="Trained"
+              category="Spells"
+            />
           )}
           <span>
             {`(+${

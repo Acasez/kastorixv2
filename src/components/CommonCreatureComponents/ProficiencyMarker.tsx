@@ -9,7 +9,10 @@ import type { ProficiencyCategories } from "../../types/Proficiency";
 
 type ProficiencyProperty = keyof Pick<
   Character,
-  "skillProficiencies" | "saveProficiencies" | "weaponProficiencies"
+  | "skillProficiencies"
+  | "saveProficiencies"
+  | "spellProficiencies"
+  | "weaponProficiencies"
 >;
 
 const PROFICIENCY_PROPERTY_BY_CATEGORY: Record<
@@ -18,6 +21,7 @@ const PROFICIENCY_PROPERTY_BY_CATEGORY: Record<
 > = {
   Skills: "skillProficiencies",
   Saves: "saveProficiencies",
+  Spells: "spellProficiencies",
   WeaponGroups: "weaponProficiencies",
 };
 

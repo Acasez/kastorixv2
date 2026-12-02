@@ -33,6 +33,7 @@ export type Character = {
   baseStats: Record<StatKey, number>;
   baseStatsSet: boolean;
   skillProficiencies: Record<string, ProficiencyTierName>;
+  spellProficiencies: Record<string, ProficiencyTierName>;
   weaponProficiencies: Record<string, ProficiencyTierName>;
   loreSkills: string[];
   saveProficiencies: Record<string, ProficiencyTierName>;
@@ -107,6 +108,7 @@ const defaultCharacter: Character = {
   baseStats: { PHY: 0, DEX: 0, INT: 0, WIL: 0 },
   baseStatsSet: false,
   skillProficiencies: {},
+  spellProficiencies: {},
   weaponProficiencies: {},
   loreSkills: [],
   saveProficiencies: {},
