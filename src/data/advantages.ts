@@ -15,13 +15,15 @@ function isCharacterChoiceValueKey(
 }
 
 export const advantages: Advantage[] = rawAdvantages.map((raw) => {
-  const choiceValueTarget = raw.choiceValueTarget;
+  const rawChoiceValueTarget = raw.choiceValueTarget;
   if (
-    choiceValueTarget !== undefined &&
-    !isCharacterChoiceValueKey(choiceValueTarget)
+    rawChoiceValueTarget !== "" &&
+    !isCharacterChoiceValueKey(rawChoiceValueTarget)
   ) {
-    throw new Error(`Invalid choice value target: ${choiceValueTarget}`);
+    throw new Error(`Invalid choice value target: ${rawChoiceValueTarget}`);
   }
+  const choiceValueTarget =
+    rawChoiceValueTarget === "" ? undefined : rawChoiceValueTarget;
 
   return {
     ...raw,

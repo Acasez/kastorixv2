@@ -72,7 +72,7 @@
     {
         "name": "Basic Elemental Magic",
         "traits": "Attunement",
-        "description": "Your skills with one aspect of magic have grown.\nChoose one aspect and learn two apprentice rank spells from that aspect.\nYou gain a bonus depending on the aspect.\nYou can choose this feat multiple times, once for each aspect.",
+        "description": "Your skills with one aspect of magic have grown.\nChoose one aspect and learn three apprentice rank spells from that aspect.\nYou can choose this feat multiple times, once for each aspect.",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "1",
@@ -312,7 +312,7 @@
         "traits": "Aspect",
         "description": "Your experience in one aspect of magic grows.\nChoose one aspect and learn two adept rank spells from that aspect.\nYou become Expert in casting spells of your chosen aspect.\nYou can choose this feat multiple times, once for each aspect.",
         "unlockedActions": "",
-        "prerequisites": "[Basic Elemental Magic], for the same aspect",
+        "prerequisites": "",
         "level": "4",
         "repeatable": "",
         "unlockedFeats": "",
@@ -380,7 +380,7 @@
     {
         "name": "Elemental Aura",
         "traits": "Aspect, Aura",
-        "description": "You've learned to infuse elemental magic into your aura.\nYou learn the Elemental Aura action, which you can use with any aspect you have Basic Elemental Magic for.",
+        "description": "You've learned to infuse elemental magic into your aura.\nYou learn the Elemental Aura action, which you can use with any aspect you know a spell of.",
         "unlockedActions": "Elemental Aura",
         "prerequisites": "",
         "level": "4",
@@ -700,20 +700,6 @@
         "gadgets": "(3) Gadget"
     },
     {
-        "name": "Multi-Aspect Mastery",
-        "traits": "Aspect",
-        "description": "Your skills extend to all aspects of magic.\nYou count as having the Basic Elemental Magic feat for all aspects of magic.\nLearn 3 Apprentice and 3 Adept rank spells, all from different aspects.",
-        "unlockedActions": "",
-        "prerequisites": "[Basic Elemental Magic], for two different aspects",
-        "level": "6",
-        "repeatable": "",
-        "unlockedFeats": "",
-        "spellsLearned": "(3) Apprentice, (3) Adept",
-        "metamagicsLearned": "",
-        "choice": "",
-        "gadgets": ""
-    },
-    {
         "name": "Reactive Spell",
         "traits": "",
         "description": "You cast spells so quickly you can hit creatures as they move past you.\nYou learn the Reactive Spell reaction",
@@ -938,6 +924,20 @@
         "gadgets": ""
     },
     {
+        "name": "Multi-Aspect Mastery",
+        "traits": "Aspect",
+        "description": "Your skills extend to all aspects of magic.\nYour proficiency level with all spells without the Arcane or Void aspect increase to Expert\nWhen you cast a spell you gain +1 bonus to casting spells of other aspects this turn.",
+        "unlockedActions": "",
+        "prerequisites": "",
+        "level": "10",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
         "name": "Master Enchanter",
         "traits": "",
         "description": "Enhancement spells become second nature to you and you can strengthen them to speed up allies.\nYour proficiency level with Enhancement spells increases (max Master).\nCreatures (including you) affected by your Enhancement spells may spend a focus point at the start of their turn to become Hastened 1 for that turn.",
@@ -1110,7 +1110,7 @@
         "traits": "",
         "description": "You have a renowned ability to cast spells of different types with masterful precision.\nYour proficiency level with all spells you know is at least Master.",
         "unlockedActions": "",
-        "prerequisites": "INT 3 or higher",
+        "prerequisites": "INT 5 or higher",
         "level": "18",
         "repeatable": "",
         "unlockedFeats": "",
