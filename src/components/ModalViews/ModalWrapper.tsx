@@ -2,6 +2,7 @@
 import { handlers } from "./handlers";
 import type { ModalRequest } from "./modalTypes";
 import { getChoiceData } from "./choiceData";
+import skills from "../../data/skills";
 import { useCharacter } from "../../hooks/useCharacter";
 import { BaseStatsEditor } from "./BaseStatModal";
 import { StatIncreaseModal } from "./StatIncreaseModal";
@@ -70,6 +71,9 @@ export default function ModalWrapper({
             .filter(([key]) => !key.endsWith(":choice"))
             .map(([, selectedName]) => selectedName),
         ]}
+        skillNames={skills.map(({ name }) => name)}
+        skillProficiencies={character.skillProficiencies ?? {}}
+        loreSkills={character.loreSkills ?? []}
         filterStorageKey={filterStorageKey}
         weaponProficiencies={
           request.type === "weapon"

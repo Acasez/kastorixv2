@@ -6,12 +6,16 @@ import ModalItemButton from "./ModalItemButton";
 import type { UnlockableItem } from "../../utils/selectionUtils";
 import type { ChoiceItem } from "./ChoiceItem";
 import type { ProficiencyTierName } from "../../constants/Proficiency";
+import { PROFICIENCY_LEVELS } from "../../constants/Proficiency";
 
 const filterCache: Record<string, Record<string, string>> = {};
 
 interface ChoiceModalProps {
   items: ChoiceItem[];
   ownedPrerequisiteNames?: string[];
+  skillNames?: string[];
+  skillProficiencies?: Record<string, ProficiencyTierName>;
+  loreSkills?: string[];
   weaponProficiencies?: Record<string, ProficiencyTierName>;
   filterStorageKey?: string;
   confirmLabel: string;
@@ -64,6 +68,9 @@ function getFilterValues(value: unknown): string[] {
 export default function ChoiceModal({
   items,
   ownedPrerequisiteNames = [],
+  skillNames = [],
+  skillProficiencies = {},
+  loreSkills = [],
   weaponProficiencies,
   filterStorageKey,
   confirmLabel,
@@ -86,48 +93,102 @@ export default function ChoiceModal({
   const effectiveMaxLevel = Math.max(1, maxLevel);
   const disabledNameSet = new Set(disabledNames);
   const ownedPrerequisiteNameSet = new Set(ownedPrerequisiteNames);
+  const knownSkillNameSet = new Set(
+    [...skillNames, ...Object.keys(skillProficiencies), ...loreSkills].map(
+      (name) => name.toLowerCase(),
+    ),
+  );
+  const skillProficiencyByName = new Map(
+    Object.entries(skillProficiencies).map(([name, tier]) => [
+      name.toLowerCase(),
+      tier,
+    ]),
+  );
+  const loreSkillNameSet = new Set(
+    loreSkills.map((name) => name.toLowerCase()),
+  );
   const isWithinLevel = (item: ChoiceItem) =>
     item.level === undefined || Number(item.level) <= effectiveMaxLevel;
-  const getMissingPrerequisites = (item: ChoiceItem) => {
+  type Prerequisite =
+    | { type: "feat"; name: string }
+    | { type: "skill"; name: string; tier: ProficiencyTierName };
+
+  const getPrerequisiteGroups = (item: ChoiceItem): Prerequisite[][] => {
     if (!item.prerequisites || item.name === initialValue) return [];
 
-    const groups = item.prerequisites
+    return item.prerequisites
       .split(/\s+or\s+/i)
-      .map((group) =>
-        [...group.matchAll(/\[([^\]]+)\]/g)].map((match) => match[1].trim()),
-      )
+      .map((group) => {
+        const requirements: Prerequisite[] = [
+          ...[...group.matchAll(/\[([^\]]+)\]/g)].map((match) => ({
+            type: "feat" as const,
+            name: match[1].trim(),
+          })),
+        ];
+        const skillRequirements =
+          /\b(Untrained|Trained|Expert|Master|Legendary)\s+in\s+([^,[\]]+)/gi;
+
+        for (const match of group.matchAll(skillRequirements)) {
+          const name = match[2].trim();
+          if (
+            knownSkillNameSet.has(name.toLowerCase()) ||
+            / lore$/i.test(name)
+          ) {
+            requirements.push({
+              type: "skill",
+              name,
+              tier: match[1] as ProficiencyTierName,
+            });
+          }
+        }
+
+        return requirements;
+      })
       .filter((group) => group.length > 0);
-
-    if (
-      groups.length === 0 ||
-      groups.some((group) =>
-        group.every((name) => ownedPrerequisiteNameSet.has(name)),
-      )
-    ) {
-      return [];
+  };
+  const isPrerequisiteMet = (requirement: Prerequisite) => {
+    if (requirement.type === "feat") {
+      return ownedPrerequisiteNameSet.has(requirement.name);
     }
 
-    if (groups.length > 1) {
-      return groups.flat();
-    }
-
-    return groups[0].filter(
-      (name) => !ownedPrerequisiteNameSet.has(name),
+    const skillName = requirement.name.toLowerCase();
+    const currentTier =
+      skillProficiencyByName.get(skillName) ??
+      (loreSkillNameSet.has(skillName) ? "Trained" : "Untrained");
+    const requiredTierIndex = PROFICIENCY_LEVELS.findIndex(
+      ({ fullName }) => fullName === requirement.tier,
     );
+    const currentTierIndex = PROFICIENCY_LEVELS.findIndex(
+      ({ fullName }) => fullName === currentTier,
+    );
+    return currentTierIndex >= requiredTierIndex;
+  };
+  const getPrerequisiteReason = (item: ChoiceItem) => {
+    const groups = getPrerequisiteGroups(item);
+    const missingGroups = groups.filter(
+      (group) => !group.every(isPrerequisiteMet),
+    );
+    if (missingGroups.length === 0) return undefined;
+
+    const formatRequirement = (requirement: Prerequisite) =>
+      requirement.type === "feat"
+        ? requirement.name
+        : `${requirement.tier} in ${requirement.name}`;
+    const missingRequirements =
+      groups.length > 1
+        ? groups.map((group) => group.map(formatRequirement).join(", "))
+        : missingGroups[0]
+            .filter((requirement) => !isPrerequisiteMet(requirement))
+            .map(formatRequirement);
+    return `Requires ${missingRequirements.join(" or ")}`;
   };
   const getDisabledReason = (item: ChoiceItem) => {
     if (!isWithinLevel(item)) {
       return `Level too low (requires level ${item.level})`;
     }
 
-    const missingPrerequisites = getMissingPrerequisites(item);
-    if (missingPrerequisites.length > 0) {
-      const requirement =
-        item.prerequisites?.match(/\s+or\s+/i)
-          ? missingPrerequisites.join(" or ")
-          : missingPrerequisites.join(", ");
-      return `Requires ${requirement}`;
-    }
+    const prerequisiteReason = getPrerequisiteReason(item);
+    if (prerequisiteReason) return prerequisiteReason;
 
     if (disabledNameSet.has(item.name) && item.name !== initialValue) {
       return "Already chosen";
