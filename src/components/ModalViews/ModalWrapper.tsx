@@ -74,6 +74,7 @@ export default function ModalWrapper({
         skillNames={skills.map(({ name }) => name)}
         skillProficiencies={character.skillProficiencies ?? {}}
         loreSkills={character.loreSkills ?? []}
+        baseStats={character.baseStats}
         filterStorageKey={filterStorageKey}
         weaponProficiencies={
           request.type === "weapon"

@@ -7,6 +7,7 @@ import type { UnlockableItem } from "../../utils/selectionUtils";
 import type { ChoiceItem } from "./ChoiceItem";
 import type { ProficiencyTierName } from "../../constants/Proficiency";
 import { PROFICIENCY_LEVELS } from "../../constants/Proficiency";
+import { STRING_TO_STATKEY, type StatKey } from "../../types/StatKey";
 
 const filterCache: Record<string, Record<string, string>> = {};
 
@@ -16,6 +17,7 @@ interface ChoiceModalProps {
   skillNames?: string[];
   skillProficiencies?: Record<string, ProficiencyTierName>;
   loreSkills?: string[];
+  baseStats: Record<StatKey, number>;
   weaponProficiencies?: Record<string, ProficiencyTierName>;
   filterStorageKey?: string;
   confirmLabel: string;
@@ -71,6 +73,7 @@ export default function ChoiceModal({
   skillNames = [],
   skillProficiencies = {},
   loreSkills = [],
+  baseStats,
   weaponProficiencies,
   filterStorageKey,
   confirmLabel,
@@ -111,13 +114,26 @@ export default function ChoiceModal({
     item.level === undefined || Number(item.level) <= effectiveMaxLevel;
   type Prerequisite =
     | { type: "feat"; name: string }
-    | { type: "skill"; name: string; tier: ProficiencyTierName };
+    | { type: "skill"; name: string; tier: ProficiencyTierName }
+    | {
+        type: "stat";
+        stat: StatKey;
+        value: number;
+        relation: "higher" | "less";
+      };
 
   const getPrerequisiteGroups = (item: ChoiceItem): Prerequisite[][] => {
     if (!item.prerequisites || item.name === initialValue) return [];
 
-    return item.prerequisites
+    const groups = item.prerequisites
+      .replace(
+        /\b(PHY|DEX|INT|WIL)\s+(-?\d+)\s+or\s+(?=(?:higher|less)\b)/gi,
+        "$1 $2 __STAT_OR__ ",
+      )
       .split(/\s+or\s+/i)
+      .map((group) => group.replace(/\s+__STAT_OR__\s+/g, " or "));
+
+    return groups
       .map((group) => {
         const requirements: Prerequisite[] = [
           ...[...group.matchAll(/\[([^\]]+)\]/g)].map((match) => ({
@@ -125,6 +141,20 @@ export default function ChoiceModal({
             name: match[1].trim(),
           })),
         ];
+        const statRequirements =
+          /\b(PHY|DEX|INT|WIL)\s+(-?\d+)\s+or\s+(higher|less)\b/gi;
+
+        for (const match of group.matchAll(statRequirements)) {
+          const relation =
+            match[3].toLowerCase() === "higher" ? "higher" : "less";
+          requirements.push({
+            type: "stat",
+            stat: STRING_TO_STATKEY[match[1].toUpperCase()],
+            value: Number(match[2]),
+            relation,
+          });
+        }
+
         const skillRequirements =
           /\b(Untrained|Trained|Expert|Master|Legendary)\s+in\s+([^,[\]]+)/gi;
 
@@ -151,6 +181,12 @@ export default function ChoiceModal({
       return ownedPrerequisiteNameSet.has(requirement.name);
     }
 
+    if (requirement.type === "stat") {
+      return requirement.relation === "higher"
+        ? baseStats[requirement.stat] >= requirement.value
+        : baseStats[requirement.stat] <= requirement.value;
+    }
+
     const skillName = requirement.name.toLowerCase();
     const currentTier =
       skillProficiencyByName.get(skillName) ??
@@ -173,7 +209,9 @@ export default function ChoiceModal({
     const formatRequirement = (requirement: Prerequisite) =>
       requirement.type === "feat"
         ? requirement.name
-        : `${requirement.tier} in ${requirement.name}`;
+        : requirement.type === "skill"
+          ? `${requirement.tier} in ${requirement.name}`
+          : `${requirement.stat} ${requirement.value} or ${requirement.relation}`;
     const missingRequirements =
       groups.length > 1
         ? groups.map((group) => group.map(formatRequirement).join(", "))
