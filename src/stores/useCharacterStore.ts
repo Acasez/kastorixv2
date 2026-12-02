@@ -137,6 +137,7 @@ function mergeCharacter(current: Character, saved: Character): Character {
   return {
     ...current,
     ...saved,
+    attunement: saved.attunement ?? null,
     golem: saved.golem
       ? {
           ...saved.golem,

@@ -54,9 +54,18 @@ export default function SpellsSection() {
   return (
     <div className="p-4 text-white">
       <div className="flex flex-row gap-3 mb-4">
-        <h1 className="text-2xl">
-          Base Spellshaping bonus: {spellshapingBonus}
-        </h1>
+        <div className="flex flex-col text-xl bg-bg-obsidian rounded-2xl p-2 ">
+          <h1 className="">Base Spellshaping bonus: {spellshapingBonus}</h1>
+          {character.attunement && (
+            <h2 className="rounded-2xl">
+              Attunement{" "}
+              <span className="underline text-aquamarine">
+                {character.attunement}
+              </span>{" "}
+              Attuned bonus {attunedBonus}
+            </h2>
+          )}
+        </div>
         <MultiOptionSwitch<VerbalComponent>
           options={["None", "Standard"]}
           value={verbal}
@@ -75,15 +84,6 @@ export default function SpellsSection() {
             })
           }
         />
-        {character.attunement && (
-          <h2 className="text-2xl bg-bg-obsidian p-2 rounded-2xl">
-            Attunement{" "}
-            <span className="underline text-aquamarine">
-              {character.attunement}
-            </span>{" "}
-            Attuned bonus {attunedBonus}
-          </h2>
-        )}
       </div>
       <div className="flex flex-col gap-3">
         {SPELL_RANKS.map((rank) => (
