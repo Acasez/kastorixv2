@@ -54,7 +54,7 @@ export default function SpellsSection() {
   return (
     <div className="p-4 text-white">
       <div className="flex flex-row gap-3 mb-4">
-        <div className="flex flex-col text-xl bg-bg-obsidian rounded-2xl p-2 ">
+        <div className="flex flex-col text-lg bg-bg-obsidian rounded-2xl px-2 p-1 ">
           <h1 className="">Base Spellshaping bonus: {spellshapingBonus}</h1>
           {character.attunement && (
             <h2 className="rounded-2xl">
