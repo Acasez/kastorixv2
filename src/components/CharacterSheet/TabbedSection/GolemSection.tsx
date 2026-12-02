@@ -10,6 +10,7 @@ import AddButton from "./AddButton";
 import { useWeaponModal } from "../../../hooks/useModalActions";
 import WeaponComponent from "../../CommonCreatureComponents/WeaponComponent";
 import weapons from "../../../data/weapons";
+import { getWeaponProficiency } from "../../../utils/weaponProficiency";
 
 export default function GolemSection() {
   const { character } = useCharacter();
@@ -177,10 +178,11 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
                     creatureStats={golem.baseStats}
                     onReplaceWeapon={openWeaponModal}
                     onRemoveWeapon={onRemoveWeapon}
-                    fixedProficiency={
-                      golem.weaponProficiencies[weapon.weaponGroup] ??
-                      "Untrained"
-                    }
+                    fixedProficiency={getWeaponProficiency(
+                      weapon.type,
+                      weapon.weaponGroup,
+                      golem.weaponProficiencies,
+                    )}
                   />
                 ))}
             </div>

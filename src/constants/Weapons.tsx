@@ -22,3 +22,8 @@ export const WEAPON_GROUPS = [
   "Sword",
   "Unarmed",
 ];
+export const SIMPLE_WEAPONS_GROUP = "Simple Weapons";
+export const WEAPON_PROFICIENCY_GROUPS = [
+  ...WEAPON_GROUPS,
+  SIMPLE_WEAPONS_GROUP,
+];

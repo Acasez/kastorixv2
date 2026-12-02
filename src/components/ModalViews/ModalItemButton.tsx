@@ -3,6 +3,7 @@ import type { ChoiceItem } from "./ChoiceItem";
 import ActionIcon from "../Actions/ActionIcon";
 import { profColors } from "../../constants/TailwindColors";
 import type { ProficiencyTierName } from "../../constants/Proficiency";
+import { getWeaponProficiency } from "../../utils/weaponProficiency";
 
 interface ModalItemButtonProps {
   item: ChoiceItem;
@@ -29,7 +30,7 @@ export default function ModalItemButton({
 }: ModalItemButtonProps) {
   const disabled = isDisabled(item);
   const weaponProficiency = item.weaponGroup
-    ? (weaponProficiencies?.[item.weaponGroup] ?? "Untrained")
+    ? getWeaponProficiency(item.type, item.weaponGroup, weaponProficiencies)
     : undefined;
 
   return (

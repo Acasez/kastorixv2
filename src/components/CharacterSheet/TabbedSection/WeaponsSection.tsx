@@ -4,6 +4,7 @@ import weapons from "../../../data/weapons";
 import { useWeaponModal } from "../../../hooks/useModalActions";
 import AddButton from "./AddButton";
 import WeaponProficiencyTab from "../../CommonCreatureComponents/WeaponProficiencyTab";
+import { getWeaponProficiency } from "../../../utils/weaponProficiency";
 
 export default function StrikesSection() {
   const { character, updateCharacter } = useCharacter();
@@ -29,10 +30,11 @@ export default function StrikesSection() {
                   weapon={weapon}
                   onReplaceWeapon={openWeaponModal}
                   onRemoveWeapon={onRemoveWeapon}
-                  fixedProficiency={
-                    character.weaponProficiencies[weapon.weaponGroup] ??
-                    "Untrained"
-                  }
+                  fixedProficiency={getWeaponProficiency(
+                    weapon.type,
+                    weapon.weaponGroup,
+                    character.weaponProficiencies,
+                  )}
                 />
               ))}
           </div>

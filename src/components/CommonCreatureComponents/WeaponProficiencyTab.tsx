@@ -1,4 +1,4 @@
-import { WEAPON_GROUPS } from "../../constants/Weapons";
+import { WEAPON_PROFICIENCY_GROUPS } from "../../constants/Weapons";
 import ProficiencyMarker from "./ProficiencyMarker";
 
 interface WeaponProficiencyTabProps {
@@ -14,8 +14,11 @@ export default function WeaponProficiencyTab({
         {golem ? "Golem Weapon Groups" : "Weapon Groups"}
       </h1>
       <div className="flex flex-wrap gap-3 m-2">
-        {WEAPON_GROUPS.map((weaponGroup) => (
-          <div className="flex flex-row gap-2 border-aquamarine border rounded-md px-1 py-0.5">
+        {WEAPON_PROFICIENCY_GROUPS.map((weaponGroup) => (
+          <div
+            key={weaponGroup}
+            className="flex flex-row gap-2 border-aquamarine border rounded-md px-1 py-0.5"
+          >
             <p className="text-center">{weaponGroup}</p>
             <ProficiencyMarker
               skillName={weaponGroup}
