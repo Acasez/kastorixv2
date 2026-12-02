@@ -5,12 +5,12 @@ export const TECHNIQUE_RANKS = [
     unlockedAtLevel: 0,
   },
   {
-    name: "Advanced",
+    name: "Refined",
     rank: 2,
     unlockedAtLevel: 4,
   },
   {
-    name: "Complex",
+    name: "Superior",
     rank: 3,
     unlockedAtLevel: 8,
   },
@@ -20,7 +20,7 @@ export const TECHNIQUE_RANKS = [
     unlockedAtLevel: 12,
   },
   {
-    name: "Blade Art",
+    name: "Grandmaster",
     rank: 5,
     unlockedAtLevel: 16,
   },
