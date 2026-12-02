@@ -1,6 +1,7 @@
 import type { Action } from "../../../types/Action";
 import { getActionIcons } from "../../../utils/actionUtils";
 import ActionIcon from "../../Actions/ActionIcon";
+import TraitComponent from "../../CommonCreatureComponents/TraitComponent";
 
 interface ActionRowProps {
   action: Action;
@@ -63,10 +64,15 @@ export default function ActionRow({
           )}
           <div className="mt-2 whitespace-pre-line">{action.description}</div>
           {action.traits && (
-            <p>
-              <strong>Traits:</strong>{" "}
-              {action.traits?.map((a) => a.name).join(", ")}
-            </p>
+            <div className="flex flex-wrap items-center gap-1 mt-1">
+              {action.traits.map((trait) => (
+                <TraitComponent
+                  trait={trait}
+                  key={trait.name}
+                  className="flex-1 text-center"
+                />
+              ))}
+            </div>
           )}
           {action.sourceType !== "Base" && action.source && (
             <p className="mt-2 text-gray-400">
