@@ -15,12 +15,18 @@ export default function SpellsSection() {
 
   // Derived, never stored in local state
   const spellshapingBonus = useMemo(() => {
-    const verbalBonus =
-      verbal === "Standard"
-        ? character.baseStats.INT
-        : verbal === "Attuned"
-          ? character.baseStats.WIL
+    const verbalBonus = verbal === "Standard" ? character.baseStats.INT : 0;
+    const somaticBonus =
+      somatic === "One Handed"
+        ? Math.floor(character.baseStats.DEX / 2)
+        : somatic === "Two Handed"
+          ? character.baseStats.DEX
           : 0;
+    return verbalBonus + somaticBonus;
+  }, [verbal, somatic, character.baseStats]);
+
+  const attunedBonus = useMemo(() => {
+    const verbalBonus = verbal === "Standard" ? character.baseStats.WIL : 0;
     const somaticBonus =
       somatic === "One Handed"
         ? Math.floor(character.baseStats.DEX / 2)
@@ -52,7 +58,7 @@ export default function SpellsSection() {
           Base Spellshaping bonus: {spellshapingBonus}
         </h1>
         <MultiOptionSwitch<VerbalComponent>
-          options={["None", "Standard", "Attuned"]}
+          options={["None", "Standard"]}
           value={verbal}
           onChange={(v) =>
             updateCharacter({
@@ -63,15 +69,19 @@ export default function SpellsSection() {
         <MultiOptionSwitch<SomaticComponent>
           options={["None", "One Handed", "Two Handed"]}
           value={somatic}
-          onChange={(v) =>
+          onChange={(s) =>
             updateCharacter({
-              spellShaping: { ...character.spellShaping, somatic: v },
+              spellShaping: { ...character.spellShaping, somatic: s },
             })
           }
         />
         {character.attunement && (
-          <h2 className="text-2xl">
-            Attunement <span className="underline">{character.attunement}</span>
+          <h2 className="text-2xl bg-bg-obsidian p-2 rounded-2xl">
+            Attunement{" "}
+            <span className="underline text-aquamarine">
+              {character.attunement}
+            </span>{" "}
+            Attuned bonus {attunedBonus}
           </h2>
         )}
       </div>
@@ -84,6 +94,7 @@ export default function SpellsSection() {
             manaCost={rank.manaCost}
             unlockedAtLevel={rank.unlockedAtLevel}
             baseSpellshapingBonus={spellshapingBonus}
+            attunedBonus={attunedBonus}
             selectedSpells={spells.filter(
               (spell) =>
                 spell.rank === `(${rank.rank}) ${rank.name}` &&

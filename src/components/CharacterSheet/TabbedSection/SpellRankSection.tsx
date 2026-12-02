@@ -15,6 +15,7 @@ interface SpellRankSectionProps {
   onRemoveSpell: (spellName: string) => void;
   selectedSpells: Spell[];
   baseSpellshapingBonus: number;
+  attunedBonus: number;
 }
 
 export default function SpellRankSection({
@@ -27,6 +28,7 @@ export default function SpellRankSection({
   onRemoveSpell,
   selectedSpells,
   baseSpellshapingBonus,
+  attunedBonus,
 }: SpellRankSectionProps) {
   const { character } = useCharacter();
   const maxKnownSpells = Math.max(
@@ -61,7 +63,16 @@ export default function SpellRankSection({
             spell={spell}
             onRemoveSpell={onRemoveSpell}
             onReplaceSpell={onReplaceSpell}
-            baseSpellshapingBonus={baseSpellshapingBonus}
+            baseSpellshapingBonus={
+              spell.aspects.some(
+                (aspect) => aspect.name === character.attunement,
+              )
+                ? attunedBonus
+                : baseSpellshapingBonus
+            }
+            attuned={spell.aspects.some(
+              (aspect) => aspect.name === character.attunement,
+            )}
             rankName={rankName}
           />
         ))}

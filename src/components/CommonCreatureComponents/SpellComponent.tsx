@@ -13,6 +13,7 @@ interface SpellComponentProps {
   onReplaceSpell: (rankName: string, spellName: string) => void;
   onRemoveSpell: (spellName: string) => void;
   baseSpellshapingBonus: number;
+  attuned?: boolean;
   rankName: string;
   proficiency?: ProficiencyTierName;
   onProficiencyChange?: (proficiency: ProficiencyTierName) => void;
@@ -23,6 +24,7 @@ export default function SpellComponent({
   onReplaceSpell,
   onRemoveSpell,
   baseSpellshapingBonus,
+  attuned,
   rankName,
   proficiency,
   onProficiencyChange,
@@ -109,9 +111,11 @@ export default function SpellComponent({
           if ((event.target as HTMLElement).closest("button")) return;
           onRemoveSpell(spell.name);
         }}
-        className={
-          "flex flex-col gap-1 border border-gray-400 rounded px-2 py-1"
-        }
+        className={`
+          flex flex-col gap-1 border  rounded px-2 py-1${
+            attuned ? "border-5 border-aquamarine" : "border-gray-400"
+          } 
+        `}
       >
         <div className="flex items-center gap-1">
           <span>{spell.name}</span>
