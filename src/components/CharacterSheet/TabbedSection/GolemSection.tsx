@@ -143,6 +143,15 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
             </div>
           ))}
         </dl>
+        <div className="mt-3">
+          <dt className="text-sm text-gray-400">Speeds</dt>
+          <dd className="font-medium">
+            {Object.entries(golem.speeds)
+              .filter(([, value]) => value > 0)
+              .map(([type, value]) => `${type}: ${value}`)
+              .join(", ") || "-"}
+          </dd>
+        </div>
         {Object.keys(getCompactResistances(golem.resistances)).length > 0 && (
           <ResistanceDisplay resistances={golem.resistances} />
         )}

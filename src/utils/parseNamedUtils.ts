@@ -8,10 +8,12 @@ function parseNamedAmounts<T extends string>(
 
   const out: { name: T; amount: number }[] = [];
   for (const part of parts) {
-    const match = part.trim().match(/^(-?\d+)\s+(.+)$/);
+    const match = part
+      .trim()
+      .match(/^(?:\(([+-]?\d+)\)|([+-]?\d+))\s+(.+)$/);
     if (!match) continue;
-    const name = match[2].trim() as T;
-    const amount = Number(match[1]);
+    const name = match[3].trim() as T;
+    const amount = Number(match[1] ?? match[2]);
     const existing = out.find((s) => s.name === name);
     if (existing) existing.amount += amount;
     else out.push({ name, amount });
