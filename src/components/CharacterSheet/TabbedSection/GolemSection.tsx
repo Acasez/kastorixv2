@@ -14,6 +14,8 @@ import { getWeaponProficiency } from "../../../utils/weaponProficiency";
 import golemMarkdown from "../../../markdown/GolemCompanion.md?raw";
 import { parseMarkdownByHeaders } from "../../../utils/parseMarkdown";
 import MarkdownSection from "../../Content/MarkdownSection";
+import { getCompactResistances } from "../../../utils/characterResistances";
+import ResistanceDisplay from "../OtherInfoSection/ResistanceDisplay";
 
 const DESC = parseMarkdownByHeaders(golemMarkdown);
 
@@ -102,8 +104,8 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
 
   return (
     <div className="p-4 text-white">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-gray-500 pb-3">
-        <div>
+      <div className="mb-5 flex flex-row items-center justify-between gap-2 border-b border-gray-500 pb-3">
+        <div className="">
           <h1 className="text-2xl font-bold">{golemModel.name} Golem</h1>
           <p className="mt-1 text-gray-300">{golemModel.description}</p>
         </div>
@@ -115,6 +117,11 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
             maxEditable={false}
             onChange={(newHealth) => updateGolem({ health: newHealth })}
           />
+        </div>
+        <div>
+          <h1 className="text-2xl font-bold">
+            Golemmancer {character.baseStats.INT + 2}
+          </h1>
         </div>
       </div>
 
@@ -136,6 +143,9 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
             </div>
           ))}
         </dl>
+        {Object.keys(getCompactResistances(golem.resistances)).length > 0 && (
+          <ResistanceDisplay resistances={golem.resistances} />
+        )}
       </section>
 
       <WeaponProficiencyTab golem={true} />

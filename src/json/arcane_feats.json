@@ -868,20 +868,6 @@
         "gadgets": ""
     },
     {
-        "name": "Improved Design",
-        "traits": "",
-        "description": "You've improved your golem's skillset.\nAll of its proficiency levels increase (max Expert).\nYour proficiency level in Crafting or Arcana increases (max Master).",
-        "unlockedActions": "",
-        "prerequisites": "[Golemcrafter]",
-        "level": "9",
-        "repeatable": "",
-        "unlockedFeats": "",
-        "spellsLearned": "",
-        "metamagicsLearned": "",
-        "choice": "",
-        "gadgets": ""
-    },
-    {
         "name": "Master of Many Magics",
         "traits": "",
         "description": "You have practiced many types of magic. \nGain three level 4 or lower Arcane Feats.",
@@ -1050,20 +1036,6 @@
         "gadgets": ""
     },
     {
-        "name": "Masterwork Golem",
-        "traits": "Golem",
-        "description": "Your golem has no imperfections.\nAll of its proficiency levels increase (max Master).\nYour proficiency level in Crafting or Arcana increases (max Legendary).",
-        "unlockedActions": "",
-        "prerequisites": "[Improved Design]",
-        "level": "14",
-        "repeatable": "",
-        "unlockedFeats": "",
-        "spellsLearned": "",
-        "metamagicsLearned": "",
-        "choice": "",
-        "gadgets": ""
-    },
-    {
         "name": "Archmage Spellcraft",
         "traits": "",
         "description": "Archmage spells bring the greatest magic most people see in their lives.\nYou learn 2 + your INT archmage spells of your choosing.\nYou can choose this feat multiple times.",
@@ -1125,20 +1097,6 @@
         "description": "Bring forth devastation.\nYour proficiency level with Area spells increases (max Legendary).\nYou learn the Expand Spell metamagic and can use it without modifying spell DCs.\nYou can spend a focus point to reroll the damage of an Area spell (as many times as you want).",
         "unlockedActions": "",
         "prerequisites": "",
-        "level": "18",
-        "repeatable": "",
-        "unlockedFeats": "",
-        "spellsLearned": "",
-        "metamagicsLearned": "",
-        "choice": "",
-        "gadgets": ""
-    },
-    {
-        "name": "Legendary Golemsmith",
-        "traits": "Golem",
-        "description": "Your golem will be studied for generations.\nAll of its proficiency levels increase (max Legendary).\nYour proficiency level in Crafting or Arcana increases (max Legendary).",
-        "unlockedActions": "",
-        "prerequisites": "[Masterwork Golem]",
         "level": "18",
         "repeatable": "",
         "unlockedFeats": "",

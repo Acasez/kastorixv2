@@ -16,26 +16,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
-    },
-    {
-        "name": "Halfborn",
-        "traits": "",
-        "description": "You have strong connection of another ancestry\nChoose a species and gain the halfborn for it. \nYou may also pick ancestry feats from it.",
-        "unlockedActions": "",
-        "prerequisites": "",
-        "level": "1",
-        "unlockedFeats": "",
-        "speeds": "",
-        "resistances": "",
-        "choice": "",
-        "choiceValueTarget": "",
-        "health": "",
-        "mana": "",
-        "spellsLearned": "",
-        "metamagicsLearned": "",
-        "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Attunement",
@@ -54,7 +36,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Battle Master",
@@ -73,7 +56,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Crafting Prodigy",
@@ -92,7 +76,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "(3) Basic, (3) Refined",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Experienced",
@@ -111,7 +96,28 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
+    },
+    {
+        "name": "Halfborn",
+        "traits": "",
+        "description": "You have strong connection of another ancestry\nChoose a species and gain the halfborn for it. \nYou may also pick ancestry feats from it.",
+        "unlockedActions": "",
+        "prerequisites": "",
+        "level": "1",
+        "unlockedFeats": "",
+        "speeds": "",
+        "resistances": "",
+        "choice": "",
+        "choiceValueTarget": "",
+        "health": "",
+        "mana": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "techniquesLearned": "",
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Imbued Weapon",
@@ -130,7 +136,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Large Mana Well",
@@ -149,7 +156,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Remnant Connection",
@@ -168,7 +176,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Soulsight",
@@ -187,7 +196,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Swift",
@@ -206,7 +216,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Tough",
@@ -225,7 +236,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Voidchild",
@@ -244,7 +256,8 @@
         "spellsLearned": "(3) Apprentice",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Danger Sense",
@@ -263,7 +276,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Force of Personality",
@@ -282,13 +296,14 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Golemcrafter",
         "traits": "Golem",
         "description": "You have created a golem companion that follows you around.\nYour proficiency level in Golem Lore and Crafting increases (max Expert).\nSee the golem companion page for more information.\nIf it is reduced to 0 hit points it is disabled and can be repaired with an hour's work at a workbench.\nOnce per turn, when you or your Golem takes an action, the other one can take one as a free action.",
-        "unlockedActions": "",
+        "unlockedActions": "Repair Golem, Stabilize Golem, Recharge Golem",
         "prerequisites": "",
         "level": "4",
         "unlockedFeats": "",
@@ -301,7 +316,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": "Trained"
     },
     {
         "name": "Magical Genius",
@@ -320,7 +336,8 @@
         "spellsLearned": "(INT) Unlocked",
         "metamagicsLearned": "(INT) Metamagic",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Nimble as a Fox",
@@ -339,7 +356,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Physical Might",
@@ -358,7 +376,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Protective Aura",
@@ -377,7 +396,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Reactive",
@@ -396,7 +416,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Soulbond",
@@ -415,7 +436,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "All Rounded",
@@ -434,7 +456,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Aspect Infusion",
@@ -453,7 +476,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Faster Than The Eye",
@@ -472,7 +496,28 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
+    },
+    {
+        "name": "Improved Design",
+        "traits": "Golem",
+        "description": "You've improved your golem's skillset.\nAll of its proficiency levels increase (max Expert).\nIncrease its PHY and DEX one step each.\nYour proficiency level in Crafting or Arcana increases (max Master).",
+        "unlockedActions": "",
+        "prerequisites": "[Golemcrafter]",
+        "level": "8",
+        "unlockedFeats": "",
+        "speeds": "",
+        "resistances": "",
+        "choice": "",
+        "choiceValueTarget": "",
+        "health": "",
+        "mana": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "techniquesLearned": "",
+        "gadgets": "",
+        "golemProf": "Expert"
     },
     {
         "name": "Mana Blooded",
@@ -491,7 +536,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Brutal Critical",
@@ -510,7 +556,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Darkvision",
@@ -529,7 +576,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Efficient Manaweaver",
@@ -537,7 +585,7 @@
         "description": "Your skills at spellweaving lets you use less mana for all spells.\nWhen you cast a spell reduce its cost by its rank.",
         "unlockedActions": "",
         "prerequisites": "",
-        "level": "",
+        "level": "12",
         "unlockedFeats": "",
         "speeds": "",
         "resistances": "",
@@ -548,7 +596,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
     },
     {
         "name": "Legendary Gadgetsmith",
@@ -567,34 +616,16 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": "(2) Gadget"
+        "gadgets": "(2) Gadget",
+        "golemProf": ""
     },
     {
-        "name": "Elementalization",
-        "traits": "Aspect, Attunement",
-        "description": "The connection to your aspect is so strong you have now become partly elemental in nature.\nGain a bonus depending on your aspect.\nYou require 10 mana per hour.\nYou learn all the apprentice and adept spells connected to your aspect.\nYou gain the elemental trait.",
+        "name": "Masterwork Golem",
+        "traits": "Golem",
+        "description": "Your golem has no imperfections.\nAll of its proficiency levels increase (max Master).\nIncrease its PHY and DEX one step each.\nYour proficiency level in Crafting or Arcana increases (max Legendary).",
         "unlockedActions": "",
-        "prerequisites": "[Aspect Infusion]",
-        "level": "16",
-        "unlockedFeats": "",
-        "speeds": "[Aspect Infusion]",
-        "resistances": "",
-        "choice": "Aspects",
-        "choiceValueTarget": "elementalization",
-        "health": "",
-        "mana": "",
-        "spellsLearned": "(3) Apprentice, (3) Adept",
-        "metamagicsLearned": "",
-        "techniquesLearned": "",
-        "gadgets": ""
-    },
-    {
-        "name": "Mana Hungry",
-        "traits": "",
-        "description": "Your mana well hungers, never satisfied.\nAt the start of each turn you can spend 1 focus point to regain mana as if you had done a successful (one action) Harness Mana action.",
-        "unlockedActions": "",
-        "prerequisites": "",
-        "level": "16",
+        "prerequisites": "[Improved Design]",
+        "level": "12",
         "unlockedFeats": "",
         "speeds": "",
         "resistances": "",
@@ -605,26 +636,8 @@
         "spellsLearned": "",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
-    },
-    {
-        "name": "Unyielding Focus",
-        "traits": "",
-        "description": "You always keep your mind clear and focused in battle.\nAt the start of each turn you regain one focus point.\nYou have advantage on saves with the Mental trait.",
-        "unlockedActions": "",
-        "prerequisites": "",
-        "level": "16",
-        "unlockedFeats": "",
-        "speeds": "",
-        "resistances": "",
-        "choice": "",
-        "choiceValueTarget": "",
-        "health": "",
-        "mana": "",
-        "spellsLearned": "",
-        "metamagicsLearned": "",
-        "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": "Master"
     },
     {
         "name": "Attunement Mastery",
@@ -643,6 +656,87 @@
         "spellsLearned": "(2) Unlocked",
         "metamagicsLearned": "",
         "techniquesLearned": "",
-        "gadgets": ""
+        "gadgets": "",
+        "golemProf": ""
+    },
+    {
+        "name": "Elementalization",
+        "traits": "Aspect, Attunement",
+        "description": "The connection to your aspect is so strong you have now become partly elemental in nature.\nGain a bonus depending on your aspect.\nYou require 10 mana per hour.\nYou learn all the apprentice and adept spells connected to your aspect.\nYou gain the elemental trait.",
+        "unlockedActions": "",
+        "prerequisites": "[Aspect Infusion]",
+        "level": "16",
+        "unlockedFeats": "",
+        "speeds": "[Aspect Infusion]",
+        "resistances": "",
+        "choice": "Aspects",
+        "choiceValueTarget": "elementalization",
+        "health": "",
+        "mana": "",
+        "spellsLearned": "(3) Apprentice, (3) Adept",
+        "metamagicsLearned": "",
+        "techniquesLearned": "",
+        "gadgets": "",
+        "golemProf": ""
+    },
+    {
+        "name": "Legendary Golemsmith",
+        "traits": "Golem",
+        "description": "Your golem will be studied for generations.\nAll of its proficiency levels increase (max Legendary).\nIncrease its PHY and DEX one step each.\nYour proficiency level in Crafting or Arcana increases (max Legendary).",
+        "unlockedActions": "",
+        "prerequisites": "[Masterwork Golem]",
+        "level": "16",
+        "unlockedFeats": "",
+        "speeds": "",
+        "resistances": "",
+        "choice": "",
+        "choiceValueTarget": "",
+        "health": "",
+        "mana": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "techniquesLearned": "",
+        "gadgets": "",
+        "golemProf": "Legendary"
+    },
+    {
+        "name": "Mana Hungry",
+        "traits": "",
+        "description": "Your mana well hungers, never satisfied.\nAt the start of each turn you can spend 1 focus point to regain mana as if you had done a successful (one action) Harness Mana action.",
+        "unlockedActions": "",
+        "prerequisites": "",
+        "level": "16",
+        "unlockedFeats": "",
+        "speeds": "",
+        "resistances": "",
+        "choice": "",
+        "choiceValueTarget": "",
+        "health": "",
+        "mana": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "techniquesLearned": "",
+        "gadgets": "",
+        "golemProf": ""
+    },
+    {
+        "name": "Unyielding Focus",
+        "traits": "",
+        "description": "You always keep your mind clear and focused in battle.\nAt the start of each turn you regain one focus point.\nYou have advantage on saves with the Mental trait.",
+        "unlockedActions": "",
+        "prerequisites": "",
+        "level": "16",
+        "unlockedFeats": "",
+        "speeds": "",
+        "resistances": "",
+        "choice": "",
+        "choiceValueTarget": "",
+        "health": "",
+        "mana": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "techniquesLearned": "",
+        "gadgets": "",
+        "golemProf": ""
     }
 ]

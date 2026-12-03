@@ -10,6 +10,7 @@ import {
 } from "../utils/characterResistances";
 import { getFeatCollectionsFromSelections } from "../utils/featSelections";
 import { devtools } from "zustand/middleware";
+import { withGolemStats } from "../utils/golemStats";
 
 export type Track = { current: number; max: number };
 
@@ -64,11 +65,14 @@ export type CharacterChoiceValueKey = {
 export type Golem = {
   model: string;
   weapons: string[];
+  proficiencyLevel: ProficiencyTierName;
   weaponProficiencies: Record<string, ProficiencyTierName>;
   health: Track;
   actions: string[];
   upgrades: string[];
   baseStats: Record<StatKey, number>;
+  speeds: Record<SpeedTypes, number>;
+  resistances: Record<string, number>;
 };
 
 type CharacterState = {
@@ -176,14 +180,14 @@ function mergeCharacter(current: Character, saved: Character): Character {
     ),
     attunement: saved.attunement ?? null,
     golem: saved.golem
-      ? {
+      ? withGolemStats({
           ...saved.golem,
           weaponProficiencies: saved.golem.weaponProficiencies ?? {},
           health: {
             ...current.golem?.health,
             ...saved.golem.health,
           },
-        }
+        })
       : null,
     baseStats: { ...current.baseStats, ...saved.baseStats },
     weaponProficiencies: saved.weaponProficiencies ?? {},
@@ -216,6 +220,9 @@ export const useCharacterStore = create<CharacterState>()(
         set({
           character: {
             ...newCharacter,
+            golem: newCharacter.golem
+              ? withGolemStats(newCharacter.golem)
+              : null,
             generalFeats: mergeFeatNames(
               newCharacter.generalFeats,
               selectedFeatCollections.generalFeats,
@@ -249,6 +256,7 @@ export const useCharacterStore = create<CharacterState>()(
         set({
           character: {
             ...updated,
+            golem: updated.golem ? withGolemStats(updated.golem) : null,
             ...selectedFeatCollections,
             speeds: getCharacterSpeeds(updated),
             resistances: getCharacterResistances(updated),

@@ -5,8 +5,8 @@ import OpenModalButton from "../OpenModalButton";
 import ConditionDisplay from "./ConditionDisplay";
 import { getCompactResistances } from "../../../utils/characterResistances";
 import { useModal } from "../../../hooks/useModal";
-import ResistanceMarker from "./ResistanceMarker";
 import FocusPointsDisplay from "./FocusPointsDisplay";
+import ResistanceDisplay from "./ResistanceDisplay";
 
 export default function OtherStatSection() {
   const { character, passivePerception, passiveManasense } = useCharacter();
@@ -36,24 +36,7 @@ export default function OtherStatSection() {
           </div>
 
           {Object.keys(getCompactResistances(character.resistances)).length >
-            0 && (
-            <div className=" mb-2">
-              <h1 className="text-striking text-center text-3xl underline mb-2">
-                Resistances
-              </h1>
-              <div className="flex flex-wrap w-max max-w-120 gap-1">
-                {Object.entries(getCompactResistances(character.resistances))
-                  .filter(([, value]) => value > 0)
-                  .map(([type, value]) => (
-                    <ResistanceMarker
-                      key={type}
-                      damageType={type}
-                      value={value}
-                    />
-                  ))}
-              </div>
-            </div>
-          )}
+            0 && <ResistanceDisplay resistances={character.resistances} />}
           <OpenModalButton
             label={character.armor != "" ? character.armor : "Select Armor"}
             itemChosen={Boolean(character.armor)}

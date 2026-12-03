@@ -105,8 +105,8 @@
     },
     {
         "name": "Soul Link",
-        "description": "You set up a crystal connection to connect the golem to your soul, giving you a few benefits.\nYou can see and hear from your golem's location.\nYou can command your golem without verbal commands, and the range of your commands is now 20 tiles.\nYou can recharge Capacitor Upgrades within that range.",
-        "prerequisites": "Trained in Souls Lore or Expert in Arcana",
+        "description": "You set up a crystal connection to connect the golem to your soul, giving you a few benefits.\nYou can see and hear from your golem's location.\nYou can command your golem without verbal commands, and the range of your commands is now 20 tiles.\nYou can also recharge your golems Capacitor within that range.",
+        "prerequisites": "Trained in Souls Lore",
         "level": "4",
         "golemWeapon": "",
         "unlockedActions": "",
@@ -144,7 +144,7 @@
     },
     {
         "name": "Fire Capacitor",
-        "description": "You install a flame throwing projector in your golem.\nYour golem gets the Fire Capacitor action.\nAfter use, you must then recharge the capacitor with 5 mana as an action while adjacent to your golem.",
+        "description": "You install a flame throwing projector in your golem.\nYour golem gets the Fire Capacitor action.\nIncrease your golems extra capacitor storage by 5",
         "prerequisites": "",
         "level": "6",
         "golemWeapon": "",
@@ -157,7 +157,7 @@
     },
     {
         "name": "Frost Capacitor",
-        "description": "You install a chilling projector in your golem.\nYour golem gets the Frost Capacitor action.\nAfter use, you must then recharge the capacitor with 5 mana as an action while adjacent to your golem.",
+        "description": "You install a chilling projector in your golem.\nYour golem gets the Frost Capacitor action.\nIncrease your golems extra capacitor storage by 5",
         "prerequisites": "",
         "level": "6",
         "golemWeapon": "",
@@ -170,7 +170,7 @@
     },
     {
         "name": "Lightning Capacitor",
-        "description": "You install a lightning projecting device into your golem.\nYour golem gets the Lightning Capacitor action.\nAfter use, you must then recharge the capacitor with 5 mana as an action while adjacent to your golem.",
+        "description": "You install a lightning projecting device into your golem.\nYour golem gets the Lightning Capacitor action.\nIncrease your golems extra capacitor storage by 5",
         "prerequisites": "",
         "level": "6",
         "golemWeapon": "",
@@ -273,19 +273,6 @@
         "techniquesLearned": ""
     },
     {
-        "name": "Upgraded Components",
-        "description": "With some upgraded components, your golem is now stronger or faster than before.\nIncrease your golem's PHY or DEX by 1. \nYou may choose this upgrade multiple times.",
-        "prerequisites": "",
-        "level": "6",
-        "golemWeapon": "",
-        "unlockedActions": "",
-        "healthBase": "",
-        "healthIncrease": "",
-        "resistances": "",
-        "speeds": "",
-        "techniquesLearned": ""
-    },
-    {
         "name": "Advanced Programmed Tactics",
         "description": "You've programmed in more advanced maneuvers\nYour golem learns two advanced techniques.\nThis upgrade can be taken multiple times, choosing new techniques.",
         "prerequisites": "[Programmed Tactics]",
@@ -326,7 +313,7 @@
     },
     {
         "name": "Capacitor Upcharge",
-        "description": "You have upgraded your golem's capacitors, allowing you to channel more mana into destructive magic.\nWhen using a capacitor action you may overcharge it, increasing the damage and size.\nIf you do, your golem becomes Stunned 1 and needs 15 mana before the capacitor can be recharged.\nFire Capacitor: 8d6 damage, 7-tile cone.\nLightning Capacitor: 5d12 damage, 2-tile-wide, 12-tile-long line.\nFrost Capacitor: 7d4 damage, 5-tile cone. The Frozen condition works on Large creatures.",
+        "description": "You have upgraded your golem's capacitors, allowing you to channel more mana into destructive magic.\nWhen using a capacitor action your golem may spend 15 mana to overcharge the capacitor, increasing the damage and size.\nFire Capacitor: 8d6 damage, 7-tile cone.\nLightning Capacitor: 5d12 damage, 2-tile-wide, 12-tile-long line.\nFrost Capacitor: 7d4 damage, 5-tile cone. The Frozen condition works on Large creatures.\nAfterwards, your golem becomes Stunned 1",
         "prerequisites": "",
         "level": "12",
         "golemWeapon": "",
@@ -387,6 +374,19 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "(5) Fly",
+        "techniquesLearned": ""
+    },
+    {
+        "name": "Possess Golem",
+        "description": "As long as you can think can control your golem, even while your body is disabled.\nAs long as you are within reach of your golem and not stunned or unconsius, your golem can take it's standard amount of actions each turn, even you would be normally unable to take actions.",
+        "prerequisites": "[Soul Link]",
+        "level": "14",
+        "golemWeapon": "",
+        "unlockedActions": "",
+        "healthBase": "",
+        "healthIncrease": "",
+        "resistances": "",
+        "speeds": "",
         "techniquesLearned": ""
     }
 ]
