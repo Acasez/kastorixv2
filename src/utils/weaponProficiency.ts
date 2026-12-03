@@ -8,7 +8,7 @@ export function getWeaponProficiency(
   proficiencies: Record<string, ProficiencyTierName> | undefined,
 ): ProficiencyTierName {
   const groupProficiency =
-    (weaponGroup && proficiencies?.[weaponGroup]) ?? "Untrained";
+    (weaponGroup ? proficiencies?.[weaponGroup] : undefined) ?? "Untrained";
 
   if (weaponType !== "Simple") {
     return groupProficiency;
