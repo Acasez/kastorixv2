@@ -70,6 +70,7 @@ export default function MarkdownSection({
   const components: Components = {
     p: ({ children }) => <p>{transformChildren(children)}</p>,
     li: ({ children }) => <li>{transformChildren(children)}</li>,
+    strong: ({ children }) => <strong className="font-bold">{children}</strong>,
   };
 
   return (

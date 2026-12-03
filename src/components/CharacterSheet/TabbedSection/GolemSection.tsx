@@ -11,6 +11,11 @@ import { useWeaponModal } from "../../../hooks/useModalActions";
 import WeaponComponent from "../../CommonCreatureComponents/WeaponComponent";
 import weapons from "../../../data/weapons";
 import { getWeaponProficiency } from "../../../utils/weaponProficiency";
+import golemMarkdown from "../../../markdown/GolemCompanion.md?raw";
+import { parseMarkdownByHeaders } from "../../../utils/parseMarkdown";
+import MarkdownSection from "../../Content/MarkdownSection";
+
+const DESC = parseMarkdownByHeaders(golemMarkdown);
 
 export default function GolemSection() {
   const { character } = useCharacter();
@@ -188,6 +193,9 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
             </div>
           </div>
         </section>
+      </div>
+      <div className="bg-bg-rules rounded-2xl">
+        <MarkdownSection description={DESC.Overview} />
       </div>
     </div>
   );
