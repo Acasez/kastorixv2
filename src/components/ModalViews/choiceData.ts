@@ -218,6 +218,7 @@ export function getChoiceData(request: ModalRequest): ChoiceData {
       name: speciesItem.name,
       details: [
         ...createDetails(speciesItem, [
+          { label: "", valueKey: "description", flavor: true },
           { label: "Size", valueKey: "size" },
           { label: "Starting Health", valueKey: "health" },
           { label: "Starting Mana", valueKey: "mana" },

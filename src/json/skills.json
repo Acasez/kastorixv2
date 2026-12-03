@@ -42,12 +42,6 @@
         "description": "Lying, omitting the truth"
     },
     {
-        "name": "History",
-        "stat": "INT",
-        "armorPenalties": "",
-        "description": "Knowledge of the past"
-    },
-    {
         "name": "Insight",
         "stat": "WIL",
         "armorPenalties": "",

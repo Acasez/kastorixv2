@@ -46,6 +46,7 @@ export default function SpeciesModal({ closeModal }: SpeciesModalProps) {
 
               <div className="grid grid-cols-2 gap-4 mt-4">
                 <div>
+                  <p>{selectedSpecies.description}</p>
                   <p>
                     <span className="font-bold">Size: </span>
                     {selectedSpecies.size}

@@ -46,12 +46,12 @@
     },
     {
         "name": "Noble",
-        "description": "You come from a wealthy or influential family.\nYou are trained in two of Society, Insight, History and Persuasion.\nYou gain the Skilled feat.\nYou start with 15 gold pieces and have a seal from your house.",
+        "description": "You come from a wealthy or influential family.\nYou are trained in two of Society, Insight and Persuasion.\nYou gain the Skilled feat.\nYou start with 15 gold pieces and have a seal from your house.",
         "generalFeat": "Skilled"
     },
     {
         "name": "Scholar",
-        "description": "You have spent years studying a specific field of knowledge.\nYou are trained in Academia Lore.\nYou are also trained in Arcana, History or Nature.\nYou gain the Dedicated Student feat.\nYou start with a book on your field of study and 5 gold pieces.",
+        "description": "You have spent years studying a specific field of knowledge.\nYou are trained in Academia Lore.\nYou are also trained in Arcana, Crafting or Nature.\nYou gain the Dedicated Student feat.\nYou start with a book on your field of study and 5 gold pieces.",
         "generalFeat": "Dedicated Student"
     },
     {

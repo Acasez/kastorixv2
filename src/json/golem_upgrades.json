@@ -10,7 +10,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Ballista",
@@ -23,7 +24,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Elemental Ward",
@@ -36,7 +38,8 @@
         "healthIncrease": "",
         "resistances": "(3) Elemental",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Feathersteel Wings",
@@ -49,7 +52,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "(4) Glide",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Golem Mount",
@@ -62,7 +66,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Integrated Weapon",
@@ -75,7 +80,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Programmed Tactics",
@@ -88,7 +94,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": "(2) Basic"
+        "techniquesLearned": "(2) Basic",
+        "mana": ""
     },
     {
         "name": "Raise Guard",
@@ -101,7 +108,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Soul Link",
@@ -114,7 +122,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Specialized Armory",
@@ -127,7 +136,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Defense Protocol",
@@ -140,7 +150,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Fire Capacitor",
@@ -153,7 +164,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": "5"
     },
     {
         "name": "Frost Capacitor",
@@ -166,7 +178,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": "5"
     },
     {
         "name": "Lightning Capacitor",
@@ -179,7 +192,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": "5"
     },
     {
         "name": "Project Aura",
@@ -192,7 +206,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Reinforced Armor",
@@ -205,7 +220,8 @@
         "healthIncrease": "PHY",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Sentry Protocol",
@@ -218,7 +234,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Size-Up Golem",
@@ -231,20 +248,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
-    },
-    {
-        "name": "Swift Golem",
-        "description": "Swiftness isn't what many expect when it comes to golems.\nYour golem's speeds increase by 1.",
-        "prerequisites": "",
-        "level": "6",
-        "golemWeapon": "",
-        "unlockedActions": "",
-        "healthBase": "",
-        "healthIncrease": "",
-        "resistances": "",
-        "speeds": "(1) Land",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Soul Channel Spell",
@@ -257,7 +262,22 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
+    },
+    {
+        "name": "Swift Golem",
+        "description": "Swiftness isn't what many expect when it comes to golems.\nYour golem's speeds increase by 1.",
+        "prerequisites": "",
+        "level": "6",
+        "golemWeapon": "",
+        "unlockedActions": "",
+        "healthBase": "",
+        "healthIncrease": "",
+        "resistances": "",
+        "speeds": "(1) Land",
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Tail Strike",
@@ -270,7 +290,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Advanced Programmed Tactics",
@@ -283,7 +304,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": "(2) Advanced"
+        "techniquesLearned": "(2) Advanced",
+        "mana": ""
     },
     {
         "name": "Battlefield Stomp",
@@ -296,7 +318,22 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
+    },
+    {
+        "name": "Large Capacitor",
+        "description": "With a larger capacitor your golem can use more magical abilities.\nIncrease your golems extra capacitor storage by 15",
+        "prerequisites": "",
+        "level": "8",
+        "golemWeapon": "",
+        "unlockedActions": "",
+        "healthBase": "",
+        "healthIncrease": "",
+        "resistances": "",
+        "speeds": "",
+        "techniquesLearned": "",
+        "mana": "15"
     },
     {
         "name": "Greater Elemental Ward",
@@ -309,46 +346,8 @@
         "healthIncrease": "",
         "resistances": "(6) Elemental",
         "speeds": "",
-        "techniquesLearned": ""
-    },
-    {
-        "name": "Capacitor Upcharge",
-        "description": "You have upgraded your golem's capacitors, allowing you to channel more mana into destructive magic.\nWhen using a capacitor action your golem may spend 15 mana to overcharge the capacitor, increasing the damage and size.\nFire Capacitor: 8d6 damage, 7-tile cone.\nLightning Capacitor: 5d12 damage, 2-tile-wide, 12-tile-long line.\nFrost Capacitor: 7d4 damage, 5-tile cone. The Frozen condition works on Large creatures.\nAfterwards, your golem becomes Stunned 1",
-        "prerequisites": "",
-        "level": "12",
-        "golemWeapon": "",
-        "unlockedActions": "",
-        "healthBase": "",
-        "healthIncrease": "",
-        "resistances": "",
-        "speeds": "",
-        "techniquesLearned": ""
-    },
-    {
-        "name": "Perfected Spell Channeling",
-        "description": "You've set up a perfected resonating link to channel your spells.\nWhen channeling spells through your golem you no longer give the spells the Complex trait, and you can cast Complex spells.\nYou can also target your golem with spells that would normally only target you.",
-        "prerequisites": "[Soul Channel Spell]",
-        "level": "12",
-        "golemWeapon": "",
-        "unlockedActions": "",
-        "healthBase": "",
-        "healthIncrease": "",
-        "resistances": "",
-        "speeds": "",
-        "techniquesLearned": ""
-    },
-    {
-        "name": "War Walker",
-        "description": "You've built your golem as a true war walker, a machine of battlefield prowess.\nYour golem is Huge.\nIts health is (5 × your level) + your INT + its PHY.\nIt does an extra die of damage with its attacks.",
-        "prerequisites": "[Size Up Golem]",
-        "level": "12",
-        "golemWeapon": "",
-        "unlockedActions": "",
-        "healthBase": "5",
-        "healthIncrease": "",
-        "resistances": "",
-        "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Calculating Golem",
@@ -361,7 +360,50 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": "(2) Complex"
+        "techniquesLearned": "(2) Complex",
+        "mana": ""
+    },
+    {
+        "name": "Capacitor Upcharge",
+        "description": "You have upgraded your golem's capacitors, allowing you to channel more mana into destructive magic.\nWhen using a capacitor action your golem may spend 15 mana to overcharge the capacitor, increasing the damage and size.\nFire Capacitor: 8d6 damage, 7-tile cone.\nLightning Capacitor: 5d12 damage, 2-tile-wide, 12-tile-long line.\nFrost Capacitor: 7d4 damage, 5-tile cone. The Frozen condition works on Large creatures.\nAfterwards, your golem becomes Stunned 1",
+        "prerequisites": "",
+        "level": "12",
+        "golemWeapon": "",
+        "unlockedActions": "",
+        "healthBase": "",
+        "healthIncrease": "",
+        "resistances": "",
+        "speeds": "",
+        "techniquesLearned": "",
+        "mana": ""
+    },
+    {
+        "name": "Perfected Spell Channeling",
+        "description": "You've set up a perfected resonating link to channel your spells.\nWhen channeling spells through your golem you no longer give the spells the Complex trait, and you can cast Complex spells.\nYou can also target your golem with spells that would normally only target you.",
+        "prerequisites": "[Soul Channel Spell]",
+        "level": "12",
+        "golemWeapon": "",
+        "unlockedActions": "",
+        "healthBase": "",
+        "healthIncrease": "",
+        "resistances": "",
+        "speeds": "",
+        "techniquesLearned": "",
+        "mana": ""
+    },
+    {
+        "name": "War Walker",
+        "description": "You've built your golem as a true war walker, a machine of battlefield prowess.\nYour golem is Huge.\nIts health is (5 × your level) + your INT + its PHY.\nIt does an extra die of damage with its attacks.",
+        "prerequisites": "[Size Up Golem]",
+        "level": "12",
+        "golemWeapon": "",
+        "unlockedActions": "",
+        "healthBase": "5",
+        "healthIncrease": "",
+        "resistances": "",
+        "speeds": "",
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Winged Golem",
@@ -374,7 +416,8 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "(5) Fly",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     },
     {
         "name": "Possess Golem",
@@ -387,6 +430,7 @@
         "healthIncrease": "",
         "resistances": "",
         "speeds": "",
-        "techniquesLearned": ""
+        "techniquesLearned": "",
+        "mana": ""
     }
 ]

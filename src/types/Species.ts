@@ -16,6 +16,7 @@ export type Species = {
   traitThreeDesc: string;
   traitFour: string;
   traitFourDesc: string;
+  description: string;
   unlockedFeats: string;
   spellsLearned: string;
   speeds: Speed[];

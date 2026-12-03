@@ -1448,9 +1448,9 @@
         "requirement": "",
         "manaCost": "",
         "focusCost": "",
-        "description": "Make an Arcana, Crafting, History, Nature, Society or Lore check to find out what you know about a creature, place or organisation.",
+        "description": "Make an Arcana, Crafting, Nature, Society or Lore check to find out what you know about a creature, place or organisation.",
         "traits": "Skill, Mental",
-        "skill": "Arcana, History, Society, Nature, Crafting",
+        "skill": "Arcana, Society, Nature, Crafting",
         "sourceType": "Base",
         "source": "",
         "techniqueRank": ""
