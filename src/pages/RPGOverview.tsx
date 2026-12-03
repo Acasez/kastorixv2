@@ -9,12 +9,12 @@ import MarkdownSection from "../components/Content/MarkdownSection";
 import { ACTION_RULES } from "../constants/RulesDescriptions/ActionRules";
 import { PROGRESSION_RULES } from "../constants/RulesDescriptions/ProgressionRules";
 import { STATS_RULES } from "../constants/RulesDescriptions/StatsRules";
-import overviewMarkdown from "../markdown/Overview.md?raw";
-import { parseMarkdownByHeaders } from "../utils/parseMarkdown";
 import { Helmet } from "react-helmet-async";
 import { TargetedAttacksTable } from "../components/OverviewComponents/TargetedAttacksTable";
 import Section from "../components/Layout/Section";
 
+import overviewMarkdown from "../markdown/Overview.md?raw";
+import { parseMarkdownByHeaders } from "../utils/parseMarkdown";
 const DESC = parseMarkdownByHeaders(overviewMarkdown);
 
 export default function RPGOverview() {

@@ -16,4 +16,4 @@ Golems have a large amounts of health and resistance to damage, but don't have a
 
 &nbsp;
 
-By default golems use all their internal mana capacity to move, but some upgrades provide extra capacity to allow it to use magical attacks. Golems don't recover this mana naturally, instead it needs to be recharged by taking the *Recharge Golem Capacitor* action.
+By default golems use all their internal mana capacity to move, but some upgrades provide extra capacity to allow it to use magical attacks. Golems don't recover this mana naturally, instead it needs to be recharged manually by taking the *Recharge Golem Capacitor* action.

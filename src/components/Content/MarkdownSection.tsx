@@ -57,6 +57,7 @@ interface MarkdownSectionProps {
   projectPageLink?: string;
   description: string;
   cursive?: boolean;
+  variant?: "default" | "patch-notes";
 }
 
 export default function MarkdownSection({
@@ -64,11 +65,29 @@ export default function MarkdownSection({
   projectPageLink,
   description,
   cursive,
+  variant = "default",
 }: MarkdownSectionProps) {
   const marked = markFirstOccurrences(description);
 
   const components: Components = {
-    p: ({ children }) => <p>{transformChildren(children)}</p>,
+    p: ({ children }) => {
+      if (variant === "patch-notes") {
+        const isEmpty = React.Children.toArray(children).every(
+          (child) => typeof child === "string" && child.trim() === "",
+        );
+        if (isEmpty) return null;
+
+        return (
+          <div className="rounded-r-xl border border-amber-300/70 border-l-4 border-l-orange-500 bg-bg-rules px-5 py-4 text-left shadow-md shadow-stone-900/10 sm:px-7 sm:py-5">
+            <p className="text-lg leading-relaxed text-text-black">
+              {transformChildren(children)}
+            </p>
+          </div>
+        );
+      }
+
+      return <p>{transformChildren(children)}</p>;
+    },
     li: ({ children }) => <li>{transformChildren(children)}</li>,
     strong: ({ children }) => <strong className="font-bold">{children}</strong>,
   };
@@ -85,7 +104,11 @@ export default function MarkdownSection({
         </h1>
       )}
       <div
-        className={`text-center text-xl m-2 text-text-flavor ${cursive ? "italic text-text" : ""}`}
+        className={
+          variant === "patch-notes"
+            ? "mx-auto my-6 w-full max-w-4xl space-y-4 px-2"
+            : `text-center text-xl m-2 text-text-flavor ${cursive ? "italic text-text" : ""}`
+        }
       >
         <ReactMarkdown components={components}>{marked}</ReactMarkdown>
       </div>

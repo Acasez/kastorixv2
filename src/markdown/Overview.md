@@ -108,7 +108,9 @@ Focus points are the main non-magical resource in Kastorix. Players gain a new o
 
 ### Techniques
 
-Techniques are skilled non-magical manuevers done by adventurers in combat. Techniques come in five ranks; Simple, Advanced, Complex and Masterwork. Like spells, characters learn a number of techniques equal to their INT every 4th level, and can learn more from feats and other sources. Techniques like Charge, offer ways to more things for fewer actions, while others like Feint offer ways to user skills in combat to gain advantages. High level techniques often cost focus points, but provides new ways to move around, manipulate or strike the battlefield.
+Techniques are skilled non-magical manuevers done by adventurers in combat. Techniques come in five ranks; Simple, Refined, Superior, Masterwork and Grandmaster. Character learn techniques from feats and other sources. Techniques like Charge, offer ways to more things for fewer actions, while others like Feint offer ways to user skills in combat to gain advantages. High level techniques often cost focus points, but provides new ways to move around, manipulate or strike the battlefield.
+
+&nbsp;
 
 Blade Art techniques are special and work by channeling mana through a weapon to do the otherwise impossible. They are not spells, but rather a refinement of pure battlefield skills channeled by legendary warriors.
 
@@ -134,6 +136,3 @@ Creatures gain a bonus to their Reflex saves based on the part of the body being
 The world and magic of Kastorix are inspired by magitech settings like *Eberron*, *Ravnica*, *Runeterra*, and *Avishkar*,
 as well as progression fantasy worlds and stories like _Arcane Ascension_, _Mother of Learning_, and _The Journals of Evander Tailor_.
 Feats and abilities are heavily inspired by TTRPG's like Pathfinder 2e and DND 5e, as well as homebrew content for those games and other TTRPG's like DND 4e. In particular I want to shout out homebrew creator KibblesTasty, whose's Inventor and Warlord classes inspired many feats.
-
-### Else
-Stoic and honorable Dragonkin, cunning and magically talented Nagas, energetic and communal Yirte, intelligent and thrifty Gnomes, adaptive and enduring Humans, 

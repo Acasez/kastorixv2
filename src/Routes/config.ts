@@ -68,6 +68,12 @@ export const routes: RouteNode[] = [
     header: "World Map",
     createHeader: true,
   },
+  {
+    path: "/kastorixv2/PatchNotes",
+    component: lazy(() => import("../pages/PatchNotes")),
+    header: "Patch Notes",
+    createHeader: true,
+  },
 ];
 
 /** Flat list for your <Routes> setup */
