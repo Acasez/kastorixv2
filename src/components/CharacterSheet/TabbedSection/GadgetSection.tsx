@@ -1,11 +1,11 @@
 import { useCharacter } from "../../../hooks/useCharacter";
 import gadgets from "../../../data/gadgets";
 import { getCharacterGadgetGrant } from "../../../utils/characterSpellGrants";
-import GadgetComponent from "./GadgetComponent";
 import { skillModifier } from "../../../constants/Proficiency";
 import { useGadgetModal } from "../../../hooks/useModalActions";
 import SectionLimitText from "./SectionLimitText";
 import AddButton from "./AddButton";
+import GadgetComponent from "../../CommonCreatureComponents/GadgetComponent";
 
 export default function GadgetSection() {
   const { character, updateCharacter } = useCharacter();
