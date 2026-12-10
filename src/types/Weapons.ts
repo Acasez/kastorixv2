@@ -14,6 +14,18 @@ export type Weapon = {
   weaponGroup: WeaponGroup;
 };
 
+export type CustomWeapon = {
+  name: string;
+  dice: string[];
+  hands: number;
+  range: number;
+  traits: string[];
+  description: string;
+  price?: Price;
+  type: WeaponType;
+  weaponGroup: WeaponGroup;
+};
+
 export type WeaponType =
   | "Unarmed"
   | "Simple"

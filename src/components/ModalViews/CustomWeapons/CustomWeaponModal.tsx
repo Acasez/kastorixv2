@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type SyntheticEvent } from "react";
 import { WEAPON_TYPES, WEAPON_GROUPS } from "../../../constants/Weapons";
 import type { Weapon, WeaponGroup, WeaponType } from "../../../types/Weapons";
 import ChoiceModalFrame from "../ChoiceModalFrame";
@@ -38,7 +38,7 @@ export default function CustomWeaponModal({
   const updateWeapon = (patch: Partial<Weapon>) =>
     setWeapon((prev) => ({ ...prev, ...patch }));
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (onSave({ ...weapon, name: weapon.name.trim() })) closeModal();
   };
