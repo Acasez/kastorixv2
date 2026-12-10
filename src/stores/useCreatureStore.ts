@@ -5,7 +5,7 @@ import type { CreatureActionCost } from "../types/Action";
 import type { StatKey } from "../types/StatKey";
 import type { SpeedTypes } from "../types/SpeedTypes";
 import type { SomaticComponent, VerbalComponent } from "../types/Spells";
-import type { Weapon } from "../types/Weapons";
+import type { CustomWeapon } from "../types/Weapons";
 
 export type CreatureSaveKey = "Fortitude" | "Reflex" | "Will";
 export type CreatureTrack = { current: number; max: number };
@@ -47,7 +47,7 @@ export type Creature = {
   speeds: Partial<Record<SpeedTypes, number>>;
   strikesProficiencies: Partial<Record<string, ProficiencyTierName>>;
   spellProficiencies: Partial<Record<string, ProficiencyTierName>>;
-  customWeapons: Weapon[];
+  customWeapons: CustomWeapon[];
   spellShaping: { verbal: VerbalComponent; somatic: SomaticComponent };
   actions: CreatureAction[];
   spells: string[];

@@ -6,10 +6,11 @@ import type {
 } from "../stores/useCreatureStore";
 import type { ProficiencyTierName } from "../constants/Proficiency";
 import type { VerbalComponent, SomaticComponent } from "../types/Spells";
-import type { Weapon } from "../types/Weapons";
-import { parseWeaponTrait, parseWeaponTraits } from "../data/weapons";
+import type { CustomWeapon, Weapon } from "../types/Weapons";
+import { parseWeaponTraits } from "../data/weapons";
 import { createDamageInstances, damageTypesByName } from "../data/damageTypes";
 import { parsePrice } from "./prices";
+import { formatDamageInstance } from "./damage";
 
 // If constants/Proficiency already exports the tier names, import that instead.
 const PROFICIENCY_TIERS: readonly string[] = [
@@ -69,6 +70,31 @@ const numberRecord = (value: unknown): Record<string, number> => {
   return result;
 };
 
+const weaponPrice = (value: unknown): CustomWeapon["price"] => {
+  if (typeof value === "string") return parsePrice(value);
+  if (!isRecord(value)) return undefined;
+
+  const currencies = [
+    "Gold Piece",
+    "Silver Piece",
+    "Copper Device",
+    "Platinum Piece",
+  ];
+  if (
+    typeof value.amount !== "number" ||
+    typeof value.convertedAmount !== "number" ||
+    typeof value.currency !== "string" ||
+    !currencies.includes(value.currency)
+  ) {
+    return undefined;
+  }
+  return {
+    amount: value.amount,
+    convertedAmount: value.convertedAmount,
+    currency: value.currency as NonNullable<CustomWeapon["price"]>["currency"],
+  };
+};
+
 const stringArray = (value: unknown): string[] =>
   Array.isArray(value)
     ? value.filter((entry): entry is string => typeof entry === "string")
@@ -114,18 +140,6 @@ const passives = (value: unknown): CreaturePassive[] =>
       })
     : [];
 
-const weaponTraitList = (value: unknown): Weapon["traits"] => {
-  if (typeof value === "string") return parseWeaponTraits(value);
-  if (!Array.isArray(value)) return [];
-
-  return value.flatMap((entry) => {
-    if (typeof entry === "string") return parseWeaponTraits(entry);
-    if (!isRecord(entry) || typeof entry.name !== "string") return [];
-    const traitName = `${entry.name}${typeof entry.parameter === "string" && entry.parameter ? ` (${entry.parameter})` : ""}`;
-    return [parseWeaponTrait(traitName)];
-  });
-};
-
 const weaponDamage = (
   value: unknown,
   legacyDamageType: unknown,
@@ -158,25 +172,48 @@ const weaponDamage = (
   });
 };
 
-const weapons = (value: unknown): Weapon[] =>
+const customWeaponTraits = (value: unknown): string[] => {
+  if (typeof value === "string") {
+    return parseWeaponTraits(value).map((trait) =>
+      trait.parameter ? `${trait.name} (${trait.parameter})` : trait.name,
+    );
+  }
+  if (!Array.isArray(value)) return [];
+
+  return value.flatMap((entry) => {
+    if (typeof entry === "string") return [entry];
+    if (!isRecord(entry) || typeof entry.name !== "string") return [];
+    return [
+      `${entry.name}${typeof entry.parameter === "string" && entry.parameter ? ` (${entry.parameter})` : ""}`,
+    ];
+  });
+};
+
+const customWeapons = (value: unknown): CustomWeapon[] =>
   Array.isArray(value)
     ? value.flatMap((entry) => {
         if (!isRecord(entry) || !str(entry.name).trim()) return [];
+        const dice =
+          Array.isArray(entry.dice) &&
+          entry.dice.every((damage) => typeof damage === "string")
+            ? (entry.dice as string[])
+            : weaponDamage(entry.dice, entry.damageType).map(
+                formatDamageInstance,
+              );
         return [
           {
             name: str(entry.name).trim(),
-            dice: weaponDamage(entry.dice, entry.damageType),
-            damageType: str(entry.damageType, "piercing").toLowerCase(),
+            dice,
             hands: numeric(entry.hands, 1),
             range: numeric(entry.range, 1),
-            traits: weaponTraitList(entry.traits),
+            traits: customWeaponTraits(entry.traits),
             description: str(entry.description),
-            price: parsePrice(str(entry.price)),
-            type: str(entry.type, "Simple") as Weapon["type"],
+            price: weaponPrice(entry.price),
+            type: str(entry.type, "Simple") as CustomWeapon["type"],
             weaponGroup: str(
               entry.weaponGroup,
               "Unarmed",
-            ) as Weapon["weaponGroup"],
+            ) as CustomWeapon["weaponGroup"],
           },
         ];
       })
@@ -211,7 +248,7 @@ export function normalizeCreature(input: unknown): Creature {
     resistances: numberRecord(src.resistances),
     speeds: numberRecord(src.speeds) as Creature["speeds"],
     strikesProficiencies: tierRecord(src.strikesProficiencies),
-    customWeapons: weapons(src.customWeapons),
+    customWeapons: customWeapons(src.customWeapons),
     spellProficiencies: tierRecord(src.spellProficiencies),
     spellShaping: {
       verbal: str(shaping.verbal, "Standard") as VerbalComponent,

@@ -1,12 +1,18 @@
 // data/weapons.ts
 import rawWeapons from "../JSON/weapons.json";
 import type { StatKey } from "../types/StatKey";
-import type { Weapon, WeaponGroup, WeaponType } from "../types/Weapons";
+import type {
+  CustomWeapon,
+  Weapon,
+  WeaponGroup,
+  WeaponType,
+} from "../types/Weapons";
 import { createDamageInstances } from "./damageTypes";
 import { parsePrice } from "../utils/prices";
 import { traitsByName } from "./traits";
 import { lookup } from "../utils/lookupTypes";
 import type { Trait } from "../types/Trait";
+import { formatDamageInstance } from "../utils/damage";
 
 export function parseWeaponTrait(traitString: string): Trait {
   // Parse "Deadly (d12)" into {name: "Deadly", parameter: "d12"}
@@ -30,6 +36,32 @@ export function parseWeaponTrait(traitString: string): Trait {
 export function parseWeaponTraits(traitsString: string): Trait[] {
   if (!traitsString?.trim()) return [];
   return traitsString.split(",").map(parseWeaponTrait);
+}
+
+export function customWeaponToWeapon(weapon: CustomWeapon): Weapon {
+  return {
+    ...weapon,
+    dice: weapon.dice.flatMap((entry) => {
+      const match = entry.trim().match(/^(\d+d\d+(?:\+\d+)?)\s+(.+)$/i);
+      if (!match) return [];
+      return createDamageInstances(
+        match[1],
+        match[2],
+        `weapon ${weapon.name}`,
+      );
+    }),
+    traits: weapon.traits.map(parseWeaponTrait),
+  };
+}
+
+export function weaponToCustomWeapon(weapon: Weapon): CustomWeapon {
+  return {
+    ...weapon,
+    dice: weapon.dice.map(formatDamageInstance),
+    traits: weapon.traits.map((trait) =>
+      trait.parameter ? `${trait.name} (${trait.parameter})` : trait.name,
+    ),
+  };
 }
 
 export const weapons: Weapon[] = rawWeapons.map((raw) => {

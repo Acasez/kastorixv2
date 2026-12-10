@@ -13,6 +13,7 @@ import {
 import CreatureSectionHeader from "./CreatureSectionHeader";
 import CreatureWeaponModal from "../ModalViews/CustomWeapons/CustomWeaponModal";
 import type { UnlockableItem } from "../../utils/selectionUtils";
+import { customWeaponToWeapon, weaponToCustomWeapon } from "../../data/weapons";
 
 const weaponChoiceItems = getWeaponChoiceItems();
 const weaponFilters = [
@@ -34,14 +35,15 @@ export default function CreatureStrikeList({
   const [isCustomWeaponModalOpen, setIsCustomWeaponModalOpen] = useState(false);
   const [weaponToEdit, setWeaponToEdit] = useState<Weapon | undefined>();
   const customWeapons = creature.customWeapons ?? [];
-  const availableWeapons: Weapon[] = [...weapons, ...customWeapons];
+  const resolvedCustomWeapons = customWeapons.map(customWeaponToWeapon);
+  const availableWeapons: Weapon[] = [...weapons, ...resolvedCustomWeapons];
   const selectedWeapons = creature.strikes
     .map((weaponName) =>
       availableWeapons.find((weapon) => weapon.name === weaponName),
     )
     .filter((weapon): weapon is Weapon => weapon !== undefined);
   const customWeaponNames = new Set(customWeapons.map(({ name }) => name));
-  const customChoiceItems = customWeapons.map(weaponToChoiceItem);
+  const customChoiceItems = resolvedCustomWeapons.map(weaponToChoiceItem);
   const weaponChoices = [...weaponChoiceItems, ...customChoiceItems];
 
   const closeWeaponModal = () => {
@@ -89,7 +91,9 @@ export default function CreatureStrikeList({
       }
       updateCreature({
         customWeapons: customWeapons.map((existing) =>
-          existing.name === weaponToEdit.name ? weapon : existing,
+          existing.name === weaponToEdit.name
+            ? weaponToCustomWeapon(weapon)
+            : existing,
         ),
         ...(renamed
           ? {
@@ -102,7 +106,7 @@ export default function CreatureStrikeList({
       });
     } else {
       updateCreature({
-        customWeapons: [...customWeapons, weapon],
+        customWeapons: [...customWeapons, weaponToCustomWeapon(weapon)],
         strikes: [...creature.strikes, weapon.name],
         strikesProficiencies: {
           ...(creature.strikesProficiencies ?? {}),
