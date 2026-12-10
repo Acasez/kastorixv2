@@ -1,10 +1,10 @@
-import MetamagicComponent from "./MetamagicComponent";
 import { useCharacter } from "../../../hooks/useCharacter";
 import { getCharacterMetamagicGrant } from "../../../utils/characterSpellGrants";
 import { useMetamagicModal } from "../../../hooks/useModalActions";
 import metamagics from "../../../data/metamagics";
 import SectionLimitText from "./SectionLimitText";
 import AddButton from "./AddButton";
+import MetamagicComponent from "../../CommonCreatureComponents/MetamagicComponent";
 
 export default function MetamagicsSection() {
   const { character, updateCharacter } = useCharacter();

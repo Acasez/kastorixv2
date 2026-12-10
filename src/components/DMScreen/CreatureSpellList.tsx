@@ -14,7 +14,7 @@ import type { SomaticComponent, VerbalComponent } from "../../types/Spells";
 import metamagics from "../../data/metamagics";
 import CreatureSectionHeader from "./CreatureSectionHeader";
 import type { UnlockableItem } from "../../utils/selectionUtils";
-import MetamagicComponent from "../CharacterSheet/TabbedSection/MetamagicComponent";
+import MetamagicComponent from "../CommonCreatureComponents/MetamagicComponent";
 
 const spellChoiceItems = getSpellChoiceItems();
 const metamagicChoiceItems = getMetamagicChoiceItems();
@@ -214,9 +214,7 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
               <MetamagicComponent
                 key={metamagic.name}
                 metamagic={metamagic}
-                onReplaceMetamagic={() =>
-                  openMetamagicModal(metamagic.name)
-                }
+                onReplaceMetamagic={() => openMetamagicModal(metamagic.name)}
                 onRemoveMetamagic={removeMetamagic}
               />
             ))}

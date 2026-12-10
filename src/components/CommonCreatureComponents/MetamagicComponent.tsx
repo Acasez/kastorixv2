@@ -1,5 +1,5 @@
-import type { Metamagic } from "../../../types/Spells";
-import Tooltip from "../../Tooltip";
+import type { Metamagic } from "../../types/Spells";
+import Tooltip from "../Tooltip";
 
 interface MetamagicComponentProps {
   metamagic: Metamagic;
@@ -20,11 +20,10 @@ export default function MetamagicComponent({
           <h3 className="mb-2 text-base font-normal text-yellow-300 underline">
             {metamagic.name}
           </h3>
-          {/* {metamagic.traits && ( //TODO fix display
-            <p>
-              <strong>Type:</strong> {metamagic.traits}
-            </p>
-          )} */}
+          <p>
+            <strong>Traits:</strong>{" "}
+            {metamagic.traits?.map((a) => a.name).join(", ")}
+          </p>
           <p className="mt-2 whitespace-pre-line">
             <strong>Effect:</strong> {metamagic.effect}
           </p>
@@ -58,7 +57,10 @@ export default function MetamagicComponent({
         }}
         className="flex items-center gap-1 border border-gray-400 rounded px-2 py-1"
       >
-        <span>{metamagic.name}</span>
+        <span className="">
+          {metamagic.name}{" "}
+          <span className="underline font-bold">{metamagic.dc}</span>
+        </span>
       </div>
     </Tooltip>
   );
