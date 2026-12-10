@@ -191,6 +191,10 @@ function featIsAvailableForSpecies(
   return featSpecies.some((s) => s.name === selectedSpecies);
 }
 
+export function getMetamagicChoiceItems(): ChoiceItem[] {
+  return createChoiceItems(metamagics, METAMAGIC_FIELDS);
+}
+
 export function getChoiceData(request: ModalRequest): ChoiceData {
   const cache = useChoiceDataCache.getState();
   const cacheKey = JSON.stringify([
@@ -292,7 +296,7 @@ export function getChoiceData(request: ModalRequest): ChoiceData {
       request.type === "weapon" ? request.includedTypes : undefined,
       request.type === "weapon" ? request.includedWeaponGroups : undefined,
     );
-    const metamagicItems = createChoiceItems(metamagics, METAMAGIC_FIELDS);
+    const metamagicItems = getMetamagicChoiceItems();
     const armorItems = getArmorChoiceItems();
     const gadgetItems = createChoiceItems(gadgets, GADGET_FIELDS);
     const techniqueItems = getTechniqueChoiceItems(

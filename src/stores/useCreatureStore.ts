@@ -51,6 +51,7 @@ export type Creature = {
   spellShaping: { verbal: VerbalComponent; somatic: SomaticComponent };
   actions: CreatureAction[];
   spells: string[];
+  metamagics: string[];
   strikes: string[];
   passives: CreaturePassive[];
 };
@@ -88,6 +89,7 @@ const defaultCreature: Creature = {
   spellShaping: { verbal: "Standard", somatic: "Two Handed" },
   actions: [],
   spells: [],
+  metamagics: [],
   strikes: [],
   passives: [],
 };

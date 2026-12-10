@@ -4,14 +4,20 @@ import type { ProficiencyTierName } from "../../constants/Proficiency";
 import { useCreature } from "../../hooks/useCreature";
 import ChoiceModal from "../ModalViews/ChoiceModal";
 import ChoiceModalFrame from "../ModalViews/ChoiceModalFrame";
-import { getSpellChoiceItems } from "../ModalViews/choiceData";
+import {
+  getMetamagicChoiceItems,
+  getSpellChoiceItems,
+} from "../ModalViews/choiceData";
 import SpellComponent from "../CommonCreatureComponents/SpellComponent";
 import { MultiOptionSwitch } from "../CommonCreatureComponents/MultiOptionSwitch";
 import type { SomaticComponent, VerbalComponent } from "../../types/Spells";
+import metamagics from "../../data/metamagics";
 import CreatureSectionHeader from "./CreatureSectionHeader";
 import type { UnlockableItem } from "../../utils/selectionUtils";
+import MetamagicComponent from "../CharacterSheet/TabbedSection/MetamagicComponent";
 
 const spellChoiceItems = getSpellChoiceItems();
+const metamagicChoiceItems = getMetamagicChoiceItems();
 const spellFilters = [
   { label: "Aspects", value: "aspects" },
   { label: "Traits", value: "traits" },
@@ -25,6 +31,10 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
   const { creature, updateCreature } = useCreature(blockId);
   const [isSpellModalOpen, setIsSpellModalOpen] = useState(false);
   const [spellToReplace, setSpellToReplace] = useState<string | null>(null);
+  const [isMetamagicModalOpen, setIsMetamagicModalOpen] = useState(false);
+  const [metamagicToReplace, setMetamagicToReplace] = useState<string | null>(
+    null,
+  );
   const { verbal, somatic } = creature.spellShaping;
   const spellshapingBonus =
     (verbal === "Standard"
@@ -40,6 +50,9 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
   const selectedSpells = spells.filter((spell) =>
     creature.spells.includes(spell.name),
   );
+  const selectedMetamagics = metamagics.filter((metamagic) =>
+    (creature.metamagics ?? []).includes(metamagic.name),
+  );
 
   const closeSpellModal = () => {
     setIsSpellModalOpen(false);
@@ -49,6 +62,16 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
   const openSpellModal = (replaceSpell: string | null = null) => {
     setSpellToReplace(replaceSpell);
     setIsSpellModalOpen(true);
+  };
+
+  const closeMetamagicModal = () => {
+    setIsMetamagicModalOpen(false);
+    setMetamagicToReplace(null);
+  };
+
+  const openMetamagicModal = (replaceMetamagic: string | null = null) => {
+    setMetamagicToReplace(replaceMetamagic);
+    setIsMetamagicModalOpen(true);
   };
 
   const confirmSpell = (spell: UnlockableItem) => {
@@ -77,6 +100,23 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
     closeSpellModal();
   };
 
+  const confirmMetamagic = (metamagic: UnlockableItem) => {
+    if (metamagicToReplace) {
+      updateCreature({
+        metamagics: (creature.metamagics ?? []).map((name) =>
+          name === metamagicToReplace ? metamagic.name : name,
+        ),
+      });
+    } else {
+      if ((creature.metamagics ?? []).includes(metamagic.name)) return;
+      updateCreature({
+        metamagics: [...(creature.metamagics ?? []), metamagic.name],
+      });
+    }
+
+    closeMetamagicModal();
+  };
+
   const removeSpell = (spellName: string) => {
     const spellProficiencies = { ...(creature.spellProficiencies ?? {}) };
     delete spellProficiencies[spellName];
@@ -85,6 +125,13 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
       spellProficiencies,
     });
   };
+
+  const removeMetamagic = (metamagicName: string) =>
+    updateCreature({
+      metamagics: (creature.metamagics ?? []).filter(
+        (name) => name !== metamagicName,
+      ),
+    });
 
   const setSpellProficiency = (
     spellName: string,
@@ -149,6 +196,34 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
         ))}
       </div>
 
+      {creature.spells.length > 0 && (
+        <div className="mt-3 rounded-lg bg-gray-800 p-4">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="text-lg underline">Metamagics</span>
+            <button
+              type="button"
+              className="rounded border-2 border-button-add bg-bg-stone px-3 py-1 text-text-light"
+              onClick={() => openMetamagicModal()}
+              aria-label="Add metamagic"
+            >
+              +
+            </button>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {selectedMetamagics.map((metamagic) => (
+              <MetamagicComponent
+                key={metamagic.name}
+                metamagic={metamagic}
+                onReplaceMetamagic={() =>
+                  openMetamagicModal(metamagic.name)
+                }
+                onRemoveMetamagic={removeMetamagic}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       {isSpellModalOpen && (
         <ChoiceModalFrame title="Select Spell" closeModal={closeSpellModal}>
           <ChoiceModal
@@ -161,6 +236,31 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
             )}
             filterFields={spellFilters}
             onConfirm={confirmSpell}
+            baseStats={creature.stats}
+          />
+        </ChoiceModalFrame>
+      )}
+
+      {isMetamagicModalOpen && (
+        <ChoiceModalFrame
+          title={
+            metamagicToReplace
+              ? `Replace ${metamagicToReplace}`
+              : "Select Metamagic"
+          }
+          closeModal={closeMetamagicModal}
+        >
+          <ChoiceModal
+            items={metamagicChoiceItems}
+            confirmLabel={
+              metamagicToReplace ? "Replace Metamagic" : "Add Metamagic"
+            }
+            initialValue={metamagicToReplace}
+            maxLevel={Infinity}
+            disabledNames={(creature.metamagics ?? []).filter(
+              (name) => name !== metamagicToReplace,
+            )}
+            onConfirm={confirmMetamagic}
             baseStats={creature.stats}
           />
         </ChoiceModalFrame>
