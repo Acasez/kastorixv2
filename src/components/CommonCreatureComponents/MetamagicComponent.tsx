@@ -1,5 +1,5 @@
 import type { Metamagic } from "../../types/Spells";
-import Tooltip from "../Tooltip";
+import TooltipCard from "./TooltipCard";
 
 interface MetamagicComponentProps {
   metamagic: Metamagic;
@@ -13,8 +13,8 @@ export default function MetamagicComponent({
   onRemoveMetamagic,
 }: MetamagicComponentProps) {
   return (
-    <Tooltip
-      key={metamagic.name}
+    <TooltipCard
+      name={metamagic.name}
       content={
         <div className="w-70 max-w-[calc(100vw-2rem)] text-center">
           <h3 className="mb-2 text-base font-normal text-yellow-300 underline">
@@ -35,33 +35,14 @@ export default function MetamagicComponent({
           </p>
         </div>
       }
-      contentClassName="whitespace-normal"
+      onActivate={() => onReplaceMetamagic(metamagic.name)}
+      onRemove={() => onRemoveMetamagic(metamagic.name)}
+      className="flex items-center gap-1 border border-gray-400 rounded px-2 py-1"
     >
-      <div
-        key={metamagic.name}
-        role="button"
-        tabIndex={0}
-        onClick={(event) => {
-          if ((event.target as HTMLElement).closest("button")) return;
-          onReplaceMetamagic(metamagic.name);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            onReplaceMetamagic(metamagic.name);
-          }
-        }}
-        onContextMenu={(event) => {
-          event.preventDefault();
-          if ((event.target as HTMLElement).closest("button")) return;
-          onRemoveMetamagic(metamagic.name);
-        }}
-        className="flex items-center gap-1 border border-gray-400 rounded px-2 py-1"
-      >
-        <span className="">
-          {metamagic.name}{" "}
-          <span className="underline font-bold">{metamagic.dc}</span>
-        </span>
-      </div>
-    </Tooltip>
+      <span className="">
+        {metamagic.name}{" "}
+        <span className="underline font-bold">{metamagic.dc}</span>
+      </span>
+    </TooltipCard>
   );
 }

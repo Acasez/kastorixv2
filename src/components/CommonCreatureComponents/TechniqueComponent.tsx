@@ -1,7 +1,7 @@
 import { getActionIcons } from "../../utils/actionUtils";
 import ActionIcon from "../Actions/ActionIcon";
-import Tooltip from "../Tooltip";
 import TraitComponent from "./TraitComponent";
+import TooltipCard from "./TooltipCard";
 import type { Action } from "../../types/Action";
 
 interface TechniqueComponentProps {
@@ -18,8 +18,8 @@ export default function TechniqueComponent({
   rankName,
 }: TechniqueComponentProps) {
   return (
-    <Tooltip
-      key={technique.name}
+    <TooltipCard
+      name={technique.name}
       content={
         <div className="w-96 max-w-[calc(100vw-2rem)] text-center">
           <h3 className="mb-2 text-base font-normal text-yellow-300 underline">
@@ -46,30 +46,11 @@ export default function TechniqueComponent({
           </p>
         </div>
       }
-      contentClassName="whitespace-normal"
+      onActivate={() => onReplaceTechnique(rankName, technique.name)}
+      onRemove={() => onRemoveTechnique(technique.name)}
+      className="flex flex-col gap-1 border border-gray-400 rounded px-2 py-1"
     >
-      <div
-        key={technique.name}
-        role="button"
-        tabIndex={0}
-        onClick={(event) => {
-          if ((event.target as HTMLElement).closest("button")) return;
-          onReplaceTechnique(rankName, technique.name);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            onReplaceTechnique(rankName, technique.name);
-          }
-        }}
-        onContextMenu={(event) => {
-          event.preventDefault();
-          if ((event.target as HTMLElement).closest("button")) return;
-          onRemoveTechnique(technique.name);
-        }}
-        className={
-          "flex flex-col gap-1 border border-gray-400 rounded px-2 py-1"
-        }
-      >
+      <>
         <div className="flex items-center gap-1">
           <span>{technique.name}</span>
           {getActionIcons(technique.actions).map((icon, index) => (
@@ -85,7 +66,7 @@ export default function TechniqueComponent({
             />
           ))}
         </div>
-      </div>
-    </Tooltip>
+      </>
+    </TooltipCard>
   );
 }

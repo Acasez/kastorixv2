@@ -5,8 +5,8 @@ import { useCharacterStore } from "../../stores/useCharacterStore";
 import type { Weapon } from "../../types/Weapons";
 import type { StatKey } from "../../types/StatKey";
 import ProficiencyMarker from "./ProficiencyMarker";
-import Tooltip from "../Tooltip";
 import TraitComponent from "./TraitComponent";
+import TooltipCard from "./TooltipCard";
 import {
   getAttackStatFromWeapon,
   getDamageStatFromWeapon,
@@ -67,8 +67,8 @@ export default function WeaponComponent({
   const multiAttackPenalty = -getMAPFromWeapon(weapon) + -5;
 
   return (
-    <Tooltip
-      key={weapon.name}
+    <TooltipCard
+      name={weapon.name}
       content={
         <div className="w-90 max-w-[calc(100vw-2rem)] text-center">
           <h3 className="mb-2 text-base font-normal text-yellow-300 underline">
@@ -102,47 +102,22 @@ export default function WeaponComponent({
           </p>
         </div>
       }
-      contentClassName="whitespace-normal"
+      onActivate={
+        onReplaceWeapon ? () => onReplaceWeapon(weapon.name) : undefined
+      }
+      onRemove={
+        onRemoveWeapon ? () => onRemoveWeapon(weapon.name) : undefined
+      }
+      ariaLabel={
+        onReplaceWeapon || onRemoveWeapon
+          ? `${weapon.name} strike. Click to replace or right-click to remove.`
+          : `${weapon.name} golem strike.`
+      }
+      className={`relative flex w-full flex-col gap-2 rounded-lg border border-bg-stone-border bg-bg-obsidian px-3 py-2 text-left shadow-sm ${
+        onReplaceWeapon ? "transition-colors hover:border-bg-quartz" : ""
+      }`}
     >
-      <div
-        key={weapon.name}
-        role={onReplaceWeapon ? "button" : undefined}
-        tabIndex={onReplaceWeapon ? 0 : undefined}
-        onClick={
-          onReplaceWeapon
-            ? (event) => {
-                if ((event.target as HTMLElement).closest("button")) return;
-                onReplaceWeapon(weapon.name);
-              }
-            : undefined
-        }
-        onKeyDown={
-          onReplaceWeapon
-            ? (event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  onReplaceWeapon(weapon.name);
-                }
-              }
-            : undefined
-        }
-        onContextMenu={
-          onRemoveWeapon
-            ? (event) => {
-                event.preventDefault();
-                if ((event.target as HTMLElement).closest("button")) return;
-                onRemoveWeapon(weapon.name);
-              }
-            : undefined
-        }
-        aria-label={
-          onReplaceWeapon || onRemoveWeapon
-            ? `${weapon.name} strike. Click to replace or right-click to remove.`
-            : `${weapon.name} golem strike.`
-        }
-        className={`relative flex w-full flex-col gap-2 rounded-lg border border-bg-stone-border bg-bg-obsidian px-3 py-2 text-left shadow-sm ${
-          onReplaceWeapon ? "transition-colors hover:border-bg-quartz" : ""
-        }`}
-      >
+      <>
         {isCustomWeapon && onEditWeapon && (
           <button
             type="button"
@@ -199,7 +174,7 @@ export default function WeaponComponent({
             <TraitComponent trait={trait} key={trait.name} />
           ))}
         </div>
-      </div>
-    </Tooltip>
+      </>
+    </TooltipCard>
   );
 }

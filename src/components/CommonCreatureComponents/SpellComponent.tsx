@@ -5,8 +5,8 @@ import type { Spell } from "../../types/Spells";
 import { getActionIcons } from "../../utils/actionUtils";
 import ActionIcon from "../Actions/ActionIcon";
 import ProficiencyMarker from "./ProficiencyMarker";
-import Tooltip from "../Tooltip";
 import TraitComponent from "./TraitComponent";
+import TooltipCard from "./TooltipCard";
 
 interface SpellComponentProps {
   spell: Spell;
@@ -43,8 +43,8 @@ export default function SpellComponent({
     proficiency ?? character?.skillProficiencies[spell.name] ?? "Trained";
 
   return (
-    <Tooltip
-      key={spell.name}
+    <TooltipCard
+      name={spell.name}
       content={
         <div className="w-96 max-w-[calc(100vw-2rem)] text-center">
           <h3 className="mb-2 text-base font-normal text-yellow-300 underline">
@@ -91,33 +91,16 @@ export default function SpellComponent({
           </p>
         </div>
       }
-      contentClassName="whitespace-normal"
+      onActivate={() => onReplaceSpell(rankName, spell.name)}
+      onRemove={() => onRemoveSpell(spell.name)}
+      className={`
+        flex flex-col gap-1 border rounded px-2 py-1 ${
+          attuned ? "border-aquamarine" : "border-gray-400"
+        }
+        ${spell.traits.some((trait) => trait.name === "Complex") ? "border-dashed border-2" : ""}
+      `}
     >
-      <div
-        key={spell.name}
-        role="button"
-        tabIndex={0}
-        onClick={(event) => {
-          if ((event.target as HTMLElement).closest("button")) return;
-          onReplaceSpell(rankName, spell.name);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            onReplaceSpell(rankName, spell.name);
-          }
-        }}
-        onContextMenu={(event) => {
-          event.preventDefault();
-          if ((event.target as HTMLElement).closest("button")) return;
-          onRemoveSpell(spell.name);
-        }}
-        className={`
-          flex flex-col gap-1 border rounded px-2 py-1 ${
-            attuned ? "border-aquamarine" : "border-gray-400"
-          } 
-          ${spell.traits.some((trait) => trait.name === "Complex") ? "border-dashed border-2" : ""}
-        `}
-      >
+      <>
         <div className="flex items-center gap-1">
           <span>{spell.name}</span>
           {getActionIcons(spell.actions).map((icon, index) => (
@@ -152,7 +135,7 @@ export default function SpellComponent({
             />
           ))}
         </div>
-      </div>
-    </Tooltip>
+      </>
+    </TooltipCard>
   );
 }
