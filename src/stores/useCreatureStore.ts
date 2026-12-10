@@ -52,6 +52,8 @@ export type Creature = {
   actions: CreatureAction[];
   spells: string[];
   metamagics: string[];
+  gadgets: string[];
+  techniques: string[];
   strikes: string[];
   passives: CreaturePassive[];
 };
@@ -90,6 +92,8 @@ const defaultCreature: Creature = {
   actions: [],
   spells: [],
   metamagics: [],
+  gadgets: [],
+  techniques: [],
   strikes: [],
   passives: [],
 };

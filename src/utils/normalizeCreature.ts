@@ -257,6 +257,8 @@ export function normalizeCreature(input: unknown): Creature {
     actions: actions(src.actions),
     spells: stringArray(src.spells),
     metamagics: stringArray(src.metamagics),
+    gadgets: stringArray(src.gadgets),
+    techniques: stringArray(src.techniques),
     strikes: stringArray(src.strikes),
     passives: passives(src.passives),
   };

@@ -44,8 +44,7 @@ export default function GadgetSection() {
               <GadgetComponent
                 key={gadget.name}
                 gadget={gadget}
-                character={character}
-                onReplaceGadget={(character, gadgetName) =>
+                onReplaceGadget={(gadgetName) =>
                   openGadgetModal(character, gadgetName)
                 }
                 onRemoveGadget={onRemoveGadget}

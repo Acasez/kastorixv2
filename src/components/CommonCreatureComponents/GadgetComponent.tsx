@@ -1,17 +1,14 @@
-import type { Character } from "../../stores/useCharacterStore";
 import type { Gadget } from "../../types/Gadgets";
 import TooltipCard from "./TooltipCard";
 
 interface GadgetComponentProps {
   gadget: Gadget;
-  character: Character;
-  onReplaceGadget: (character: Character, gadgetName: string) => void;
+  onReplaceGadget: (gadgetName: string) => void;
   onRemoveGadget: (gadgetName: string) => void;
 }
 
 export default function GadgetComponent({
   gadget,
-  character,
   onReplaceGadget,
   onRemoveGadget,
 }: GadgetComponentProps) {
@@ -40,7 +37,7 @@ export default function GadgetComponent({
           )}
         </div>
       }
-      onActivate={() => onReplaceGadget(character, gadget.name)}
+      onActivate={() => onReplaceGadget(gadget.name)}
       onRemove={() => onRemoveGadget(gadget.name)}
       ariaLabel={`${gadget.name}. Click to replace or right-click to remove.`}
       className="flex w-full cursor-pointer flex-col gap-2 rounded-lg border border-gray-500 bg-gray-800 px-3 py-2 text-left shadow-sm transition-colors hover:border-gray-300"

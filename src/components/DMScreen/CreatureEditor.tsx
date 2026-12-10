@@ -24,6 +24,8 @@ import { SPEED_TYPES } from "../../constants/SpeedTypes";
 import { normalizeCreature } from "../../utils/normalizeCreature";
 import CreatureSectionHeader from "./CreatureSectionHeader";
 import { toast } from "react-toastify";
+import CreatureGadgetList from "./CreatureGadgetList";
+import CreatureTechniqueList from "./CreatureTechniqueList";
 
 export type CreatureSize = (typeof CREATURE_SIZES)[number];
 
@@ -80,6 +82,8 @@ export default function CreatureEditor({
   const { creature, setCreature, updateCreature } = useCreature(blockId);
   const [savedCreatures, setSavedCreatures] = useState(getSavedCreatures);
   const [selectedKey, setSelectedKey] = useState("");
+  const [showGadgets, setShowGadgets] = useState(false);
+  const [showTechniques, setShowTechniques] = useState(false);
   const importInputRef = useRef<HTMLInputElement>(null);
 
   const updateResourceTrack = (key: ResourceKey, nextTrack: CreatureTrack) => {
@@ -323,6 +327,50 @@ export default function CreatureEditor({
             <CreatureSavingThrows blockId={blockId} />
             <CreatureSpellList blockId={blockId} />
           </div>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              aria-expanded={showGadgets}
+              aria-controls={`creature-gadgets-${blockId}`}
+              className={`rounded border px-3 py-1 text-sm transition-colors ${
+                showGadgets
+                  ? "border-blue-400 bg-stone-700"
+                  : "border-stone-500 bg-[#242321] hover:bg-stone-700"
+              }`}
+              onClick={() => setShowGadgets((visible) => !visible)}
+            >
+              Gadgets{creature.gadgets.length > 0 && ` (${creature.gadgets.length})`}
+            </button>
+            <button
+              type="button"
+              aria-expanded={showTechniques}
+              aria-controls={`creature-techniques-${blockId}`}
+              className={`rounded border px-3 py-1 text-sm transition-colors ${
+                showTechniques
+                  ? "border-blue-400 bg-stone-700"
+                  : "border-stone-500 bg-[#242321] hover:bg-stone-700"
+              }`}
+              onClick={() => setShowTechniques((visible) => !visible)}
+            >
+              Techniques
+              {creature.techniques.length > 0 &&
+                ` (${creature.techniques.length})`}
+            </button>
+          </div>
+
+          {showGadgets && (
+            <div id={`creature-gadgets-${blockId}`}>
+              <CreatureGadgetList blockId={blockId} />
+            </div>
+          )}
+          {showTechniques && (
+            <div id={`creature-techniques-${blockId}`}>
+              <CreatureTechniqueList blockId={blockId} />
+            </div>
+          )}
         </div>
 
         {/* Row 3 — the tall text sections, two up */}

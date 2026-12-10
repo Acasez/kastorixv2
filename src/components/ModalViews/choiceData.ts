@@ -77,12 +77,16 @@ export type DetailField = {
   flavor?: boolean;
 };
 
-function getTechniqueChoiceItems(rank?: string): ChoiceItem[] {
+export function getTechniqueChoiceItems(rank?: string): ChoiceItem[] {
   const availableTechniques = rank
     ? techniques.filter((technique) => technique.techniqueRank === rank)
     : techniques;
 
   return createChoiceItems(availableTechniques, TECHNIQUE_FIELDS);
+}
+
+export function getGadgetChoiceItems(): ChoiceItem[] {
+  return createChoiceItems(gadgets, GADGET_FIELDS);
 }
 
 // Narrow arrays by checking every element, not just the first
@@ -298,7 +302,7 @@ export function getChoiceData(request: ModalRequest): ChoiceData {
     );
     const metamagicItems = getMetamagicChoiceItems();
     const armorItems = getArmorChoiceItems();
-    const gadgetItems = createChoiceItems(gadgets, GADGET_FIELDS);
+    const gadgetItems = getGadgetChoiceItems();
     const techniqueItems = getTechniqueChoiceItems(
       request.type === "technique" ? request.rank : undefined,
     );
