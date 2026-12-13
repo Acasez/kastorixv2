@@ -40,9 +40,7 @@ export function useTechniqueModal() {
   return { openTechniqueModal };
 }
 
-export function useWeaponModal(
-  owner: "character" | "golem" = "character",
-) {
+export function useWeaponModal(owner: "character" | "golem" = "character") {
   const { openModal } = useModal();
 
   const openWeaponModal = (replaceWeapon?: string) => {
@@ -52,7 +50,7 @@ export function useWeaponModal(
       selectionKey: "",
       level: 0,
       replaceWeapon,
-      excludedTypes: ["Golem"],
+      excludedTypes: ["Golem", "Creature"],
       owner,
     });
   };
