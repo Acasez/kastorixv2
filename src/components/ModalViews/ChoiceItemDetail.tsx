@@ -3,7 +3,6 @@ import ActionBox from "../Actions/ActionBox";
 import type { ChoiceItem } from "./ChoiceItem";
 import ActionIcon from "../Actions/ActionIcon";
 import type { UnlockableItem } from "../../utils/selectionUtils";
-import { traitsByName } from "../../data/traits";
 import TraitComponent from "../CommonCreatureComponents/TraitComponent";
 
 interface ChoiceItemDetailProps {
@@ -48,40 +47,6 @@ export default function ChoiceItemDetail({
                 selectedItem.details.map((detail) => {
                   const [firstLine, ...remainingLines] =
                     detail.valueKey.split("\n");
-                  if (detail.label === "Traits") {
-                    return (
-                      <div key={detail.label} className="mb-1">
-                        <span className="font-bold">{detail.label}:</span>{" "}
-                        <span className="inline-flex flex-wrap items-center gap-1">
-                          {detail.valueKey
-                            .split(",")
-                            .map((traitName) => traitName.trim())
-                            .map((traitValue, index) => {
-                              const match = traitValue.match(
-                                /^(.*?)\s*\(([^()]*)\)$/,
-                              );
-                              const name = match?.[1].trim() ?? traitValue;
-                              const trait = traitsByName[name];
-
-                              return trait ? (
-                                <TraitComponent
-                                  key={`${traitValue}-${index}`}
-                                  trait={
-                                    match
-                                      ? { ...trait, parameter: match[2] }
-                                      : trait
-                                  }
-                                />
-                              ) : (
-                                <span key={`${traitValue}-${index}`}>
-                                  {traitValue}
-                                </span>
-                              );
-                            })}
-                        </span>
-                      </div>
-                    );
-                  }
 
                   return (
                     <p key={detail.label} className="whitespace-pre-line">
@@ -113,6 +78,15 @@ export default function ChoiceItemDetail({
                     "No description available."}
                 </p>
               )}
+              <div className="flex flex-wrap items-center gap-1">
+                {(selectedItem.traits ?? []).map((trait) => (
+                  <TraitComponent
+                    trait={trait}
+                    key={trait.name}
+                    className="flex-1 text-center"
+                  />
+                ))}
+              </div>
               {actionNames.map((action) => (
                 <ActionBox key={action} action={action} />
               ))}

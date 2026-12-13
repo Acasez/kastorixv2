@@ -354,22 +354,16 @@ export function getChoiceItem(
 }
 
 export function weaponToChoiceItem(weapon: Weapon): ChoiceItem {
-  const traits = weapon.traits
-    .map((trait) =>
-      trait.parameter ? `${trait.name} (${trait.parameter})` : trait.name,
-    )
-    .join(", ");
-
   return {
     name: weapon.name,
-    traits,
+    traits: weapon.traits,
     type: weapon.type,
     weaponGroup: weapon.weaponGroup,
     details: [
       { label: "Damage", valueKey: `${formatDamageInstances(weapon.dice)}` },
       { label: "Hands", valueKey: String(weapon.hands) },
       { label: "Range", valueKey: String(weapon.range) },
-      { label: "Traits", valueKey: traits },
+      /*       { label: "Traits", valueKey: weapon.traits }, */
       { label: "Description", valueKey: weapon.description },
       { label: "Price", valueKey: `${formatPrice(weapon.price)}` },
       { label: "Type", valueKey: weapon.type },
@@ -379,18 +373,16 @@ export function weaponToChoiceItem(weapon: Weapon): ChoiceItem {
 }
 //Not really useful now, might be useful later
 export function spellToChoiceItem(spell: Spell): ChoiceItem {
-  const traits = spell.traits.map((trait) => trait.name).join(", ");
-
   const aspects = spell.aspects.map((aspect) => aspect.name).join(", ");
 
   return {
     name: spell.name,
-    traits,
+    traits: spell.traits,
     aspects,
     details: [
       { label: "Actions", valueKey: String(spell.actions) },
       { label: "Aspects", valueKey: aspects },
-      { label: "Traits", valueKey: traits },
+      /*       { label: "Traits", valueKey: traits }, */
       { label: "Range", valueKey: String(spell.range) },
       { label: "Duration", valueKey: spell.duration },
       { label: "Effect", valueKey: spell.effect },

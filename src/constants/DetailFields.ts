@@ -5,7 +5,6 @@ export const SPELL_FIELDS: DetailField[] = [
   { label: "Actions", valueKey: "actions" },
   { label: "Trigger", valueKey: "trigger" },
   { label: "Aspects", valueKey: "aspects" },
-  { label: "Traits", valueKey: "traits" },
   { label: "Range", valueKey: "range" },
   { label: "Target", valueKey: "target" },
   { label: "Duration", valueKey: "duration" },
@@ -76,7 +75,6 @@ export const WEAPON_FIELDS: DetailField[] = [
   } /* ${formatDamageInstances(weapon.dice)} */,
   { label: "Hands", valueKey: "hands" },
   { label: "Range", valueKey: "range" },
-  { label: "Traits", valueKey: "traits" },
   { label: "Price", valueKey: "price" },
   { label: "Type", valueKey: "type" },
   { label: "Weapon Group", valueKey: "weaponGroup" },
@@ -114,7 +112,6 @@ export const TECHNIQUE_FIELDS: DetailField[] = [
   { label: "Focus Cost", valueKey: "focusCost" },
   { label: "Description", valueKey: "description" },
   { label: "Duration", valueKey: "duration" },
-  { label: "Traits", valueKey: "traits" },
   { label: "Skill", valueKey: "skill" },
   { label: "Rank", valueKey: "techniqueRank" },
 ];

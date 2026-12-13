@@ -2,6 +2,7 @@ import type { Action } from "../../types/Action";
 import type { Species } from "../../types/Species";
 import type { DetailField } from "./choiceData";
 import type { CharacterChoiceValueKey } from "../../stores/useCharacterStore";
+import type { Trait } from "../../types/Trait";
 
 export interface ChoiceItem {
   name: string;
@@ -10,7 +11,7 @@ export interface ChoiceItem {
   actionIcons?: string[];
   details?: DetailField[];
   aspects?: string;
-  traits?: string;
+  traits?: Trait[];
   type?: string;
   weaponGroup?: string;
   requirement?: string;
