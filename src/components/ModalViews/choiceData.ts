@@ -98,7 +98,41 @@ function isArrayOf<T>(
 }
 
 function isDamageInstance(v: unknown): v is DamageInstance {
-  return typeof v === "object" && v !== null && "name" in v && "amount" in v;
+  if (
+    typeof v !== "object" ||
+    v === null ||
+    !("name" in v) ||
+    !("amount" in v)
+  ) {
+    return false;
+  }
+
+  const { name, amount } = v;
+  return (
+    typeof name === "object" &&
+    name !== null &&
+    "name" in name &&
+    typeof name.name === "string" &&
+    typeof amount === "object" &&
+    amount !== null &&
+    "amount" in amount &&
+    typeof amount.amount === "number" &&
+    "diceSize" in amount &&
+    typeof amount.diceSize === "number"
+  );
+}
+
+function isNamedAmount(
+  value: unknown,
+): value is { name: string; amount: number } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "name" in value &&
+    typeof value.name === "string" &&
+    "amount" in value &&
+    typeof value.amount === "number"
+  );
 }
 
 function isTrait(v: unknown): v is Trait {
@@ -108,6 +142,10 @@ function isTrait(v: unknown): v is Trait {
 function formatValue(value: unknown): string | null {
   if (isArrayOf(value, isDamageInstance)) {
     return formatDamageInstances(value);
+  }
+
+  if (isArrayOf(value, isNamedAmount)) {
+    return value.map(({ name, amount }) => `(${amount}) ${name}`).join(", ");
   }
 
   if (isArrayOf(value, isTrait)) {
