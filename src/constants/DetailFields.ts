@@ -102,6 +102,8 @@ export const GADGET_FIELDS: DetailField[] = [
   { label: "Level", valueKey: "level" },
   { label: "Requirement", valueKey: "requirement" },
   { label: "Effect", valueKey: "effect" },
+  { label: "Upgrade Level", valueKey: "upgradeLevel" },
+  { label: "Upgrade", valueKey: "upgrade" },
 ];
 
 export const TECHNIQUE_FIELDS: DetailField[] = [
