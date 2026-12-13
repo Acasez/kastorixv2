@@ -61,7 +61,7 @@
         "penalties": "-2",
         "manaRecovery": "0.3",
         "description": "Metal plates riveted to leather, designed to deflect spells and blows.",
-        "price": "10 gp",
+        "price": "12 gp",
         "type": "Heavy",
         "phy": "2"
     },
@@ -70,9 +70,9 @@
         "resistances": "(8) Slashing, (8) Piercing, (4) Bludgeoning, (3) Elemental",
         "weakPointDiff": "5",
         "penalties": "-2",
-        "manaRecovery": "0.5",
+        "manaRecovery": "0.3",
         "description": "A hybrid of plate and leather, favored by dedicated battle-mages. Unlike the protection of full platemail, it has more weak points to be exploited by clever enemies.",
-        "price": "20 gp",
+        "price": "22 gp",
         "type": "Heavy",
         "phy": "2"
     },
@@ -83,7 +83,7 @@
         "penalties": "-3",
         "manaRecovery": "0.25",
         "description": "Full plate provides the greatest protection and has fewer weak spots to target. Being encased in metal is dampens mana recovery though, making it rarely used by mages, but favored by some knight orders.",
-        "price": "50 gp",
+        "price": "75 gp",
         "type": "Heavy",
         "phy": "3"
     }

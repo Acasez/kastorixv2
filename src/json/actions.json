@@ -14,6 +14,20 @@
         "techniqueRank": "Grandmaster"
     },
     {
+        "name": "Adreline Surge",
+        "actions": "Free",
+        "trigger": "",
+        "requirement": "You are below half health and have no temporary hit points",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Become hastened 1 this turn, regain 1 focus point and gain 3 temporary hit points",
+        "traits": "",
+        "skill": "",
+        "sourceType": "",
+        "source": "",
+        "techniqueRank": ""
+    },
+    {
         "name": "Absorb Magic",
         "actions": "Reaction",
         "trigger": "You would take elemental damage",
@@ -21,7 +35,7 @@
         "manaCost": "",
         "focusCost": "1",
         "description": "Use your magical connection to absorb the elemental energy.\nReduce the damage by 2d6",
-        "traits": "Magic",
+        "traits": "Defensive, Magic",
         "skill": "",
         "sourceType": "Species",
         "source": "Gnome",
@@ -380,16 +394,30 @@
     {
         "name": "Cut Down Spell",
         "actions": "Reaction",
-        "trigger": "You are parrying and are forced to make Reflex save against a spell",
+        "trigger": "You are parrying and are forced to make Reflex save against an attack spell",
         "requirement": "",
-        "manaCost": "",
+        "manaCost": "5",
         "focusCost": "",
-        "description": "You've learned to cut down spells just like projectiles. \nMake a melee attack against it, instead of a Reflex saving throw",
+        "description": "You've learned to cut down spells just like projectiles. \nMake a melee attack against it, instead of a Reflex saving throw.",
         "traits": "Defensive, Technique",
         "skill": "",
         "sourceType": "Technique",
         "source": "",
         "techniqueRank": "Superior"
+    },
+    {
+        "name": "Deflect Projectile",
+        "actions": "Reaction",
+        "trigger": "You are parrying and are forced to make Reflex save against a projectile",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "1",
+        "description": "Attempt to deflect a projectile with your blade.\nMake a melee attack against it, instead of a Reflex saving throw.\nOn a success you deflect the projectile, using your melee attack roll as its attack.\nYou may target any valid target within the projectiles reach.",
+        "traits": "Defensive, Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Masterwork"
     },
     {
         "name": "Deadshot",
@@ -413,7 +441,7 @@
         "manaCost": "",
         "focusCost": "",
         "description": "You order your allies to take cover.\nUp to three allies can use their reactions to Step or Traverse into Cover.\nAlternatively they can use an one action spell or action with the Defensive trait",
-        "traits": "Tactical, Verbal, Technique",
+        "traits": "Tactical, Technique, Verbal",
         "skill": "",
         "sourceType": "Technique",
         "source": "",
@@ -782,6 +810,20 @@
         "sourceType": "Base",
         "source": "",
         "techniqueRank": ""
+    },
+    {
+        "name": "Glorius Charge",
+        "actions": "3",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "4",
+        "description": "With a warcry you rally your allies and charge forward.\nSelect up to 5 creatures within 8 tiles, they can use their reaction to heed your call.\nYou and those allies gain temporary hit points equal to your level and can then Stride or Traverse twice, then make a single melee attack.",
+        "traits": "Tactical, Technique, Verbal",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Grandmaster"
     },
     {
         "name": "Grapple",
@@ -1241,8 +1283,8 @@
         "description": "Block the force of the attack with a perfect counter from your aura. \nReduce the incoming damage by your Level, then Aura Block as normal.",
         "traits": "Aura, Magic, Defensive",
         "skill": "",
-        "sourceType": "Base",
-        "source": "",
+        "sourceType": "Arcane Feat",
+        "source": "Perfect Aura Block",
         "techniqueRank": ""
     },
     {
@@ -1267,11 +1309,11 @@
         "manaCost": "",
         "focusCost": "",
         "description": "You know how to outmaneuver your enemies.\nChoose two allies; they can use their reactions to Step, Stride or Traverse next to an enemy.\nIf they end their movement on opposite sides of an enemy, one of them can make a Strike against that enemy.",
-        "traits": "Technique, Tactical, Verbal",
+        "traits": "Tactical, Technique, Verbal",
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Superior"
     },
     {
         "name": "Pinning Shot",
@@ -1309,11 +1351,11 @@
         "manaCost": "",
         "focusCost": "",
         "description": "Attempt to predict a foe's next move.\nMake a Tactics Lore roll against the Tactics Lore or Deception of a creature you can see within 10 tiles.\nSuccess: You learn the next action the creature is planning to take next turn.\nIt can either choose to do that or take a -2 penalty to all actions next turn as it scrambles to adapt.",
-        "traits": "Technique, Tactical, Mental",
+        "traits": "Mental, Technique, Tactical",
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Superior"
     },
     {
         "name": "Protect Ally",
@@ -1624,7 +1666,7 @@
         "techniqueRank": "Simple"
     },
     {
-        "name": "Sharpshooters Stance",
+        "name": "Sharpshooter's Stance",
         "actions": "1",
         "trigger": "",
         "requirement": "",
@@ -1634,7 +1676,7 @@
         "traits": "Stance",
         "skill": "",
         "sourceType": "General Feat",
-        "source": "",
+        "source": "Sharpshooter",
         "techniqueRank": ""
     },
     {
@@ -1953,7 +1995,7 @@
         "manaCost": "",
         "focusCost": "",
         "description": "You order an ally to strike at an opportune moment.\nChoose an ally; they can use a reaction to make a Strike at a target you both can see.",
-        "traits": "Technique, Tactical, Verbal",
+        "traits": "Tactical, Technique, Verbal",
         "skill": "",
         "sourceType": "Technique",
         "source": "",

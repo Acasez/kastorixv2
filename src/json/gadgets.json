@@ -4,7 +4,15 @@
         "type": "Bomb",
         "effect": "Create a 4 tile radius cloud of smoke obscuring creatures inside.\nThe smoke lasts an amount of around equal to your INT + 1\nWhen you craft Smoke Bombs you get 3",
         "level": "1",
-        "upgrade": "The radius of smoke clouds increases to 6\nAdditionally you get 5 smoke bombs",
+        "upgrade": "The radius of smoke clouds increases to 6\nAdditionally you get 5 smoke bombs instead of 3",
+        "upgradeLevel": "5"
+    },
+    {
+        "name": "Net Bomb",
+        "type": "Bomb",
+        "effect": "Throw a thick net to entrap a creature.\nIt needs to make a Fortitude save.\n Success: It is clumsy 1 for one turn.\n Failure: It is grappled by the net \n Critical Failure: It is restrained by the net.\nThe creature can be freed by a successfull DC 12 Acrobatics or Athletics check. \nThe net can also be cut by dealing 5 slashing damage to it.",
+        "level": "1",
+        "upgrade": "Increase the net's durability to 10 and escape DC to 15\nYou get 2 Nets instead of 1",
         "upgradeLevel": "5"
     },
     {
@@ -68,7 +76,15 @@
         "type": "Thrown Device",
         "effect": "Throw a tiny device that projects a 6 tile radius area within where no sounds can be heard.\nThe device has 4 health\nThe area lasts for a minute or until the device is destroyed",
         "level": "3",
-        "upgrade": "Increase the radius to 10 tiles, and health to 12.\n",
+        "upgrade": "Increase the radius to 10 tiles, and health to 12.",
+        "upgradeLevel": "9"
+    },
+    {
+        "name": "Fire Mine",
+        "type": "Thrown Device",
+        "effect": "Throw a tiny device on the ground that explodes if any creatures come near.\nIf any creatures steps within 1 tile of the device it explodes in a 3 tile burst.\nCreatures in the area need to make a Reflex save or take 2d8 fire and 2d8 thunder damage.\nThe device has 4 health, and a stealth bonus equal to your crafting bonus.",
+        "level": "3",
+        "upgrade": "Increase the damage dice to d12s, and device health to 10.",
         "upgradeLevel": "9"
     },
     {

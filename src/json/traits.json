@@ -429,6 +429,19 @@
         "spellshapingIncrease": ""
     },
     {
+        "name": "Impact",
+        "appliesTo": "Weapons",
+        "flavor": "",
+        "effect": "When you Strike with this weapon you may spend 5 mana to deal an additional dice of damage.",
+        "specialAction": "",
+        "modifiable": "",
+        "attackStat": "",
+        "damageStat": "",
+        "MAPChange": "",
+        "attackPenalty": "",
+        "spellshapingIncrease": ""
+    },
+    {
         "name": "Improved Grab",
         "appliesTo": "Weapons",
         "flavor": "",
