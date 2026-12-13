@@ -15,7 +15,16 @@ export default function GadgetSection() {
   const onRemoveGadget = (gadget: string) => {
     updateCharacter({
       gadgets: character.gadgets.filter((name) => name !== gadget),
+      gadgetUpgrades: character.gadgetUpgrades.filter(
+        (name) => name !== gadget,
+      ),
     });
+  };
+  const onToggleGadgetUpgrade = (gadget: string) => {
+    const gadgetUpgrades = character.gadgetUpgrades.includes(gadget)
+      ? character.gadgetUpgrades.filter((name) => name !== gadget)
+      : [...character.gadgetUpgrades, gadget];
+    updateCharacter({ gadgetUpgrades });
   };
   return (
     <div className="p-4 text-white">
@@ -29,7 +38,7 @@ export default function GadgetSection() {
         <div className="flex items-center gap-3">
           <SectionLimitText
             text="Gadgets Crafted"
-            current={character.gadgets.length}
+            current={character.gadgets.length + character.gadgetUpgrades.length}
             max={maxKnownGadgets}
           />
           <AddButton onClick={() => openGadgetModal(character)} />
@@ -48,6 +57,11 @@ export default function GadgetSection() {
                   openGadgetModal(character, gadgetName)
                 }
                 onRemoveGadget={onRemoveGadget}
+                upgradeSelected={character.gadgetUpgrades.includes(
+                  gadget.name,
+                )}
+                canSelectUpgrade={character.level >= gadget.upgradeLevel}
+                onToggleUpgrade={onToggleGadgetUpgrade}
               />
             ))}
         </div>

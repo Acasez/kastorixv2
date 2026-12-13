@@ -291,6 +291,20 @@ export function createCollectionHandler<T extends CollectionTypes>(
         ? filteredCollection
         : [...filteredCollection, chosenItem.name];
 
+      if (
+        type === "gadget" &&
+        replaceValue &&
+        replaceValue !== chosenItem.name
+      ) {
+        updateCharacter({
+          gadgets: updatedCollection,
+          gadgetUpgrades: character.gadgetUpgrades.filter(
+            (name) => name !== replaceValue,
+          ),
+        });
+        return;
+      }
+
       if (isGolemWeapon && character.golem) {
         updateCharacter({
           golem: { ...character.golem, weapons: updatedCollection },

@@ -25,6 +25,7 @@ export type Character = {
   metamagics: string[];
   weapons: string[];
   gadgets: string[];
+  gadgetUpgrades: string[];
   attunement: string | null;
   golem: Golem | null;
   armor: string;
@@ -103,6 +104,7 @@ const defaultCharacter: Character = {
   metamagics: [],
   weapons: [],
   gadgets: [],
+  gadgetUpgrades: [],
   attunement: null,
   golem: null,
   armor: "",
@@ -179,6 +181,7 @@ function mergeCharacter(current: Character, saved: Character): Character {
       selectedFeatCollections.ancestryFeats,
     ),
     attunement: saved.attunement ?? null,
+    gadgetUpgrades: saved.gadgetUpgrades ?? [],
     golem: saved.golem
       ? withGolemStats({
           ...saved.golem,
@@ -220,6 +223,7 @@ export const useCharacterStore = create<CharacterState>()(
         set({
           character: {
             ...newCharacter,
+            gadgetUpgrades: newCharacter.gadgetUpgrades ?? [],
             golem: newCharacter.golem
               ? withGolemStats(newCharacter.golem)
               : null,
