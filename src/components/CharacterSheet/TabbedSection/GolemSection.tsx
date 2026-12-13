@@ -44,11 +44,6 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
   const { character, updateCharacter } = useCharacter();
   const { openWeaponModal } = useWeaponModal("golem");
 
-  const onRemoveWeapon = (weapon: string) => {
-    updateCharacter({
-      weapons: character.weapons.filter((name) => name !== weapon),
-    });
-  };
   const golem = character.golem ?? initialGolem;
 
   const selectedUpgrades = golemUpgrades.filter((upgrade) =>
@@ -84,6 +79,12 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
       updateCharacter({ golem: { ...golem, ...patch } }),
     [golem, updateCharacter],
   );
+
+  const onRemoveWeapon = (weapon: string) => {
+    updateGolem({
+      weapons: golem.weapons.filter((name) => name !== weapon),
+    });
+  };
 
   const golemHealth: Track = useMemo(
     () => ({
@@ -194,7 +195,7 @@ function GolemPanel({ initialGolem, golemModel }: GolemPanelProps) {
           <div className="flex justify-between items-center mb-4">
             <div className="flex flex-col gap-2 mt-3">
               {weapons
-                .filter((weapon) => character.weapons.includes(weapon.name))
+                .filter((weapon) => golem.weapons.includes(weapon.name))
                 .map((weapon) => (
                   <WeaponComponent
                     key={weapon.name}

@@ -247,7 +247,12 @@ export function createCollectionHandler<T extends CollectionTypes>(
       if (request.type !== type) return [];
 
       const req = request as RequestType;
-      const collection = character[config.collectionKey] as string[];
+      const collection =
+        type === "weapon" &&
+        "owner" in request &&
+        request.owner === "golem"
+          ? character.golem?.weapons
+          : (character[config.collectionKey] as string[]);
 
       if (!Array.isArray(collection)) return [];
 
@@ -264,7 +269,15 @@ export function createCollectionHandler<T extends CollectionTypes>(
       if (request.type !== type) return;
 
       const req = request as RequestType;
-      const collection = character[config.collectionKey] as string[];
+      const isGolemWeapon =
+        type === "weapon" &&
+        "owner" in request &&
+        request.owner === "golem";
+      if (isGolemWeapon && !character.golem) return;
+
+      const collection = isGolemWeapon
+        ? (character.golem?.weapons ?? [])
+        : (character[config.collectionKey] as string[]);
       // Safe indexed access
       const replaceValue = req[config.replaceKey as keyof RequestType] as
         | string
@@ -277,6 +290,13 @@ export function createCollectionHandler<T extends CollectionTypes>(
       const updatedCollection = filteredCollection.includes(chosenItem.name)
         ? filteredCollection
         : [...filteredCollection, chosenItem.name];
+
+      if (isGolemWeapon && character.golem) {
+        updateCharacter({
+          golem: { ...character.golem, weapons: updatedCollection },
+        });
+        return;
+      }
 
       updateCharacter({
         [config.collectionKey]: updatedCollection,
