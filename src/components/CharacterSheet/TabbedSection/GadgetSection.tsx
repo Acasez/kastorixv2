@@ -6,6 +6,7 @@ import { useGadgetModal } from "../../../hooks/useModalActions";
 import SectionLimitText from "./SectionLimitText";
 import AddButton from "./AddButton";
 import GadgetComponent from "../../CommonCreatureComponents/GadgetComponent";
+import ActionBox from "../../Actions/ActionBox";
 
 export default function GadgetSection() {
   const { character, updateCharacter } = useCharacter();
@@ -57,14 +58,16 @@ export default function GadgetSection() {
                   openGadgetModal(character, gadgetName)
                 }
                 onRemoveGadget={onRemoveGadget}
-                upgradeSelected={character.gadgetUpgrades.includes(
-                  gadget.name,
-                )}
+                upgradeSelected={character.gadgetUpgrades.includes(gadget.name)}
                 canSelectUpgrade={character.level >= gadget.upgradeLevel}
                 onToggleUpgrade={onToggleGadgetUpgrade}
               />
             ))}
         </div>
+      </div>
+      <div className="flex flex-row">
+        <ActionBox action="Throw Bomb" />
+        <ActionBox action="Throw Device" />
       </div>
     </div>
   );
