@@ -26,3 +26,12 @@ export const TARGETED_ATTACKS = [
     hitEffect: "The hit bypasses armor resistance",
   },
 ];
+
+export const TARGETED_ATTACKS_TABLE = {
+  columns: [
+    { key: "target", header: "Target", width: "20%" },
+    { key: "reflexBonus", header: "Reflex Bonus", width: "20%" },
+    { key: "hitEffect", header: "Hit Effect", width: "60%" },
+  ],
+  data: TARGETED_ATTACKS,
+};

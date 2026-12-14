@@ -35,3 +35,14 @@ export const MANA_DENSITY = [
     spellShapingModifier: 1,
   },
 ];
+
+export const MANA_DENSITY_TABLE = {
+  columns: [
+    { key: "name", header: "Region", width: "15%" },
+    { key: "hourlyRate", header: "Mana per hour", width: "15%" },
+    { key: "harnessManaDC", header: "Harness Mana DC", width: "30%" },
+    { key: "harnessMana", header: "Harness Mana Amount", width: "25%" },
+    { key: "spellShapingModifier", header: "Spellshaping", width: "15%" },
+  ],
+  data: MANA_DENSITY,
+};
