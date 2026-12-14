@@ -4,9 +4,17 @@ import type { ChoiceItem } from "./ChoiceItem";
 
 interface ChoiceTooltipProps {
   item: ChoiceItem;
+  selectedChoice?: string;
 }
 
-export default function ChoiceTooltip({ item }: ChoiceTooltipProps) {
+export default function ChoiceTooltip({
+  item,
+  selectedChoice,
+}: ChoiceTooltipProps) {
+  const selectedChoiceItem = item.choiceOptions?.find(
+    (choice) => choice.name === selectedChoice,
+  );
+
   return (
     <div className="w-96 max-w-[calc(100vw-2rem)] text-center">
       <h3 className="mb-2 text-base font-normal text-yellow-300 underline">
@@ -37,6 +45,20 @@ export default function ChoiceTooltip({ item }: ChoiceTooltipProps) {
             : detail.valueKey}
         </p>
       ))}
+      {selectedChoiceItem && (
+        <div className="mt-2 border-t border-gray-600 pt-2">
+          <h4 className="mb-1 font-semibold">{selectedChoiceItem.name}</h4>
+          {selectedChoiceItem.details?.map((detail) => (
+            <p
+              key={`${selectedChoiceItem.name}-${detail.label}`}
+              className="whitespace-pre-line"
+            >
+              {detail.label && <strong>{detail.label}: </strong>}
+              {detail.valueKey}
+            </p>
+          ))}
+        </div>
+      )}
       {item.unlockedActions?.map((a) => (
         <ActionBox key={a.name} action={a.name} />
       ))}

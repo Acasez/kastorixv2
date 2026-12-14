@@ -309,7 +309,12 @@ export default function LevelCard({ level }: LevelCardProps) {
             selectedName
               ? (() => {
                   const item = getChoiceItem(choice.type, selectedName);
-                  return item ? <ChoiceTooltip item={item} /> : undefined;
+                  return item ? (
+                    <ChoiceTooltip
+                      item={item}
+                      selectedChoice={selectedChoice}
+                    />
+                  ) : undefined;
                 })()
               : undefined
           }
@@ -353,7 +358,6 @@ export default function LevelCard({ level }: LevelCardProps) {
                   }
                 }}
                 tooltipContent={(() => {
-                  const selectedName = getSelectedActionLabel(action);
                   const type = actionTypes[action];
                   if (
                     !type ||
@@ -363,8 +367,18 @@ export default function LevelCard({ level }: LevelCardProps) {
                   ) {
                     return undefined;
                   }
+                  const selectionKey = `${type}:${level}`;
+                  const selectedName = character.selections[selectionKey];
+                  if (!selectedName) return undefined;
                   const item = getChoiceItem(type, selectedName);
-                  return item ? <ChoiceTooltip item={item} /> : undefined;
+                  const selectedChoice =
+                    character.selections[`${selectionKey}:choice`];
+                  return item ? (
+                    <ChoiceTooltip
+                      item={item}
+                      selectedChoice={selectedChoice}
+                    />
+                  ) : undefined;
                 })()}
               />
               {unlockedChoices.length > 0 && (
