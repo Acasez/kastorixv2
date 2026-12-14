@@ -770,6 +770,20 @@
         "gadgets": ""
     },
     {
+        "name": "Teleportation Expertise",
+        "traits": "",
+        "description": "You're a master at teleporting yourself and others.\nWhen you cast a spell with the Teleportation trait, increase its range by 2 tiles.\nYour proficiency level in spells with Teleportation increases (max Expert).\nYour proficiency level in Arcana or Dimensionalism Lore increases (max Master)",
+        "unlockedActions": "",
+        "prerequisites": "Trained in Dimensionalism Lore",
+        "level": "6",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
         "name": "Compress Spell",
         "traits": "",
         "description": "Your dimensionalism studies have led to a way to compress spells in \"dimensional bubbles\" and keep them for later.\nYou learn the Compress Spell metamagic, ignoring its normal level requirement.\nYour proficiency level in Arcana or Channeling increases (max Master).",
@@ -840,20 +854,6 @@
         "gadgets": ""
     },
     {
-        "name": "Teleportation Expertise",
-        "traits": "",
-        "description": "You're a master at teleporting yourself and others.\nWhen you cast a spell with the Teleportation trait, increase its range by 2 tiles.\nYour proficiency level in spells with Teleportation increases (max Expert).\nYour proficiency level in Arcana or Dimensionalism Lore increases (max Master)",
-        "unlockedActions": "",
-        "prerequisites": "Trained in Dimensionalism Lore",
-        "level": "6",
-        "repeatable": "",
-        "unlockedFeats": "",
-        "spellsLearned": "",
-        "metamagicsLearned": "",
-        "choice": "",
-        "gadgets": ""
-    },
-    {
         "name": "Expert Caster",
         "traits": "",
         "description": "Your magical expertise makes it easier to cast any spell.\nYour proficiency level with all spells you know is at least Expert.",
@@ -882,6 +882,20 @@
         "gadgets": ""
     },
     {
+        "name": "Multi-Aspect Mastery",
+        "traits": "Aspect",
+        "description": "Your skills extend to all aspects of magic.\nYour proficiency level with all spells without the Arcane or Void aspect increase to Expert\nWhen you cast a spell you gain +1 bonus to casting spells of other aspects this turn.",
+        "unlockedActions": "",
+        "prerequisites": "",
+        "level": "10",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
         "name": "Rapid Spellbreak",
         "traits": "",
         "description": "Spellbreaking comes naturally to you, and you do it as swiftly as the wind.\nYou have one additional reaction per round, which you may only use to Spellbreak or Identify Spell.",
@@ -901,20 +915,6 @@
         "description": "When you use your Elemental Aura you may strengthen it.\nThis doubles the mana cost to infuse it and sustain it, but increases any resistances it provides by 5 and makes it deal an additional die of damage.",
         "unlockedActions": "",
         "prerequisites": "[Elemental Aura]",
-        "level": "10",
-        "repeatable": "",
-        "unlockedFeats": "",
-        "spellsLearned": "",
-        "metamagicsLearned": "",
-        "choice": "",
-        "gadgets": ""
-    },
-    {
-        "name": "Multi-Aspect Mastery",
-        "traits": "Aspect",
-        "description": "Your skills extend to all aspects of magic.\nYour proficiency level with all spells without the Arcane or Void aspect increase to Expert\nWhen you cast a spell you gain +1 bonus to casting spells of other aspects this turn.",
-        "unlockedActions": "",
-        "prerequisites": "",
         "level": "10",
         "repeatable": "",
         "unlockedFeats": "",

@@ -121,7 +121,7 @@
     },
     {
         "name": "Lesser Pseudo-Attunement",
-        "description": "While gnomes can't have a normal attunement, you have absorbed some elemental energies from your environment, giving you something similar.\nGain the Basic Elemental Magic feat.\nYou have small visible connections to your elements.\nThis might be patches of stone for an Earth Pseudo-Attunement, or hair that flows like water for a Water one.",
+        "description": "While not a true attunement, you have absorbed some elemental energies from your environment, giving you something similar.\nGain the Basic Elemental Magic feat.\nYou have small visible connections to your elements.\nThis might be patches of stone for an Earth Pseudo-Attunement, or hair that flows like water for a Water one.",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Gnome",

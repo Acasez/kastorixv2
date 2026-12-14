@@ -421,7 +421,7 @@
     },
     {
         "name": "Possess Golem",
-        "description": "As long as you can think can control your golem, even while your body is disabled.\nAs long as you are within reach of your golem and not stunned or unconsius, your golem can take it's standard amount of actions each turn, even you would be normally unable to take actions.",
+        "description": "As long as you can think can control your golem, even while your body is disabled.\nAs long as you are within reach of your golem and not stunned or unconscious, your golem can take its standard amount of actions each turn, even you would be normally unable to take actions.",
         "prerequisites": "[Soul Link]",
         "level": "14",
         "golemWeapon": "",

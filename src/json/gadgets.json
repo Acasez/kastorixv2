@@ -10,7 +10,7 @@
     {
         "name": "Net Bomb",
         "type": "Bomb",
-        "effect": "Throw a thick net to entrap a creature.\nIt needs to make a Fortitude save.\n Success: It is clumsy 1 for one turn.\n Failure: It is grappled by the net \n Critical Failure: It is restrained by the net.\nThe creature can be freed by a successfull DC 12 Acrobatics or Athletics check. \nThe net can also be cut by dealing 5 slashing damage to it.",
+        "effect": "Throw a thick net to entrap a creature.\nIt needs to make a Fortitude save.\n Success: It is clumsy 1 for one turn.\n Failure: It is grappled by the net \n Critical Failure: It is restrained by the net.\nThe creature can be freed by a successful DC 12 Acrobatics or Athletics check. \nThe net can also be cut by dealing 5 slashing damage to it.",
         "level": "1",
         "upgrade": "Increase the net's durability to 10 and escape DC to 15\nYou get 2 Nets instead of 1",
         "upgradeLevel": "5"
@@ -92,7 +92,7 @@
         "type": "Thrown Device",
         "effect": "Throw a small device that projects a 6 tile radius within that arcs lightning into it.\nThe device has 10 health and has resistance 20 to lightning damage.\nWhen spell or effect would deal lightning damage in the area, make a gadget check with a +5 bonus against it.\nOn a success the device absorbs the lightning damage no other targets in the area are affected.",
         "level": "3",
-        "upgrade": "Increase the radius to 10 tiles, and health to 18.\nIncrease the lightning resistance to 30 and gadget check bonus +8",
+        "upgrade": "Increase the radius to 10 tiles, and health to 18.\nIncrease the lightning resistance to 30 and gadget check bonus to +8",
         "upgradeLevel": "15"
     },
     {

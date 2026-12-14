@@ -14,7 +14,7 @@
         "techniqueRank": "Grandmaster"
     },
     {
-        "name": "Adreline Surge",
+        "name": "Adrenaline Surge",
         "actions": "Free",
         "trigger": "",
         "requirement": "You are below half health and have no temporary hit points",
@@ -23,8 +23,8 @@
         "description": "Become hastened 1 this turn, regain 1 focus point and gain 3 temporary hit points",
         "traits": "",
         "skill": "",
-        "sourceType": "",
-        "source": "",
+        "sourceType": "General Feat",
+        "source": "Adrenaline Surge",
         "techniqueRank": ""
     },
     {
@@ -39,20 +39,6 @@
         "skill": "",
         "sourceType": "Species",
         "source": "Gnome",
-        "techniqueRank": ""
-    },
-    {
-        "name": "Act Together",
-        "actions": "1-3",
-        "trigger": "",
-        "requirement": "Once per turn",
-        "manaCost": "",
-        "focusCost": "",
-        "description": "You and your golem acts as one. \nOne of ypu takes an action using the specified actions and the other one takes a single action.\nFor example you could cast a two action spell and your golem could Strike.",
-        "traits": "",
-        "skill": "",
-        "sourceType": "",
-        "source": "",
         "techniqueRank": ""
     },
     {
@@ -132,7 +118,7 @@
         "requirement": "",
         "manaCost": "",
         "focusCost": "2",
-        "description": "You move gracefully like a dancer in the flow of combat\nStrike, then Step, then Strike another creature. \nFinally you may Step again.",
+        "description": "You move gracefully like a dancer in the flow of combat\nStrike with a melee weapon, then Step, then Strike another creature. \nFinally you may Step again.",
         "traits": "Technique",
         "skill": "",
         "sourceType": "Technique",
@@ -812,7 +798,7 @@
         "techniqueRank": ""
     },
     {
-        "name": "Glorius Charge",
+        "name": "Glorious Charge",
         "actions": "3",
         "trigger": "",
         "requirement": "",
@@ -1215,7 +1201,7 @@
         "skill": "Brawling",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Moonlight Crescent",
@@ -1299,7 +1285,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Pincer Movement",
@@ -1327,7 +1313,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Refined"
     },
     {
         "name": "Pommel Strike",
@@ -1411,7 +1397,7 @@
         "skill": "",
         "sourceType": "Technique",
         "source": "",
-        "techniqueRank": "Advanced"
+        "techniqueRank": "Superior"
     },
     {
         "name": "Quip",
@@ -1798,7 +1784,7 @@
         "requirement": "You are dying",
         "manaCost": "25",
         "focusCost": "",
-        "description": "You channel vast amounts of mana throughout your body, sparking it to life, though with severe long term consequnces\nImmeditaly lose dying, restore your health to 1, stand up and take your turn as normal.\nGain 2d6 temporary health.\nGain 3 levels of mana poisoning.",
+        "description": "You channel vast amounts of mana throughout your body, sparking it to life, though with severe long term consequences\nImmediately lose dying, restore your health to 1, stand up and take your turn as normal.\nGain 2d6 temporary health.\nGain 3 levels of mana poisoning.",
         "traits": "Healing, Mana",
         "skill": "",
         "sourceType": "General Feat",
@@ -1865,7 +1851,7 @@
         "name": "Stabilize Golem",
         "actions": "1",
         "trigger": "",
-        "requirement": "You are adjecant to your golem",
+        "requirement": "You are adjacent to your golem",
         "manaCost": "5",
         "focusCost": "",
         "description": "Stabilize your golem, to remove the Sparking condition.\nMake a crafting check. The DC starts at 15, and increases by 5 for each time it reaches sparking each day.\nOn a success your golem is no longer Sparking and restored to 1 health.",

@@ -336,6 +336,18 @@
         "weaponGroup": "Sword"
     },
     {
+        "name": "Battleaxe",
+        "dice": "1d10",
+        "damageType": "slashing",
+        "hands": "1",
+        "range": "1",
+        "traits": "",
+        "description": "",
+        "price": "",
+        "type": "",
+        "weaponGroup": ""
+    },
+    {
         "name": "Maul",
         "dice": "1d10",
         "damageType": "bludgeoning",

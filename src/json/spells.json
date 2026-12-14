@@ -2289,7 +2289,7 @@
         "target": "",
         "duration": "1 Round",
         "flavor": "The air shimmers, as a everything outside of a small bubble appears to be suddenly slowed to a crawl",
-        "effect": "You create a bubble of sped up time, in a 4 tiles radius around you.\nAll creatures inside the bubble can immidiatly take an extra turn in initiative order. \nIf they leave this bubble their extra turn ends.\nAny spells and projectile fired out of the bubble resolve first after the bubble ends.",
+        "effect": "You create a bubble of sped up time, in a 4 tiles radius around you.\nAll creatures inside the bubble can immediately take an extra turn in initiative order. \nIf they leave this bubble their extra turn ends.\nAny spells and projectile fired out of the bubble resolve first after the bubble ends.",
         "upcast": "",
         "rank": "(4) Grand Magus",
         "save": "",

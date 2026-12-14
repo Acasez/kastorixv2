@@ -1602,9 +1602,9 @@
         "focusPoints": ""
     },
     {
-        "name": "Adreline Surge",
+        "name": "Adrenaline Surge",
         "traits": "",
-        "description": "The thrill of danger makes you faster.\nYou have the Adreline Surge free action.\nYour proficiency level in one type of saving throws increases (max Expert).",
+        "description": "The thrill of danger makes you faster.\nYou have the Adrenaline Surge free action.\nYour proficiency level in one type of saving throws increases (max Expert).",
         "unlockedActions": "",
         "techniques": "",
         "prerequisites": "",
@@ -1676,7 +1676,7 @@
     {
         "name": "Second Skin",
         "traits": "",
-        "description": "You wear your armor like its part of you\nThe resistances granted by your armor increase by 3. \nYou ignore the check penalties and speed penalty of heavy armor.",
+        "description": "You wear your armor like it's part of you\nThe resistances granted by your armor increase by 3. \nYou ignore the check penalties and speed penalty of heavy armor.",
         "unlockedActions": "",
         "techniques": "",
         "prerequisites": "",
