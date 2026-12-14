@@ -8,6 +8,7 @@ import { useCharacter } from "../../../hooks/useCharacter";
 import { getCharacterGadgetGrant } from "../../../utils/characterSpellGrants";
 import GolemSection from "./GolemSection";
 import TechniqueSection from "./TechniqueSection";
+import RecoverySection from "./RecoverySection";
 
 type TabKey =
   | "Spells"
@@ -15,6 +16,7 @@ type TabKey =
   | "Techniques"
   | "Actions"
   | "Inventory"
+  | "Recovery"
   | "Gadgets"
   | "Golems";
 
@@ -32,6 +34,7 @@ export default function TabbedSection() {
     { label: "Weapons", key: "Strikes" },
     { label: "Actions", key: "Actions" },
     { label: "Inventory", key: "Inventory" },
+    { label: "Recovery", key: "Recovery" },
     ...(hasGadgetAccess ? [{ label: "Gadgets", key: "Gadgets" as const }] : []),
     ...(hasGolem ? [{ label: "Golems", key: "Golems" as const }] : []),
   ];
@@ -48,6 +51,7 @@ export default function TabbedSection() {
     Strikes: <StrikesSection />,
     Actions: <ActionsSection />,
     Inventory: <InventorySection />,
+    Recovery: <RecoverySection />,
     Gadgets: <GadgetSection />,
     Golems: <GolemSection />,
   };
