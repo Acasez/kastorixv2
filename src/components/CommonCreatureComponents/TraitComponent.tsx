@@ -14,7 +14,22 @@ export default function TraitComponent({
     ? trait.effect.replace(/X/g, trait.parameter)
     : trait.effect;
 
-  const content = trait.flavor + "\n" + effectWithParameter;
+  const content = [trait.flavor, effectWithParameter]
+    .map((text) => text.trim())
+    .filter(Boolean)
+    .join("\n");
+  const traitLabel = trait.parameter
+    ? `${trait.name} (${trait.parameter})`
+    : trait.name;
+  const badge = (
+    <span
+      className={`rounded border border-sky-700 bg-sky-950/60 px-1.5 py-0.5 text-xs text-sky-100 ${className}`}
+    >
+      {traitLabel}
+    </span>
+  );
+
+  if (!content) return badge;
 
   return (
     <Tooltip
@@ -23,11 +38,7 @@ export default function TraitComponent({
       align="left"
       contentClassName="whitespace-pre-line"
     >
-      <span
-        className={`rounded border border-sky-700 bg-sky-950/60 px-1.5 py-0.5 text-xs text-sky-100 ${className}`}
-      >
-        {trait.parameter ? `${trait.name} (${trait.parameter})` : trait.name}
-      </span>
+      {badge}
     </Tooltip>
   );
 }
