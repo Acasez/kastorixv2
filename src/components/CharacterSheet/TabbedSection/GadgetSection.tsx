@@ -7,6 +7,7 @@ import SectionLimitText from "./SectionLimitText";
 import AddButton from "./AddButton";
 import GadgetComponent from "../../CommonCreatureComponents/GadgetComponent";
 import ActionBox from "../../Actions/ActionBox";
+import { actionByName } from "../../../data/actions";
 
 export default function GadgetSection() {
   const { character, updateCharacter } = useCharacter();
@@ -66,8 +67,8 @@ export default function GadgetSection() {
         </div>
       </div>
       <div className="flex flex-row">
-        <ActionBox action="Throw Bomb" />
-        <ActionBox action="Throw Device" />
+        <ActionBox action={actionByName("Throw Bomb")} />
+        <ActionBox action={actionByName("Throw Device")} />
       </div>
     </div>
   );

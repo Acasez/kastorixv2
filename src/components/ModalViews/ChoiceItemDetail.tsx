@@ -24,10 +24,8 @@ export default function ChoiceItemDetail({
   onConfirm,
   confirmLabel,
 }: ChoiceItemDetailProps) {
-  const actionNames: string[] =
-    selectedItem?.unlockedActions?.map((a) => a.name) ?? [];
-  const techniques: string[] =
-    selectedItem?.techniques?.map((t) => t.name) ?? [];
+  const actions = selectedItem?.unlockedActions ?? [];
+  const techniques = selectedItem?.techniques ?? [];
   return (
     <>
       <div className="border-amber-200 border-2 p-3 flex-1 overflow-hidden text-text-black bg-gray-50">
@@ -87,11 +85,11 @@ export default function ChoiceItemDetail({
                   />
                 ))}
               </div>
-              {actionNames.map((action) => (
-                <ActionBox key={action} action={action} />
+              {actions.map((action) => (
+                <ActionBox key={action.name} action={action} />
               ))}
               {techniques.map((technique) => (
-                <ActionBox key={technique} action={technique} />
+                <ActionBox key={technique.name} action={technique} />
               ))}
               {selectedItem.choiceOptions && (
                 <div className="mt-4">

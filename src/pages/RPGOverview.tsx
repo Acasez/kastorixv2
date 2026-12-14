@@ -15,6 +15,7 @@ import Section from "../components/Layout/Section";
 
 import overviewMarkdown from "../markdown/Overview.md?raw";
 import { parseMarkdownByHeaders } from "../utils/parseMarkdown";
+import { actionByName } from "../data/actions";
 const DESC = parseMarkdownByHeaders(overviewMarkdown);
 
 export default function RPGOverview() {
@@ -35,7 +36,7 @@ export default function RPGOverview() {
       </Section>
       <Section title="Actions">
         <MarkdownSection description={DESC.Actions} />
-        <ActionBox action="Stride" />
+        <ActionBox action={actionByName("Stride")} />
         <RulesBox name="Actions" rules={ACTION_RULES} />
       </Section>
       <Section title="Stats" contentReverse={true}>
@@ -62,7 +63,7 @@ export default function RPGOverview() {
         iconAlt="Mana Icon"
       >
         <MarkdownSection description={DESC.Mana} />
-        <ActionBox action="Harness Mana" />
+        <ActionBox action={actionByName("Harness Mana")} />
       </Section>
       <Section
         title="Aura"
@@ -71,23 +72,23 @@ export default function RPGOverview() {
         iconAlt="Aura Icon"
       >
         <MarkdownSection description={DESC.Aura} />
-        <ActionBox action="Aura Block" />
-        <ActionBox action="Reinforce Aura" />
+        <ActionBox action={actionByName("Aura Block")} />
+        <ActionBox action={actionByName("Reinforce Aura")} />
       </Section>
       <Section title="Spellcasting" flavorText={DESC.SpellcastingFlavor}>
         <MarkdownSection description={DESC.Spellcasting} />
-        <ActionBox action="Cast a Spell" />
-        <ActionBox action="Sustain" />
+        <ActionBox action={actionByName("Cast a Spell")} />
+        <ActionBox action={actionByName("Sustain")} />
       </Section>
       <Section title="Focus Points" contentReverse={true}>
         <MarkdownSection description={DESC.FocusPoints} />
-        <ActionBox action="Won't Fall Now" />
+        <ActionBox action={actionByName("Won't Fall Now")} />
       </Section>
       <Section title="Techniques">
         <MarkdownSection description={DESC.Techniques} />
-        <ActionBox action="Charge" />
-        <ActionBox action="Feint" />
-        <ActionBox action="Moonlight Crescent" />
+        <ActionBox action={actionByName("Charge")} />
+        <ActionBox action={actionByName("Feint")} />
+        <ActionBox action={actionByName("Moonlight Crescent")} />
       </Section>
       <Section title="Opposed Rolls">
         <MarkdownSection description={DESC.OpposedRolls} />

@@ -26,5 +26,13 @@ export const actionsByName: Record<string, Action> = Object.fromEntries(
   actions.map((a) => [a.name, a]),
 );
 
+export function actionByName(name: string): Action {
+  const action = actionsByName[name];
+  if (!action) {
+    throw new Error(`Action not found: ${name}`);
+  }
+  return action;
+}
+
 export const lookupActions = (raw?: string | string[] | null) =>
   lookup(actionsByName, raw);

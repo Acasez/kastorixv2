@@ -60,7 +60,7 @@ export default function ChoiceTooltip({
         </div>
       )}
       {item.unlockedActions?.map((a) => (
-        <ActionBox key={a.name} action={a.name} />
+        <ActionBox key={a.name} action={a} />
       ))}
     </div>
   );
