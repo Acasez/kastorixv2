@@ -12,6 +12,7 @@ import { STATS_RULES } from "../constants/RulesDescriptions/StatsRules";
 import { Helmet } from "react-helmet-async";
 import { TargetedAttacksTable } from "../components/OverviewComponents/TargetedAttacksTable";
 import Section from "../components/Layout/Section";
+import { ManaDensityTable } from "../components/OverviewComponents/ManaDensityTable";
 
 import overviewMarkdown from "../markdown/Overview.md?raw";
 import { parseMarkdownByHeaders } from "../utils/parseMarkdown";
@@ -62,7 +63,11 @@ export default function RPGOverview() {
         icon="./images/ManaIcon.png"
         iconAlt="Mana Icon"
       >
-        <MarkdownSection description={DESC.Mana} />
+        <Section vertical={true}>
+          <MarkdownSection description={DESC.Mana} />
+          <ManaDensityTable />
+        </Section>
+
         <ActionBox action={actionByName("Harness Mana")} />
       </Section>
       <Section
