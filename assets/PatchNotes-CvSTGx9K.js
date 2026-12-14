@@ -1,4 +1,4 @@
-import{i as e,r as t,t as n}from"./index.esm-CQVYf1TT.js";import{r,t as i}from"./MarkdownSection-CLjy6Pkr.js";import{n as a,t as o}from"./Section-CIYTZ-YW.js";var s=e(),c=`### SiteUpdates\r
+import{i as e,r as t,t as n}from"./index.esm-CQVYf1TT.js";import{r,t as i}from"./MarkdownSection-DbZR_PRB.js";import{n as a,t as o}from"./Section-gm8CLWsO.js";var s=e(),c=`### SiteUpdates\r
 \r
 Improved feat requirements. Feat requirements now work for requirements based on stats, skill training and other feats. Feats now also show the reason they are blocked. \r
 \r
