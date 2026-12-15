@@ -32,7 +32,9 @@ export default function ActionCostDisplay({
   }
 
   return (
-    <span className="inline-flex items-center gap-1">
+    <span
+      className={`inline-flex items-center ${isLongActionCost ? "border border-bg-quartz p-0.5 rounded-lg" : ""}`}
+    >
       {isLongActionCost && (
         <span className="font-sans text-sm">{numericCost}</span>
       )}

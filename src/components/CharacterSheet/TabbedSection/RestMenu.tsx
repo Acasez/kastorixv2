@@ -56,7 +56,7 @@ export default function RestMenu() {
         }
         type="button"
       >
-        Short Rest
+        Short (1h) Rest
       </button>
       <div className="relative">
         <button
