@@ -168,6 +168,20 @@
         "techniqueRank": ""
     },
     {
+        "name": "Burst Fire",
+        "actions": "2",
+        "trigger": "",
+        "requirement": "You are holding a Runegun with the Magazine trait and at least 3 bullets loaded ",
+        "manaCost": "",
+        "focusCost": "1",
+        "description": "Fire three shots in a controlled burst.\nMake three ranged strikes at target in the first or second range increments.\nYour multiple attack penalty is halved for these shots.",
+        "traits": "Runegun",
+        "skill": "",
+        "sourceType": "Runegun Upgrade",
+        "source": "Burst Fire",
+        "techniqueRank": ""
+    },
+    {
         "name": "Calculate The Odds",
         "actions": "1",
         "trigger": "",
@@ -631,13 +645,13 @@
     },
     {
         "name": "Fan The Hammer",
-        "actions": "2",
+        "actions": "1",
         "trigger": "",
-        "requirement": "You are holding a Runegun",
+        "requirement": "You are holding a Runegun with the Magazine trait",
         "manaCost": "",
         "focusCost": "1",
         "description": "Make a ranged Strike against a target within your runegun's first range increment. \nKeep attacking until you have made four Strikes or your Magazine runs out.",
-        "traits": "",
+        "traits": "Runegun",
         "skill": "",
         "sourceType": "Runegun Upgrade",
         "source": "Fan The Hammer",
@@ -1162,13 +1176,13 @@
         "techniqueRank": "Simple"
     },
     {
-        "name": "Mend Wounds",
+        "name": "Treat Wounds",
         "actions": "10 Minutes",
         "trigger": "",
         "requirement": "You are holding a medicine kit",
         "manaCost": "",
         "focusCost": "",
-        "description": "Make a DC 10 Medicine check on a target.\nSuccess: You restore 1d6 + 2 health to the creature and reduce its wounded value by 1.\nCritical Success: You restore twice the amount and reduce wounded by 2.",
+        "description": "Make a DC 10 Medicine check on a target.\nSuccess: You restore 1d6 + 2 health to the creature and reduce its wounded value by 1.\nCritical Success: You restore twice the amount and reduce wounded by 2.\nCreatures successfully treated are immune to Mend Wounds for the day.",
         "traits": "Skill, Item, Exploration",
         "skill": "Medicine",
         "sourceType": "Item",

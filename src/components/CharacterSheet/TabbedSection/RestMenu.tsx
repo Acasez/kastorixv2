@@ -3,11 +3,18 @@ import { useCharacter } from "../../../hooks/useCharacter";
 import { MANA_DENSITY } from "../../../constants/ManaDensity";
 import armors from "../../../data/armors";
 
-function getManaRecoveryMultiplier(manaRecovery: string | undefined) {
+function getManaRecoveryModifier(manaRecovery: string | undefined) {
   if (!manaRecovery) return 1;
 
-  const [numerator, denominator] = manaRecovery.split("/").map(Number);
-  return denominator > 0 ? numerator / denominator : 1;
+  const [numeratorText, denominatorText] = manaRecovery.split("/");
+  const numerator = Number(numeratorText);
+  if (!Number.isFinite(numerator)) return 1;
+  if (denominatorText === undefined) return numerator;
+
+  const denominator = Number(denominatorText);
+  return Number.isFinite(denominator) && denominator > 0
+    ? numerator / denominator
+    : 1;
 }
 
 export default function RestMenu() {
@@ -18,9 +25,10 @@ export default function RestMenu() {
     MANA_DENSITY.find((zone) => zone.name === character.manaDensity) ??
     MANA_DENSITY.find((zone) => zone.name === "Normal")!;
   const selectedArmor = armors.find((armor) => armor.name === character.armor);
-  const manaRecoveryMultiplier = getManaRecoveryMultiplier(
+  const manaRecoveryModifier = getManaRecoveryModifier(
     selectedArmor?.manaRecovery,
   );
+
   return (
     <div className="flex flex-col gap-2">
       <button
@@ -48,7 +56,7 @@ export default function RestMenu() {
                 character.mana.max,
                 character.mana.current +
                   Math.floor(
-                    selectedManaDensity.hourlyRate * manaRecoveryMultiplier,
+                    selectedManaDensity.hourlyRate * manaRecoveryModifier,
                   ),
               ),
             },
@@ -84,6 +92,9 @@ export default function RestMenu() {
           </div>
         )}
       </div>
+      <p className="bg-sky-100 rounded-2xl p-1 text-text-black text-center">
+        Recovery Multiplier {manaRecoveryModifier}
+      </p>
     </div>
   );
 }

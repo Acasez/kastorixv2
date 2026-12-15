@@ -85,7 +85,7 @@
     },
     {
         "name": "Fan The Hammer",
-        "description": "You can quickly unload your bullets into a target.\nYou gain the Fan The Hammer activity.",
+        "description": "You can quickly unload your bullets into a target.\nYou gain the Fan The Hammer action.",
         "unlockedActions": "Fan The Hammer",
         "prerequisites": "[Revolving Barrel]",
         "level": "12"
@@ -108,6 +108,13 @@
         "name": "Magazine Reload",
         "description": "With a complex mechanical system you can now reload your entire magazine at once.\nYou can spend 2 actions to reload your runegun's entire magazine.",
         "unlockedActions": "",
+        "prerequisites": "[Revolving Barrel]",
+        "level": "16"
+    },
+    {
+        "name": "Burst Fire",
+        "description": "You can now fire an accurate volley of bullets.\nYou gain the Burst Fire action",
+        "unlockedActions": "Burst Fire",
         "prerequisites": "[Revolving Barrel]",
         "level": "16"
     }
