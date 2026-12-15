@@ -70,7 +70,7 @@ export default function RestMenu() {
           <div className="absolute z-10 mt-1 flex w-full flex-col gap-1 rounded-lg bg-gray-700 p-1">
             {MANA_DENSITY.map((zone) => (
               <button
-                className="rounded-lg px-2 py-1 text-left text-text-light hover:bg-blue-200"
+                className="rounded-lg px-2 py-1 text-left self-center text-text-light hover:bg-blue-200"
                 key={zone.name}
                 onClick={() => {
                   updateCharacter({ manaDensity: zone.name });
@@ -78,7 +78,7 @@ export default function RestMenu() {
                 }}
                 type="button"
               >
-                {zone.name} ({zone.hourlyRate} mana/hour)
+                {zone.name}
               </button>
             ))}
           </div>

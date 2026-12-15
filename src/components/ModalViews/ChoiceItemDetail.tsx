@@ -1,5 +1,6 @@
 import type { SetStateAction } from "react";
 import ActionBox from "../Actions/ActionBox";
+import ActionCostDisplay from "../Actions/ActionCostDisplay";
 import type { ChoiceItem } from "./ChoiceItem";
 import ActionIcon from "../Actions/ActionIcon";
 import type { UnlockableItem } from "../../utils/selectionUtils";
@@ -26,6 +27,9 @@ export default function ChoiceItemDetail({
 }: ChoiceItemDetailProps) {
   const actions = selectedItem?.unlockedActions ?? [];
   const techniques = selectedItem?.techniques ?? [];
+  const hasActionsDetail = selectedItem?.details?.some(
+    (detail) => detail.label === "Actions",
+  );
   return (
     <>
       <div className="border-amber-200 border-2 p-3 flex-1 overflow-hidden text-text-black bg-gray-50">
@@ -33,18 +37,31 @@ export default function ChoiceItemDetail({
           <div className="flex flex-col h-full">
             <div className="flex items-center gap-2">
               <h3 className="text-2xl underline">{selectedItem.name}</h3>
-              {selectedItem.actionIcons?.map((icon, index) => (
-                <ActionIcon
-                  icon={icon}
-                  key={`${selectedItem.name}-detail-action-${index}`}
-                />
-              ))}
+              {!hasActionsDetail &&
+                selectedItem.actionIcons?.map((icon, index) => (
+                  <ActionIcon
+                    icon={icon}
+                    key={`${selectedItem.name}-detail-action-${index}`}
+                  />
+                ))}
             </div>
             <div className="mt-3 flex-1 overflow-y-auto">
               {selectedItem.details ? (
                 selectedItem.details.map((detail) => {
                   const [firstLine, ...remainingLines] =
                     detail.valueKey.split("\n");
+
+                  if (detail.label === "Actions") {
+                    return (
+                      <p key={detail.label} className="whitespace-pre-line">
+                        <span className="font-bold">{detail.label}:</span>{" "}
+                        <ActionCostDisplay
+                          cost={detail.valueKey}
+                          traits={selectedItem.traits}
+                        />
+                      </p>
+                    );
+                  }
 
                   return (
                     <p key={detail.label} className="whitespace-pre-line">

@@ -2,8 +2,7 @@ import { getProficiency } from "../../constants/Proficiency";
 import type { ProficiencyTierName } from "../../constants/Proficiency";
 import { useCharacterStore } from "../../stores/useCharacterStore";
 import type { Spell } from "../../types/Spells";
-import { getActionIcons } from "../../utils/actionUtils";
-import ActionIcon from "../Actions/ActionIcon";
+import ActionCostDisplay from "../Actions/ActionCostDisplay";
 import ProficiencyMarker from "./ProficiencyMarker";
 import TraitComponent from "./TraitComponent";
 import TooltipCard from "./TooltipCard";
@@ -55,9 +54,7 @@ export default function SpellComponent({
           </p>
           <p className="flex justify-center">
             <strong>Actions:</strong>{" "}
-            {getActionIcons(spell.actions).map((icon, index) => (
-              <ActionIcon icon={icon} key={`${spell.name}-action-${index}`} />
-            ))}
+            <ActionCostDisplay cost={spell.actions} traits={spell.traits} />
           </p>
           <p>
             <strong>Aspects:</strong>{" "}
@@ -103,9 +100,7 @@ export default function SpellComponent({
       <>
         <div className="flex items-center gap-1">
           <span>{spell.name}</span>
-          {getActionIcons(spell.actions).map((icon, index) => (
-            <ActionIcon icon={icon} key={`${spell.name}-action-${index}`} />
-          ))}
+          <ActionCostDisplay cost={spell.actions} traits={spell.traits} />
           {onProficiencyChange ? (
             <ProficiencyMarker
               skillName={spell.name}

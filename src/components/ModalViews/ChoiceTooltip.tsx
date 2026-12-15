@@ -1,4 +1,5 @@
 import ActionBox from "../Actions/ActionBox";
+import ActionCostDisplay from "../Actions/ActionCostDisplay";
 import ActionIcon from "../Actions/ActionIcon";
 import type { ChoiceItem } from "./ChoiceItem";
 
@@ -14,37 +15,51 @@ export default function ChoiceTooltip({
   const selectedChoiceItem = item.choiceOptions?.find(
     (choice) => choice.name === selectedChoice,
   );
+  const hasActionsDetail = item.details?.some(
+    (detail) => detail.label === "Actions",
+  );
 
   return (
     <div className="w-96 max-w-[calc(100vw-2rem)] text-center">
       <h3 className="mb-2 text-base font-normal text-yellow-300 underline">
         {item.name}
       </h3>
-      {item.actionIcons && item.actionIcons.length > 0 && (
+      {!hasActionsDetail && item.actionIcons && item.actionIcons.length > 0 && (
         <p className="mb-1 flex justify-center">
           {item.actionIcons.map((icon, index) => (
             <ActionIcon icon={icon} key={`${item.name}-${index}`} />
           ))}
         </p>
       )}
-      {item.details?.map((detail) => (
-        <p key={detail.label} className="whitespace-pre-line">
-          <strong>{detail.label}:</strong>{" "}
-          {detail.italicFirstLine
-            ? (() => {
-                const [firstLine, ...remainingLines] =
-                  detail.valueKey.split("\n");
-                return (
-                  <>
-                    <span className="italic">{firstLine}</span>
-                    {remainingLines.length > 0 &&
-                      `\n${remainingLines.join("\n")}`}
-                  </>
-                );
-              })()
-            : detail.valueKey}
-        </p>
-      ))}
+      {item.details?.map((detail) => {
+        if (detail.label === "Actions") {
+          return (
+            <p key={detail.label} className="whitespace-pre-line">
+              <strong>{detail.label}:</strong>{" "}
+              <ActionCostDisplay cost={detail.valueKey} traits={item.traits} />
+            </p>
+          );
+        }
+
+        return (
+          <p key={detail.label} className="whitespace-pre-line">
+            <strong>{detail.label}:</strong>{" "}
+            {detail.italicFirstLine
+              ? (() => {
+                  const [firstLine, ...remainingLines] =
+                    detail.valueKey.split("\n");
+                  return (
+                    <>
+                      <span className="italic">{firstLine}</span>
+                      {remainingLines.length > 0 &&
+                        `\n${remainingLines.join("\n")}`}
+                    </>
+                  );
+                })()
+              : detail.valueKey}
+          </p>
+        );
+      })}
       {selectedChoiceItem && (
         <div className="mt-2 border-t border-gray-600 pt-2">
           <h4 className="mb-1 font-semibold">{selectedChoiceItem.name}</h4>

@@ -34,7 +34,7 @@ export default function TabbedSection() {
     { label: "Weapons", key: "Strikes" },
     { label: "Actions", key: "Actions" },
     { label: "Inventory", key: "Inventory" },
-    { label: "Recovery", key: "Recovery" },
+    { label: "Resting", key: "Recovery" },
     ...(hasGadgetAccess ? [{ label: "Gadgets", key: "Gadgets" as const }] : []),
     ...(hasGolem ? [{ label: "Golems", key: "Golems" as const }] : []),
   ];

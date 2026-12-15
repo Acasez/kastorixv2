@@ -1,5 +1,4 @@
-import { getActionIcons } from "../../utils/actionUtils";
-import ActionIcon from "./ActionIcon";
+import ActionCostDisplay from "./ActionCostDisplay";
 import TraitComponent from "../CommonCreatureComponents/TraitComponent";
 import type { Action } from "../../types/Action";
 
@@ -17,11 +16,11 @@ export default function ActionBox({ action }: ActionBoxProps) {
         <h2 className="underline text-[28px] whitespace-nowrap">
           {action.name}
         </h2>
-        <div className="max-w-8 max-h-8 flex flex-row">
-          {getActionIcons(action.actions).map((icon, i) => (
-            <ActionIcon icon={icon} key={i} />
-          ))}
-        </div>
+        <ActionCostDisplay
+          cost={action.actions}
+          traits={action.traits}
+          timeClassName="bg-bg-quartz p-1 rounded-xl border border-bg-stone"
+        />
       </div>
       <div className="text-center text-base max-w-full">
         <div className="flex flex-row justify-center gap-5">
