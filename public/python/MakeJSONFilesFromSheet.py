@@ -42,6 +42,7 @@ SHEETS = [
     "Damage Types",
     "Languages",
     "Tooltips",
+    "Builds"
 ]
 
 SHEET_CONFIGS = []

@@ -42,7 +42,7 @@
     {
         "name": "Battlemaster",
         "traits": "Technique",
-        "description": "You are a natural in battlefield tactics, and know more techniques than skilled professionals.\nYou learn three basic and three refined techniques.\nYour proficiency level in two weapon groups increase (max Trained).\nYour proficiency level in Warfare Lore and Athletics increases (max Expert).",
+        "description": "You are a natural in battlefield tactics, and know more techniques than skilled professionals.\nYou learn three basic and three refined techniques.\nYour proficiency level in two weapon groups increase (max Trained).\nYour proficiency level in Strategy and Athletics increases (max Expert).",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "1",

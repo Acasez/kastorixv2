@@ -294,10 +294,10 @@
         "gadgets": ""
     },
     {
-        "name": "Manaflood Lock",
+        "name": "Manaflood Device",
         "traits": "",
         "description": "You have trained to use your mana to flood locks to detect weaknesses in mundane devices.\nYou have the Manaflood Device action.\nYour proficiency level in Crafting, Mana Sensing or Sleight of Hand increases (max Expert).",
-        "unlockedActions": "Manaflood Lock",
+        "unlockedActions": "Manaflood Device",
         "prerequisites": "",
         "level": "2",
         "repeatable": "",
@@ -803,6 +803,20 @@
         "description": "Your mana threads are more durable and can go through objects.\nYour mana threads have a max range of 12 tiles and no longer break if the target has full cover, as they phase through matter.\nSolid Adamantium and special wards may still block your threads.\nYour proficiency level in Channeling increases (max Master).",
         "unlockedActions": "",
         "prerequisites": "[Mana Thread]",
+        "level": "8",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
+        "name": "Destabilize Spell",
+        "traits": "Spellbreaking",
+        "description": "Even when you don't manage to break spells you still diminish them.\nWhen you fail (but don't critically fail) at a Spellbreaking check, reduce the Spellshaping roll by 2",
+        "unlockedActions": "",
+        "prerequisites": "[Spellbreaking]",
         "level": "8",
         "repeatable": "",
         "unlockedFeats": "",

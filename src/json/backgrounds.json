@@ -56,7 +56,7 @@
     },
     {
         "name": "Soldier",
-        "description": "You have trained and fought in an army or militia.\nYou are trained in Warfare Lore.\nYou are trained in Athletics or Brawling.\nYou gain the Army Training feat.\nYou start with a set of light armor and a martial weapon of your choice (worth at most 10 gold pieces).",
+        "description": "You have trained and fought in an army or militia.\nYou are trained in two of Athletics, Brawling and Strategy.\nYou gain the Army Training feat.\nYou start with a set of light armor and a martial weapon of your choice (worth at most 10 gold pieces).",
         "generalFeat": "Army Training"
     },
     {

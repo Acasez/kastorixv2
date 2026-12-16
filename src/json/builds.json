@@ -1,0 +1,154 @@
+[
+    {
+        "Name": "Adjurer",
+        "Desc": "Protect yourself and your allies on the backlines using your aura",
+        "Key Stat": "WIL",
+        "Secondary Stats": "DEX",
+        "Advantages": "Large Mana Well, ",
+        "Feats": "Elemental Aura"
+    },
+    {
+        "Name": "Arcanist",
+        "Desc": "Combine powerful attunement spells, with varied spellcasting",
+        "Key Stat": "WIL",
+        "Secondary Stats": "DEX, INT",
+        "Advantages": "Attunement",
+        "Feats": ""
+    },
+    {
+        "Name": "Archer",
+        "Desc": "Deliver high damage with precise shots and rains of arrows.",
+        "Key Stat": "DEX",
+        "Secondary Stats": "PHY",
+        "Advantages": "Battlemaster, Swift, ",
+        "Feats": ""
+    },
+    {
+        "Name": "Artificer",
+        "Desc": "Create a variety of artifice, gadgets, golems and weapons.",
+        "Key Stat": "INT",
+        "Secondary Stats": "DEX",
+        "Advantages": "Crafting Prodigy, Golemcrafter",
+        "Feats": ""
+    },
+    {
+        "Name": "Aura Warrior",
+        "Desc": "Use your aura to protect yourself from danger and as you dance on the battlefield",
+        "Key Stat": "WIL",
+        "Secondary Stats": "PHY, DEX",
+        "Advantages": "",
+        "Feats": ""
+    },
+    {
+        "Name": "Fighter",
+        "Desc": "Win with pure fighting skill and technique",
+        "Key Stat": "PHY",
+        "Secondary Stats": "DEX, WIL",
+        "Advantages": "",
+        "Feats": ""
+    },
+    {
+        "Name": "Gadgetsmith",
+        "Desc": "Craft gadgets for every situation",
+        "Key Stat": "INT",
+        "Secondary Stats": "DEX",
+        "Advantages": "",
+        "Feats": ""
+    },
+    {
+        "Name": "Golemancer",
+        "Desc": "Build a powerful golem and command it in battle",
+        "Key Stat": "INT",
+        "Secondary Stats": "WIL",
+        "Advantages": "",
+        "Feats": ""
+    },
+    {
+        "Name": "Imbued Wielder",
+        "Desc": "Animate weapons to deal high damage at range",
+        "Key Stat": "INT",
+        "Secondary Stats": "WIL",
+        "Advantages": "Imbued Weapon",
+        "Feats": ""
+    },
+    {
+        "Name": "Knight",
+        "Desc": "Fight with hearvy armor and weapons to protect your allies",
+        "Key Stat": "PHY",
+        "Secondary Stats": "WIL",
+        "Advantages": "Tough, Experienced",
+        "Feats": "Weapon Training, Heavy Armor"
+    },
+    {
+        "Name": "Martial Artist",
+        "Desc": "Fight unarmed with quick strikes and manuevers.",
+        "Key Stat": "DEX",
+        "Secondary Stats": "PHY",
+        "Advantages": "Swift, Battlemaster, Tough",
+        "Feats": ""
+    },
+    {
+        "Name": "Rouge",
+        "Desc": "Sneak by your foes and take advantage of those off guard with deadly critical strikes.",
+        "Key Stat": "DEX",
+        "Secondary Stats": "PHY, INT",
+        "Advantages": "Swift, Soulsight, Experienced",
+        "Feats": ""
+    },
+    {
+        "Name": "Sharpshooter",
+        "Desc": "Snipe foes from range, and stay out of danger.",
+        "Key Stat": "DEX",
+        "Secondary Stats": "",
+        "Advantages": "Battlemaster, ",
+        "Feats": "Marksman, Sharpshooter"
+    },
+    {
+        "Name": "Sorcerer",
+        "Desc": "Channel powerful elemental magic of your chosen attunement to overwhelm your foes",
+        "Key Stat": "WIL",
+        "Secondary Stats": "DEX",
+        "Advantages": "Attunement, Large Mana Well, Aspect Infusion",
+        "Feats": "Attunement Shortcut"
+    },
+    {
+        "Name": "Spellblade",
+        "Desc": "Wield melee weapons and spells together",
+        "Key Stat": "DEX",
+        "Secondary Stats": "INT",
+        "Advantages": "Imbued Weapon, Swift, Though",
+        "Feats": ""
+    },
+    {
+        "Name": "Spellbreaker",
+        "Desc": "Break enemy spells before they are cast and dispel magical effects that would affect you",
+        "Key Stat": "INT",
+        "Secondary Stats": "WIL, DEX",
+        "Advantages": "",
+        "Feats": ""
+    },
+    {
+        "Name": "Tactician",
+        "Desc": "Guide your allies to victory with tactical manuevers",
+        "Key Stat": "INT",
+        "Secondary Stats": "PHY, DEX",
+        "Advantages": "",
+        "Feats": ""
+    },
+    {
+        "Name": "Warlock",
+        "Desc": "Learn powerful magic ahead of time.",
+        "Key Stat": "INT",
+        "Secondary Stats": "WIL, DEX",
+        "Advantages": "Scion",
+        "Feats": "Studied Ahead"
+    },
+    {
+        "Name": "Wizard",
+        "Desc": "Learn and cast a wide variety of spells to be ready for every scenario",
+        "Key Stat": "INT",
+        "Secondary Stats": "DEX, WIL",
+        "Advantages": "Arcane Training, Magical Genius",
+        "Feats": ""
+    }
+]

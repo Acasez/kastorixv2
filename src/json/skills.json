@@ -114,6 +114,12 @@
         "description": "Hiding, sneaking"
     },
     {
+        "name": "Strategy",
+        "stat": "INT",
+        "armorPenalties": "",
+        "description": "Battlefield tactics, studying humanoid enemies, "
+    },
+    {
         "name": "Survival",
         "stat": "WIL",
         "armorPenalties": "",
