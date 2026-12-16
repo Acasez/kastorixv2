@@ -4,13 +4,11 @@ import type { ProficiencyTierName } from "../constants/Proficiency";
 import type { StatKey } from "../types/StatKey";
 import type { SpeedTypes } from "../types/SpeedTypes";
 import type { Spellshaping } from "../types/Spells";
-import {
-  getCharacterResistances,
-  getCharacterSpeeds,
-} from "../utils/characterResistances";
+import { getCharacterResistances } from "../utils/characterResistances";
 import { getFeatCollectionsFromSelections } from "../utils/featSelections";
 import { devtools } from "zustand/middleware";
 import { withGolemStats } from "../utils/golemStats";
+import { getCharacterSpeeds } from "../utils/characterSpeeds";
 
 export type Track = { current: number; max: number };
 
