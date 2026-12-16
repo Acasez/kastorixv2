@@ -25,22 +25,37 @@ export function getCharacterSpeeds(character: {
     ...generalFeats,
   ];
 
-  [character.species, ...Object.values(character.selections)]
+  const selectedSpeedSources = [
+    character.species,
+    ...Object.values(character.selections),
+  ]
     .filter((name): name is string => Boolean(name))
-    .forEach((name) => {
-      sources
-        .find((source) => source.name === name)
-        ?.speeds?.split(",")
-        .forEach((speed) => {
-          const match = speed.trim().match(/^\((-?\d+)\)\s+(.+)$/);
-          if (!match) return;
+    .map((name) => sources.find((source) => source.name === name)?.speeds)
+    .filter((source): source is string => Boolean(source));
 
-          const [, value, type] = match;
-          if (type in speeds) {
-            speeds[type as SpeedTypes] += Number(value);
-          }
-        });
+  const conditionalBonuses: { type: SpeedTypes; value: number }[] = [];
+
+  selectedSpeedSources.forEach((source) => {
+    source.split(",").forEach((speed) => {
+      const match = speed.trim().match(/^\(([+-]?\d+)\)\s+(.+)$/);
+      if (!match) return;
+
+      const [, value, type] = match;
+      if (!(type in speeds)) return;
+
+      const speedType = type as SpeedTypes;
+      const amount = Number(value);
+      if (value.startsWith("+")) {
+        conditionalBonuses.push({ type: speedType, value: amount });
+      } else {
+        speeds[speedType] += amount;
+      }
     });
+  });
+
+  conditionalBonuses.forEach(({ type, value }) => {
+    if (speeds[type] > 0) speeds[type] += value;
+  });
 
   return speeds;
 }
