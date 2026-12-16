@@ -232,7 +232,7 @@
         "focusCost": "1",
         "description": "Attempt to catch the projectile.\nMake a Sleight of Hand against it, instead of a Reflex saving throw.\nOn a success you catch the projectile.",
         "traits": "Defensive, Skill, Technique",
-        "skill": "",
+        "skill": "Sleight of Hand",
         "sourceType": "Technique",
         "source": "",
         "techniqueRank": "Refined"
@@ -1747,6 +1747,20 @@
         "skill": "",
         "sourceType": "Ancestry Feat",
         "source": "Smell Magic",
+        "techniqueRank": ""
+    },
+    {
+        "name": "Transform Arm",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "10",
+        "focusCost": "",
+        "description": "You transform your extra arm, turning it into any 1 handed simple or martial weapon you have seen.\nYou can alternativly transform it into any mundane tool you could hold in one hand.",
+        "traits": "",
+        "skill": "",
+        "sourceType": "Arcane Feat",
+        "source": "Transform Arm",
         "techniqueRank": ""
     },
     {

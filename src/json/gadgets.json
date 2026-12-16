@@ -104,6 +104,14 @@
         "upgradeLevel": ""
     },
     {
+        "name": "Parasail",
+        "type": "Equipment",
+        "effect": "You can activate this device as a reaction to falling to gain a glide speed of 4 for the turn\nAfter use you must spend an action to undeploy it, otherwise you have a -2 land speed penalty.\nIf you take damage while your Parasail is up, it breaks and cannot be used until you repair it during a long rest.",
+        "level": "3",
+        "upgrade": "Increase the glide speed to 6\nYou can undeploy as a free action when you land",
+        "upgradeLevel": "9"
+    },
+    {
         "name": "Teleportation Ward Device",
         "type": "Thrown Device",
         "effect": "Throw a small teleportation ward that projects a 8x8 tile area that blocks teleportation effects\nThe device has 6 health\nWhen any creature would teleport inside or into the area, make a gadget check with a +5 bonus against them\nOn a success the device blocks the teleportation",
@@ -115,6 +123,14 @@
         "name": "Miniature Teleportation Beacon",
         "type": "Thrown Device",
         "effect": "Throw a tiny teleportation beacon, that focuses teleportation magic.\nYou and allies you select when you craft it have a +5 bonus on spellshaping checks to teleport to beacon.\nAdditionally when you attempt to teleport to the beacon, you may teleport twice the distance specified by the spell.",
+        "level": "6",
+        "upgrade": "",
+        "upgradeLevel": ""
+    },
+    {
+        "name": "Mimic Beacon",
+        "type": "Thrown Device",
+        "effect": "Throw a tiny device that projects a stationary illusory image of you above it.\nThe illusion breaks if it would take damage.\nThe device has 6 health",
         "level": "6",
         "upgrade": "",
         "upgradeLevel": ""
