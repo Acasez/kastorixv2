@@ -19,7 +19,7 @@ export default function RecoverySection() {
         <RestMenu />
       </div>
       <div className="flex gap-5 m-3">
-        <ActionBox action={actionByName("Mend Wounds")} />
+        <ActionBox action={actionByName("Treat Wounds")} />
         <ManaDensityTable />
       </div>
     </div>
