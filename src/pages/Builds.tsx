@@ -19,7 +19,7 @@ export default function BuildsPage() {
         <MarkdownSection description={Builds.Overview} />
         <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {builds.map((build) => (
-            <BuildCard build={build} />
+            <BuildCard build={build} key={build.name} />
           ))}
         </div>
       </Section>

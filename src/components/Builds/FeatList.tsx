@@ -1,4 +1,5 @@
 import type { Advantage, ArcaneFeat, GeneralFeat } from "../../types/Feats";
+import { FeatDisplay } from "./FeatDisplay";
 
 interface FeatListProps {
   label: string;
@@ -13,12 +14,7 @@ export function FeatList({ label, value }: FeatListProps) {
       </h3>
       <ul className="flex flex-wrap gap-1.5">
         {value.map((option) => (
-          <li
-            key={option.name}
-            className="rounded-full border border-gray-600 bg-gray-900/70 px-2.5 py-1 text-sm text-gray-100"
-          >
-            {option.name}
-          </li>
+          <FeatDisplay feat={option} key={option.name} />
         ))}
       </ul>
     </div>
