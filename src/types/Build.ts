@@ -3,6 +3,7 @@ export type Build = {
   Desc: string;
   "Key Stat": string;
   "Secondary Stats": string;
-  Advantages: string;
+  "Initial Advantage": string;
   Feats: string;
+  "Later Picks": string;
 };
