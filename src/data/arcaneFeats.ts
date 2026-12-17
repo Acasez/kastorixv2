@@ -4,6 +4,7 @@ import { lookupActions } from "./actions";
 import { parseUnlocks } from "../utils/parseUnlocks";
 import { lookupTraits } from "./traits";
 import { parseSpellsLearned } from "../utils/parseSpellsLearned";
+import { lookup, lookupOne } from "../utils/lookupTypes";
 
 export const arcaneFeats: ArcaneFeat[] = rawArcaneFeats.map((raw) => {
   return {
@@ -18,3 +19,13 @@ export const arcaneFeats: ArcaneFeat[] = rawArcaneFeats.map((raw) => {
 });
 
 export default arcaneFeats;
+
+export const arcaneFeatsByName: Record<string, ArcaneFeat> = Object.fromEntries(
+  arcaneFeats.map((a) => [a.name, a]),
+);
+
+export const lookupArcaneFeats = (raw?: string | string[] | null) =>
+  lookup(arcaneFeatsByName, raw);
+
+export const lookupArcaneFeat = (name?: string | null) =>
+  lookupOne(arcaneFeatsByName, name);

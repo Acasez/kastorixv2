@@ -1,182 +1,182 @@
 [
     {
-        "Name": "Adjurer",
-        "Desc": "Protect yourself and your allies on the backlines using your aura",
-        "Key Stat": "WIL",
-        "Secondary Stats": "DEX",
-        "Initial Advantage": "Large Mana Well",
-        "Feats": " Emergency Aura Block, Aura Hardening, Aura Reinforcement",
-        "Later Picks": ""
+        "name": "Adjurer",
+        "desc": "Protect yourself and your allies on the backlines using your aura",
+        "keyStat": "WIL",
+        "secondaryStats": "DEX",
+        "advantages": "Large Mana Well, Protective Aura",
+        "arcaneFeats": "Aura Hardening, Aura Reinforcement, Extend Aura, Fortify Aura",
+        "generalFeats": "Emergency Aura Block"
     },
     {
-        "Name": "Arcanist",
-        "Desc": "Combine powerful attunement spells, with varied spellcasting",
-        "Key Stat": "WIL",
-        "Secondary Stats": "DEX, INT",
-        "Initial Advantage": "Attunement",
-        "Feats": "Attunement Shortcut",
-        "Later Picks": ""
+        "name": "Arcanist",
+        "desc": "Combine powerful attunement spells, with varied spellcasting",
+        "keyStat": "WIL",
+        "secondaryStats": "DEX, INT",
+        "advantages": "Attunement, Arcane Training, Magical Genius",
+        "arcaneFeats": "Attunement Shortcut, Apprentice Spellcraft",
+        "generalFeats": ""
     },
     {
-        "Name": "Archer",
-        "Desc": "Deliver high damage with precise shots and rains of arrows.",
-        "Key Stat": "DEX",
-        "Secondary Stats": "PHY",
-        "Initial Advantage": "Battlemaster,",
-        "Feats": "",
-        "Later Picks": ""
+        "name": "Archer",
+        "desc": "Deliver high damage with precise shots and rains of arrows.",
+        "keyStat": "DEX",
+        "secondaryStats": "PHY",
+        "advantages": "Battlemaster, Swift, Nimble as a Fox",
+        "arcaneFeats": "Physical Sort, Monster Hunting",
+        "generalFeats": "Marksman, Weapons Training"
     },
     {
-        "Name": "Artificer",
-        "Desc": "Create a variety of artifice, gadgets, golems and weapons.",
-        "Key Stat": "INT",
-        "Secondary Stats": "DEX",
-        "Initial Advantage": "Crafting Prodigy",
-        "Feats": "Gadget Crafting",
-        "Later Picks": "Golemcrafter"
+        "name": "Artificer",
+        "desc": "Create a variety of artifice, gadgets, golems and weapons.",
+        "keyStat": "INT",
+        "secondaryStats": "DEX",
+        "advantages": "Crafting Prodigy, Golemcrafter",
+        "arcaneFeats": "Gadget Crafting, Runed Ammo ",
+        "generalFeats": ""
     },
     {
-        "Name": "Aura Warrior",
-        "Desc": "Use your aura to protect yourself from danger and as you stride across the battlefield",
-        "Key Stat": "WIL",
-        "Secondary Stats": "PHY, DEX",
-        "Initial Advantage": "Large Mana Well",
-        "Feats": "Elemental Aura",
-        "Later Picks": "Protective Aura"
+        "name": "Aura Warrior",
+        "desc": "Use your aura to protect yourself from danger and as you stride across the battlefield",
+        "keyStat": "WIL",
+        "secondaryStats": "PHY, DEX",
+        "advantages": "Large Mana Well, Protective Aura",
+        "arcaneFeats": "Elemental Aura",
+        "generalFeats": ""
     },
     {
-        "Name": "Brute",
-        "Desc": "Deal high damage with brute force and resist blows",
-        "Key Stat": "PHY",
-        "Secondary Stats": "DEX, WIL",
-        "Initial Advantage": "Tough",
-        "Feats": "Physical Sort",
-        "Later Picks": ""
+        "name": "Brute",
+        "desc": "Deal high damage with brute force and resist blows",
+        "keyStat": "PHY",
+        "secondaryStats": "DEX, WIL",
+        "advantages": "Tough",
+        "arcaneFeats": "Physical Sort",
+        "generalFeats": "Weapons Training, Will to Live, Titan Grappler"
     },
     {
-        "Name": "Fighter",
-        "Desc": "Win with pure fighting skill and technique",
-        "Key Stat": "PHY",
-        "Secondary Stats": "DEX, WIL",
-        "Initial Advantage": "Battlemaster",
-        "Feats": "",
-        "Later Picks": ""
+        "name": "Fighter",
+        "desc": "Win with pure fighting skill and technique",
+        "keyStat": "PHY",
+        "secondaryStats": "DEX, WIL",
+        "advantages": "Battlemaster",
+        "arcaneFeats": "Physical Sort",
+        "generalFeats": "Weapons Training, Skilled Combatant"
     },
     {
-        "Name": "Gadgetsmith",
-        "Desc": "Craft gadgets for every situation",
-        "Key Stat": "INT",
-        "Secondary Stats": "DEX",
-        "Initial Advantage": "Arcane Training",
-        "Feats": "Gadget Crafting",
-        "Later Picks": ""
+        "name": "Gadgetsmith",
+        "desc": "Craft gadgets for every situation",
+        "keyStat": "INT",
+        "secondaryStats": "DEX",
+        "advantages": "Arcane Training",
+        "arcaneFeats": "Gadget Crafting, Quick Tinkerer",
+        "generalFeats": "Dedicated Student"
     },
     {
-        "Name": "Golemancer",
-        "Desc": "Build a powerful golem and command it in battle",
-        "Key Stat": "INT",
-        "Secondary Stats": "WIL",
-        "Initial Advantage": "Arcane Training",
-        "Feats": "",
-        "Later Picks": "Golemcrafter"
+        "name": "Golemancer",
+        "desc": "Build a powerful golem and command it in battle",
+        "keyStat": "INT",
+        "secondaryStats": "WIL",
+        "advantages": "Arcane Training, Golemcrafter",
+        "arcaneFeats": "Golem Upgrade",
+        "generalFeats": ""
     },
     {
-        "Name": "Imbued Wielder",
-        "Desc": "Animate weapons to deal high damage at range",
-        "Key Stat": "INT",
-        "Secondary Stats": "WIL",
-        "Initial Advantage": "Imbued Weapon",
-        "Feats": "",
-        "Later Picks": ""
+        "name": "Imbued Wielder",
+        "desc": "Animate weapons to deal high damage at range",
+        "keyStat": "INT",
+        "secondaryStats": "WIL",
+        "advantages": "Imbued Weapon, Large Mana Well",
+        "arcaneFeats": "Imbued Warrior",
+        "generalFeats": "Focused, Skilled Combatant"
     },
     {
-        "Name": "Knight",
-        "Desc": "Fight with hearvy armor and weapons to protect your allies",
-        "Key Stat": "PHY",
-        "Secondary Stats": "WIL",
-        "Initial Advantage": "Experienced",
-        "Feats": "Weapon Training, Heavy Armor",
-        "Later Picks": ""
+        "name": "Knight",
+        "desc": "Fight with hearvy armor and weapons to protect your allies",
+        "keyStat": "PHY",
+        "secondaryStats": "WIL",
+        "advantages": "Experienced",
+        "arcaneFeats": "Physical Sort",
+        "generalFeats": "Weapon Training, Heavy Armor Training, Armor Expertise"
     },
     {
-        "Name": "Martial Artist",
-        "Desc": "Fight unarmed with quick strikes and manuevers.",
-        "Key Stat": "DEX",
-        "Secondary Stats": "PHY",
-        "Initial Advantage": "Swift",
-        "Feats": "",
-        "Later Picks": ""
+        "name": "Martial Artist",
+        "desc": "Fight unarmed with quick strikes and manuevers.",
+        "keyStat": "DEX",
+        "secondaryStats": "PHY",
+        "advantages": "Swift",
+        "arcaneFeats": "",
+        "generalFeats": "Martial Arts Training, Bob and Weave, Expert Brawler"
     },
     {
-        "Name": "Rouge",
-        "Desc": "Sneak by your foes and take advantage of those off guard with deadly critical strikes.",
-        "Key Stat": "DEX",
-        "Secondary Stats": "PHY, INT",
-        "Initial Advantage": "Soulsight",
-        "Feats": "",
-        "Later Picks": ""
+        "name": "Rouge",
+        "desc": "Sneak by your foes and take advantage of those off guard with deadly critical strikes.",
+        "keyStat": "DEX",
+        "secondaryStats": "PHY, INT",
+        "advantages": "Experienced, Reactive",
+        "arcaneFeats": "",
+        "generalFeats": "Skilled, Underhanded Striker, Strike The Unwary"
     },
     {
-        "Name": "Sharpshooter",
-        "Desc": "Snipe foes from range, and stay out of danger.",
-        "Key Stat": "DEX",
-        "Secondary Stats": "INT",
-        "Initial Advantage": "Battlemaster",
-        "Feats": "Marksman, Sharpshooter",
-        "Later Picks": ""
+        "name": "Sharpshooter",
+        "desc": "Snipe foes from range, and stay out of danger.",
+        "keyStat": "DEX",
+        "secondaryStats": "INT",
+        "advantages": "Battlemaster",
+        "arcaneFeats": "Runegun Smith",
+        "generalFeats": "Marksman, Sharpshooter"
     },
     {
-        "Name": "Sorcerer",
-        "Desc": "Channel powerful elemental magic of your chosen attunement to overwhelm your foes",
-        "Key Stat": "WIL",
-        "Secondary Stats": "DEX",
-        "Initial Advantage": "Attunement",
-        "Feats": "Attunement Shortcut",
-        "Later Picks": "Large Mana Well, Aspect Infusion"
+        "name": "Sorcerer",
+        "desc": "Channel powerful elemental magic of your chosen attunement to overwhelm your foes",
+        "keyStat": "WIL",
+        "secondaryStats": "DEX",
+        "advantages": "Attunement, Large Mana Well, Aspect Infusion",
+        "arcaneFeats": "Attunement Shortcut, Elemental Aura",
+        "generalFeats": "Emergency Aura Block"
     },
     {
-        "Name": "Spellblade",
-        "Desc": "Wield melee weapons and spells together",
-        "Key Stat": "DEX",
-        "Secondary Stats": "INT",
-        "Initial Advantage": "Spellblade",
-        "Feats": "",
-        "Later Picks": "Swift, Though"
+        "name": "Spellblade",
+        "desc": "Wield melee weapons and spells together",
+        "keyStat": "DEX",
+        "secondaryStats": "INT",
+        "advantages": "Spellblade, Swift, Though",
+        "arcaneFeats": "Eldritch Warrior",
+        "generalFeats": "Weapons Training, Skilled Combatant "
     },
     {
-        "Name": "Spellbreaker",
-        "Desc": "Break enemy spells before they are cast and dispel magical effects that would affect you",
-        "Key Stat": "INT",
-        "Secondary Stats": "WIL, DEX",
-        "Initial Advantage": "Arcane Training",
-        "Feats": "Knowledge Is Power, Spellbreaking",
-        "Later Picks": ""
+        "name": "Spellbreaker",
+        "desc": "Break enemy spells before they are cast and dispel magical effects that would affect you",
+        "keyStat": "INT",
+        "secondaryStats": "WIL, DEX",
+        "advantages": "Arcane Training",
+        "arcaneFeats": "Knowledge Is Power, Spellbreaking",
+        "generalFeats": "Dedicated Student"
     },
     {
-        "Name": "Tactician",
-        "Desc": "Guide your allies to victory with tactical manuevers",
-        "Key Stat": "INT",
-        "Secondary Stats": "PHY, DEX",
-        "Initial Advantage": "Battlemaster",
-        "Feats": "",
-        "Later Picks": ""
+        "name": "Tactician",
+        "desc": "Guide your allies to victory with tactical manuevers",
+        "keyStat": "INT",
+        "secondaryStats": "PHY, DEX",
+        "advantages": "Battlemaster",
+        "arcaneFeats": "",
+        "generalFeats": "Tactical Combatant, Tactician"
     },
     {
-        "Name": "Warlock",
-        "Desc": "Learn powerful magic ahead of time.",
-        "Key Stat": "INT",
-        "Secondary Stats": "WIL, DEX",
-        "Initial Advantage": "Scion",
-        "Feats": "Studied Ahead",
-        "Later Picks": ""
+        "name": "Warlock",
+        "desc": "Learn powerful magic ahead of time.",
+        "keyStat": "INT",
+        "secondaryStats": "WIL, DEX",
+        "advantages": "Scion, Voidchild",
+        "arcaneFeats": "Studied Ahead",
+        "generalFeats": ""
     },
     {
-        "Name": "Wizard",
-        "Desc": "Learn and cast a wide variety of spells to be ready for every scenario",
-        "Key Stat": "INT",
-        "Secondary Stats": "DEX, WIL",
-        "Initial Advantage": "Arcane Training",
-        "Feats": "",
-        "Later Picks": "Magical Genius"
+        "name": "Wizard",
+        "desc": "Learn and cast a wide variety of spells to be ready for every scenario",
+        "keyStat": "INT",
+        "secondaryStats": "DEX, WIL",
+        "advantages": "Arcane Training, Magical Genius",
+        "arcaneFeats": "Apprentice Spellcraft, Knowledge Is Power, Metamagic Novice",
+        "generalFeats": "Dedicated Student"
     }
 ]

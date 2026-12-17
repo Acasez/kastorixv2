@@ -1,16 +1,13 @@
 import MarkdownSection from "../components/Content/MarkdownSection";
 import { Helmet } from "react-helmet-async";
 import Section from "../components/Layout/Section";
-import buildsData from "../JSON/builds.json";
 
 import CharacterCreation from "../markdown/Builds.md?raw";
 import { parseMarkdownByHeaders } from "../utils/parseMarkdown";
-import type { Build } from "../types/Build";
 import { BuildCard } from "../components/Builds/BuildCard";
+import { builds } from "../data/builds";
 
 const Builds = parseMarkdownByHeaders(CharacterCreation);
-
-const builds: Build[] = buildsData;
 
 export default function BuildsPage() {
   return (

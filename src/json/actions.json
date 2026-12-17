@@ -14,20 +14,6 @@
         "techniqueRank": "Grandmaster"
     },
     {
-        "name": "Adrenaline Surge",
-        "actions": "Free",
-        "trigger": "",
-        "requirement": "You are below half health and have no temporary hit points",
-        "manaCost": "",
-        "focusCost": "",
-        "description": "Become hastened 1 this turn, regain 1 focus point and gain 3 temporary hit points",
-        "traits": "",
-        "skill": "",
-        "sourceType": "General Feat",
-        "source": "Adrenaline Surge",
-        "techniqueRank": ""
-    },
-    {
         "name": "Absorb Magic",
         "actions": "Reaction",
         "trigger": "You would take elemental damage",
@@ -39,6 +25,20 @@
         "skill": "",
         "sourceType": "Species",
         "source": "Gnome",
+        "techniqueRank": ""
+    },
+    {
+        "name": "Adrenaline Surge",
+        "actions": "Free",
+        "trigger": "",
+        "requirement": "You are below half health and have no temporary hit points",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Become hastened 1 this turn, regain 1 focus point and gain 3 temporary hit points",
+        "traits": "",
+        "skill": "",
+        "sourceType": "General Feat",
+        "source": "Adrenaline Surge",
         "techniqueRank": ""
     },
     {
@@ -406,20 +406,6 @@
         "techniqueRank": "Superior"
     },
     {
-        "name": "Deflect Projectile",
-        "actions": "Reaction",
-        "trigger": "You are parrying and are forced to make Reflex save against a projectile",
-        "requirement": "",
-        "manaCost": "",
-        "focusCost": "1",
-        "description": "Attempt to deflect a projectile with your blade.\nMake a melee attack against it, instead of a Reflex saving throw.\nOn a success you deflect the projectile, using your melee attack roll as its attack.\nYou may target any valid target within the projectiles reach.",
-        "traits": "Defensive, Technique",
-        "skill": "",
-        "sourceType": "Technique",
-        "source": "",
-        "techniqueRank": "Masterwork"
-    },
-    {
         "name": "Deadshot",
         "actions": "2",
         "trigger": "",
@@ -446,6 +432,20 @@
         "sourceType": "Technique",
         "source": "",
         "techniqueRank": "Simple"
+    },
+    {
+        "name": "Deflect Projectile",
+        "actions": "Reaction",
+        "trigger": "You are parrying and are forced to make Reflex save against a projectile",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "1",
+        "description": "Attempt to deflect a projectile with your blade.\nMake a melee attack against it, instead of a Reflex saving throw.\nOn a success you deflect the projectile, using your melee attack roll as its attack.\nYou may target any valid target within the projectiles reach.",
+        "traits": "Defensive, Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Masterwork"
     },
     {
         "name": "Double Shot",
@@ -1176,20 +1176,6 @@
         "techniqueRank": "Simple"
     },
     {
-        "name": "Treat Wounds",
-        "actions": "10 Minutes",
-        "trigger": "",
-        "requirement": "You are holding a medicine kit",
-        "manaCost": "",
-        "focusCost": "",
-        "description": "Make a DC 10 Medicine check on a target.\nSuccess: You restore 1d6 + 2 health to the creature and reduce its wounded value by 1.\nCritical Success: You restore twice the amount and reduce wounded by 2.\nCreatures successfully treated are immune to Mend Wounds for the day.",
-        "traits": "Skill, Item, Exploration",
-        "skill": "Medicine",
-        "sourceType": "Item",
-        "source": "",
-        "techniqueRank": ""
-    },
-    {
         "name": "Momentum Roll",
         "actions": "Reaction",
         "trigger": "You would fall prone",
@@ -1750,20 +1736,6 @@
         "techniqueRank": ""
     },
     {
-        "name": "Transform Arm",
-        "actions": "1",
-        "trigger": "",
-        "requirement": "",
-        "manaCost": "10",
-        "focusCost": "",
-        "description": "You transform your extra arm, turning it into any 1 handed simple or martial weapon you have seen.\nYou can alternativly transform it into any mundane tool you could hold in one hand.",
-        "traits": "",
-        "skill": "",
-        "sourceType": "Arcane Feat",
-        "source": "Transform Arm",
-        "techniqueRank": ""
-    },
-    {
         "name": "Snap Out of It",
         "actions": "1",
         "trigger": "",
@@ -2208,6 +2180,34 @@
         "traits": "Mana, Skill",
         "skill": "Channeling",
         "sourceType": "Base",
+        "source": "",
+        "techniqueRank": ""
+    },
+    {
+        "name": "Transform Arm",
+        "actions": "1",
+        "trigger": "",
+        "requirement": "",
+        "manaCost": "10",
+        "focusCost": "",
+        "description": "You transform your extra arm, turning it into any 1 handed simple or martial weapon you have seen.\nYou can also transform it into any mundane tool you could hold in one hand (or back into its normal shape).\nWhile transformed into a weapon it counts as having ",
+        "traits": "",
+        "skill": "",
+        "sourceType": "Arcane Feat",
+        "source": "Transform Arm",
+        "techniqueRank": ""
+    },
+    {
+        "name": "Treat Wounds",
+        "actions": "10 Minutes",
+        "trigger": "",
+        "requirement": "You are holding a medicine kit",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Make a DC 10 Medicine check on a target.\nSuccess: You restore 1d6 + 2 health to the creature and reduce its wounded value by 1.\nCritical Success: You restore twice the amount and reduce wounded by 2.\nCreatures successfully treated are immune to Mend Wounds for the day.",
+        "traits": "Skill, Item, Exploration",
+        "skill": "Medicine",
+        "sourceType": "Item",
         "source": "",
         "techniqueRank": ""
     },

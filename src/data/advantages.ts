@@ -7,6 +7,7 @@ import { lookupTraits } from "./traits";
 import { parseSpellsLearned } from "../utils/parseSpellsLearned";
 import type { CharacterChoiceValueKey } from "../stores/useCharacterStore";
 import { characterChoiceValueKeys } from "../constants/ChoiceValueKeys";
+import { lookup, lookupOne } from "../utils/lookupTypes";
 
 function isCharacterChoiceValueKey(
   value: unknown,
@@ -39,3 +40,13 @@ export const advantages: Advantage[] = rawAdvantages.map((raw) => {
 });
 
 export default advantages;
+
+export const advantagesByName: Record<string, Advantage> = Object.fromEntries(
+  advantages.map((a) => [a.name, a]),
+);
+
+export const lookupAdvantages = (raw?: string | string[] | null) =>
+  lookup(advantagesByName, raw);
+
+export const lookupAdvantage = (name?: string | null) =>
+  lookupOne(advantagesByName, name);

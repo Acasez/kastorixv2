@@ -1,9 +1,12 @@
+import type { Advantage, ArcaneFeat, GeneralFeat } from "./Feats";
+import type { StatKey } from "./StatKey";
+
 export type Build = {
-  Name: string;
-  Desc: string;
-  "Key Stat": string;
-  "Secondary Stats": string;
-  "Initial Advantage": string;
-  Feats: string;
-  "Later Picks": string;
+  name: string;
+  desc: string;
+  keyStat: StatKey;
+  secondaryStats: StatKey[];
+  advantages: Advantage[];
+  arcaneFeats: ArcaneFeat[];
+  generalFeats: GeneralFeat[];
 };
