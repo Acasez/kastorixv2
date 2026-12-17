@@ -20,7 +20,9 @@ export default function ActionsSection() {
     // Show actions that are either Base OR in unlockedActions
     return actions.filter(
       (action) =>
-        action.sourceType === "Base" || unlockedActionNames.has(action.name),
+        action.sourceType === "Base" ||
+        action.sourceType === "Item" ||
+        unlockedActionNames.has(action.name),
     );
   }, [character.unlockedActions]);
 
