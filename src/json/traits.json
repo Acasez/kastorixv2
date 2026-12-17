@@ -26,6 +26,19 @@
         "spellshapingIncrease": ""
     },
     {
+        "name": "Animal",
+        "appliesTo": "Creatures",
+        "flavor": "Common animals can be found all thoughout Kastorix",
+        "effect": "",
+        "specialAction": "",
+        "modifiable": "",
+        "attackStat": "",
+        "damageStat": "",
+        "MAPChange": "",
+        "attackPenalty": "",
+        "spellshapingIncrease": ""
+    },
+    {
         "name": "Aquatic",
         "appliesTo": "Weapons",
         "flavor": "This weapon is well suited for fighting underwater.",
@@ -130,6 +143,19 @@
         "spellshapingIncrease": ""
     },
     {
+        "name": "Beast",
+        "appliesTo": "Creatures",
+        "flavor": "Magical beast are rare and often more dangerous than mundane animals",
+        "effect": "Magical beasts require more mana than common animals and cannot live for long in Null Zones",
+        "specialAction": "",
+        "modifiable": "",
+        "attackStat": "",
+        "damageStat": "",
+        "MAPChange": "",
+        "attackPenalty": "",
+        "spellshapingIncrease": ""
+    },
+    {
         "name": "Blade Art",
         "appliesTo": "Actions, Progression",
         "flavor": "Blade Arts are attacks that break the limits of the mundane.",
@@ -208,6 +234,19 @@
         "spellshapingIncrease": ""
     },
     {
+        "name": "Construct",
+        "appliesTo": "Creatures",
+        "flavor": "This creature is artificially created, typically by an artificer.",
+        "effect": "",
+        "specialAction": "",
+        "modifiable": "",
+        "attackStat": "",
+        "damageStat": "",
+        "MAPChange": "",
+        "attackPenalty": "",
+        "spellshapingIncrease": ""
+    },
+    {
         "name": "Creature",
         "appliesTo": "Actions",
         "flavor": "",
@@ -264,6 +303,19 @@
         "appliesTo": "Weapons",
         "flavor": "",
         "effect": "You may take the Disarm action with this weapon, using its range and the attack bonus you have with it",
+        "specialAction": "",
+        "modifiable": "",
+        "attackStat": "",
+        "damageStat": "",
+        "MAPChange": "",
+        "attackPenalty": "",
+        "spellshapingIncrease": ""
+    },
+    {
+        "name": "Draconic",
+        "appliesTo": "Creatures",
+        "flavor": "Dragonkin, drakes, wyverns and wyrms are all connected to Dragons. Typically these creatures are powerful, prideful and with elemental breath weapons",
+        "effect": "",
         "specialAction": "",
         "modifiable": "",
         "attackStat": "",
@@ -1018,6 +1070,19 @@
         "appliesTo": "Weapons",
         "flavor": "",
         "effect": "You can choose the damage type among those specified.",
+        "specialAction": "",
+        "modifiable": "",
+        "attackStat": "",
+        "damageStat": "",
+        "MAPChange": "",
+        "attackPenalty": "",
+        "spellshapingIncrease": ""
+    },
+    {
+        "name": "Void",
+        "appliesTo": "Creatures",
+        "flavor": "Beings from the void",
+        "effect": "",
         "specialAction": "",
         "modifiable": "",
         "attackStat": "",

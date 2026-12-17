@@ -200,7 +200,7 @@
     {
         "name": "Encouraging Words",
         "traits": "Skill",
-        "description": "You may attempt to shake your allies out of fright.\nYou have the Snap Out of It action\nYour proficiency level in Persuasion increases (max Expert). ",
+        "description": "You may attempt to shake your allies out of fright.\nYou have the Snap Out of It action\nYour proficiency level in Diplomacy increases (max Expert). ",
         "unlockedActions": "Snap Out of It",
         "techniques": "",
         "prerequisites": "",
@@ -254,7 +254,7 @@
     {
         "name": "Inspiring Leader",
         "traits": "Skill",
-        "description": "You have a way with words and can inspire those around you.\nYou can use the Inspire Courage action once per day.\nYour proficiency level in Persuasion or Strategy increases (max Expert).",
+        "description": "You have a way with words and can inspire those around you.\nYou can use the Inspire Courage action once per day.\nYour proficiency level in Diplomacy or Strategy increases (max Expert).",
         "unlockedActions": "Inspire Courage",
         "techniques": "",
         "prerequisites": "",
@@ -308,7 +308,7 @@
     {
         "name": "Linguist",
         "traits": "Skill",
-        "description": "You know how to speak with people and master any language you come across.\nLearn two extra languages.\nYou have advantage on checks to decipher languages.\nYour proficiency level in Society or Persuasion increases (max Expert).",
+        "description": "You know how to speak with people and master any language you come across.\nLearn two extra languages.\nYou have advantage on checks to decipher languages.\nYour proficiency level in Society or Diplomacy increases (max Expert).",
         "unlockedActions": "",
         "techniques": "",
         "prerequisites": "",
@@ -434,7 +434,7 @@
     {
         "name": "Quick Witted",
         "traits": "Skill",
-        "description": "You're good at quickly coming up with comebacks and retorts.\nIf another creature fails to intimidate or persuade you, you may intimidate or persuade them as a reaction.\nYour proficiency level in Intimidation or Persuasion increases (max Expert).",
+        "description": "You're good at quickly coming up with comebacks and retorts.\nIf another creature fails to intimidate or persuade you, you may intimidate or persuade them as a reaction.\nYour proficiency level in Intimidation or Diplomacy increases (max Expert).",
         "unlockedActions": "",
         "techniques": "",
         "prerequisites": "",
@@ -452,7 +452,7 @@
     {
         "name": "Quip",
         "traits": "Skill",
-        "description": "You've learned to banter and quip in the middle of battle to distract your enemies.\nYou have the Quip action.\nYour proficiency level in Persuasion increases (max Expert).",
+        "description": "You've learned to banter and quip in the middle of battle to distract your enemies.\nYou have the Quip action.\nYour proficiency level in Diplomacy increases (max Expert).",
         "unlockedActions": "Quip",
         "techniques": "",
         "prerequisites": "",
@@ -1442,7 +1442,7 @@
     {
         "name": "Silver Tongue",
         "traits": "",
-        "description": "Words are your favorite tool, and you never leave home without it. \nOnce per day, when you fail a Persuasion or Deception check, reroll it and use the second result. \nYour proficiency level in Persuasion or Deception increases (max Master).",
+        "description": "Words are your favorite tool, and you never leave home without it. \nOnce per day, when you fail a Diplomacy or Deception check, reroll it and use the second result. \nYour proficiency level in Diplomacy or Deception increases (max Master).",
         "unlockedActions": "",
         "techniques": "",
         "prerequisites": "",

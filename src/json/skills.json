@@ -42,6 +42,12 @@
         "description": "Lying, omitting the truth"
     },
     {
+        "name": "Diplomacy",
+        "stat": "WIL",
+        "armorPenalties": "",
+        "description": "Debating, haggling, making allies"
+    },
+    {
         "name": "Insight",
         "stat": "WIL",
         "armorPenalties": "",
@@ -88,12 +94,6 @@
         "stat": "DEX",
         "armorPenalties": "Heavy",
         "description": "Dancing, performing, singing"
-    },
-    {
-        "name": "Persuasion",
-        "stat": "WIL",
-        "armorPenalties": "",
-        "description": "Debating, haggling, passing on the blame"
     },
     {
         "name": "Sleight of Hand",

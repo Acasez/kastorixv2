@@ -322,7 +322,7 @@
     {
         "name": "Force of Personality",
         "traits": "",
-        "description": "Your willpower can increase the strength of your spells.\nYour proficiency level in Persuasion and Intimidation increases one step (max Master).\nYou may use WIL for Intimidation checks.\nWhen you cast spells you may spend mana equal to their rank to increase their initial DCs by that much.",
+        "description": "Your willpower can increase the strength of your spells.\nYour proficiency level in Diplomacy and Intimidation increases one step (max Master).\nYou may use WIL for Intimidation checks.\nWhen you cast spells you may spend mana equal to their rank to increase their initial DCs by that much.",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "4",
