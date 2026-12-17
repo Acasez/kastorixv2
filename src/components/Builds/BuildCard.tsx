@@ -31,9 +31,21 @@ export function BuildCard({ build }: BuildCardProps) {
         ))}
       </div>
 
-      <FeatList label="Advantages" value={build.advantages} />
-      <FeatList label="Arcane Feats" value={build.arcaneFeats} />
-      <FeatList label="General Feats" value={build.generalFeats} />
+      <FeatList
+        label="Advantages"
+        type="advantage"
+        value={build.advantages}
+      />
+      <FeatList
+        label="Arcane Feats"
+        type="arcaneFeat"
+        value={build.arcaneFeats}
+      />
+      <FeatList
+        label="General Feats"
+        type="generalFeat"
+        value={build.generalFeats}
+      />
     </article>
   );
 }
