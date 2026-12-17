@@ -6,7 +6,7 @@
         "secondaryStats": "DEX",
         "advantages": "Large Mana Well, Protective Aura",
         "arcaneFeats": "Aura Hardening, Aura Reinforcement, Extend Aura, Fortify Aura",
-        "generalFeat": "Emergency Aura Block"
+        "generalFeats": "Emergency Aura Block"
     },
     {
         "name": "Arcanist",
@@ -15,7 +15,7 @@
         "secondaryStats": "DEX, INT",
         "advantages": "Attunement, Arcane Training, Magical Genius",
         "arcaneFeats": "Attunement Shortcut, Apprentice Spellcraft",
-        "generalFeat": ""
+        "generalFeats": ""
     },
     {
         "name": "Archer",
@@ -24,7 +24,7 @@
         "secondaryStats": "PHY",
         "advantages": "Battlemaster, Swift, Nimble as a Fox",
         "arcaneFeats": "Physical Sort, Monster Hunting",
-        "generalFeat": "Marksman, Weapons Training"
+        "generalFeats": "Marksman, Weapons Training"
     },
     {
         "name": "Artificer",
@@ -33,7 +33,7 @@
         "secondaryStats": "DEX",
         "advantages": "Crafting Prodigy, Golemcrafter",
         "arcaneFeats": "Gadget Crafting, Runed Ammo ",
-        "generalFeat": ""
+        "generalFeats": ""
     },
     {
         "name": "Aura Warrior",
@@ -42,7 +42,7 @@
         "secondaryStats": "PHY, DEX",
         "advantages": "Large Mana Well, Protective Aura",
         "arcaneFeats": "Elemental Aura",
-        "generalFeat": ""
+        "generalFeats": ""
     },
     {
         "name": "Brute",
@@ -51,7 +51,7 @@
         "secondaryStats": "DEX, WIL",
         "advantages": "Tough",
         "arcaneFeats": "Physical Sort",
-        "generalFeat": "Weapons Training, Will to Live, Titan Grappler"
+        "generalFeats": "Weapons Training, Will to Live, Titan Grappler"
     },
     {
         "name": "Fighter",
@@ -60,7 +60,7 @@
         "secondaryStats": "DEX, WIL",
         "advantages": "Battlemaster",
         "arcaneFeats": "Physical Sort",
-        "generalFeat": "Weapons Training, Skilled Combatant"
+        "generalFeats": "Weapons Training, Skilled Combatant"
     },
     {
         "name": "Gadgetsmith",
@@ -69,7 +69,7 @@
         "secondaryStats": "DEX",
         "advantages": "Arcane Training",
         "arcaneFeats": "Gadget Crafting, Quick Tinkerer",
-        "generalFeat": "Dedicated Student"
+        "generalFeats": "Dedicated Student"
     },
     {
         "name": "Golemancer",
@@ -78,7 +78,7 @@
         "secondaryStats": "WIL",
         "advantages": "Arcane Training, Golemcrafter",
         "arcaneFeats": "Golem Upgrade",
-        "generalFeat": ""
+        "generalFeats": ""
     },
     {
         "name": "Imbued Wielder",
@@ -87,7 +87,7 @@
         "secondaryStats": "WIL",
         "advantages": "Imbued Weapon, Large Mana Well",
         "arcaneFeats": "Imbued Warrior",
-        "generalFeat": "Focused, Skilled Combatant"
+        "generalFeats": "Focused, Skilled Combatant"
     },
     {
         "name": "Knight",
@@ -96,7 +96,7 @@
         "secondaryStats": "WIL",
         "advantages": "Experienced",
         "arcaneFeats": "Physical Sort",
-        "generalFeat": "Weapon Training, Heavy Armor Training, Armor Expertise"
+        "generalFeats": "Weapon Training, Heavy Armor Training, Armor Expertise"
     },
     {
         "name": "Martial Artist",
@@ -105,7 +105,7 @@
         "secondaryStats": "PHY",
         "advantages": "Swift",
         "arcaneFeats": "",
-        "generalFeat": "Martial Arts Training, Bob and Weave, Expert Brawler"
+        "generalFeats": "Martial Arts Training, Bob and Weave, Expert Brawler"
     },
     {
         "name": "Rouge",
@@ -114,7 +114,7 @@
         "secondaryStats": "PHY, INT",
         "advantages": "Experienced, Reactive, Soulsight",
         "arcaneFeats": "",
-        "generalFeat": "Skilled, Underhanded Striker, Strike The Unwary"
+        "generalFeats": "Skilled, Underhanded Striker, Strike The Unwary"
     },
     {
         "name": "Sharpshooter",
@@ -123,7 +123,7 @@
         "secondaryStats": "INT",
         "advantages": "Battlemaster, Crafting Prodigy",
         "arcaneFeats": "Runegun Smith, Runegun Upgrade",
-        "generalFeat": "Marksman, Sharpshooter"
+        "generalFeats": "Marksman, Sharpshooter"
     },
     {
         "name": "Sorcerer",
@@ -132,7 +132,7 @@
         "secondaryStats": "DEX",
         "advantages": "Attunement, Large Mana Well, Aspect Infusion",
         "arcaneFeats": "Attunement Shortcut, Elemental Aura",
-        "generalFeat": "Emergency Aura Block"
+        "generalFeats": "Emergency Aura Block"
     },
     {
         "name": "Spellblade",
@@ -141,7 +141,7 @@
         "secondaryStats": "INT",
         "advantages": "Spellblade, Swift, Though",
         "arcaneFeats": "Eldritch Warrior",
-        "generalFeat": "Weapons Training, Skilled Combatant "
+        "generalFeats": "Weapons Training, Skilled Combatant "
     },
     {
         "name": "Spellbreaker",
@@ -150,7 +150,7 @@
         "secondaryStats": "WIL, DEX",
         "advantages": "Arcane Training",
         "arcaneFeats": "Knowledge Is Power, Spellbreaking",
-        "generalFeat": "Dedicated Student"
+        "generalFeats": "Dedicated Student"
     },
     {
         "name": "Tactician",
@@ -159,7 +159,7 @@
         "secondaryStats": "PHY, DEX",
         "advantages": "Battlemaster",
         "arcaneFeats": "",
-        "generalFeat": "Tactical Combatant, Tactician"
+        "generalFeats": "Tactical Combatant, Tactician"
     },
     {
         "name": "Warlock",
@@ -168,7 +168,7 @@
         "secondaryStats": "WIL, DEX",
         "advantages": "Scion, Voidchild",
         "arcaneFeats": "Studied Ahead",
-        "generalFeat": "Focused"
+        "generalFeats": "Focused"
     },
     {
         "name": "Wizard",
@@ -177,6 +177,6 @@
         "secondaryStats": "DEX, WIL",
         "advantages": "Arcane Training, Magical Genius",
         "arcaneFeats": "Apprentice Spellcraft, Knowledge Is Power, Metamagic Novice",
-        "generalFeat": "Dedicated Student"
+        "generalFeats": "Dedicated Student"
     }
 ]
