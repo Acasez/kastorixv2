@@ -11,23 +11,11 @@ import {
   getUnlockedTechniques,
   getChoiceValueUpdates,
 } from "../../../utils/selectionUtils";
-
-type ChoiceType = Exclude<
-  ModalRequest["type"],
-  "species" | "baseStats" | "statIncrease"
->;
-
-type UnlockedChoice = {
-  type: ChoiceType;
-  title: string;
-  level: number;
-  selectionKey: string;
-  fixedValue?: string;
-};
-
-type ChoiceNode = UnlockedChoice & {
-  children: ChoiceNode[];
-};
+import type {
+  ChoiceNode,
+  ChoiceType,
+  UnlockedChoice,
+} from "../../../types/LevelCards";
 
 const MAX_UNLOCK_DEPTH = 3;
 
