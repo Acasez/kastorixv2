@@ -702,6 +702,24 @@
         "focusPoints": ""
     },
     {
+        "name": "Weaponsmith",
+        "traits": "Skill, Weapon",
+        "description": "You learned how to forge weapons, and how to use them.\nYour proficiency level in Crafting increases (max Expert).\nBecome trained in one weapon groups of your choice.\nYou have advantage on checks to identify non magical weapons and tools.",
+        "unlockedActions": "",
+        "techniques": "",
+        "prerequisites": "",
+        "level": "1",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "speeds": "",
+        "resistances": "",
+        "techniquesLearned": "",
+        "health": "",
+        "choice": "",
+        "quickAccessSlots": "",
+        "focusPoints": ""
+    },
+    {
         "name": "Aerialist",
         "traits": "",
         "description": "The sky is your calling.\nWhen you have a flight or glide speed it increases by 1.\nYou have a +2 bonus to any Acrobatics or Athletics check you make in the air.",

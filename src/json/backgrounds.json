@@ -60,6 +60,11 @@
         "generalFeat": "Army Training"
     },
     {
+        "name": "Smith",
+        "description": "You have forged weapons and more next to the fire.\nYou are trained in Crafting and Athletics.\nYou gain the Weaponsmith feat.\nYou start with 10 gold pieces and a smiths hammer.",
+        "generalFeat": "Weaponsmith"
+    },
+    {
         "name": "Spy",
         "description": "You have worked in the shadows, gathering information and secrets.\nYou are trained in Stealth or Deception.\nYou learn an additional language of your choice.\nYou gain the Sneaky feat.\nYou start with a disguise kit, a forged identity and 10 gold pieces.",
         "generalFeat": "Sneaky"

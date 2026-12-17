@@ -1,6 +1,6 @@
 ### Overview
 
-This is a list of builds or classes if you don't know where to start when creating your character. Kastorix doesn't have classes in the traditional sense, but these should give you some inspiration for where to start.
+This is a list of builds or classes if you don't know where to start when creating your character. Kastorix doesn't have classes in the traditional sense, but these should give you some inspiration for where to start. These builds are just suggestions for where to start and by no means strict guidelines. Their intent is provide inspiration and help see how feats interact.
 
 ### TheImpossibilities
 
