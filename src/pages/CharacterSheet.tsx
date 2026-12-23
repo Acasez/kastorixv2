@@ -11,10 +11,10 @@ export default function CharacterSheet() {
       <Helmet>
         <title>Character Sheet - Kastorix</title>
       </Helmet>
-      <div className="flex flex-row">
+      <div className="flex w-full min-w-0 flex-row items-start">
         <LevelSidebar />
         <SkillsTable />
-        <div>
+        <div className="min-w-0 flex-1">
           <div className="flex flex-row">
             <CoreStatSection />
             <OtherStatSection />

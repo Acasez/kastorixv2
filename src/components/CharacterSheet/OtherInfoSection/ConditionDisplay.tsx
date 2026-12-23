@@ -36,7 +36,7 @@ export default function ConditionDisplay() {
   };
 
   return (
-    <div className="flex w-9/10 h-12 rounded-2xl bg-gray-400 mx-8 items-center">
+    <div className="mx-2 flex h-12 w-auto items-center rounded-2xl bg-gray-400">
       <div className="relative">
         <button
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}

@@ -13,18 +13,18 @@ export default function OtherStatSection() {
   const { openModal } = useModal();
 
   return (
-    <div className="flex flex-col bg-gray-800 h-90 w-165 gap-3 border-x-2 rounded-lg">
+    <div className="flex min-w-0 flex-1 flex-col bg-gray-800 min-h-90 gap-3 border-x-2 rounded-lg">
       <h1 className="text-striking text-center text-3xl underline">
         Status effects
       </h1>
       <ConditionDisplay />
-      <div className="flex flex-row justify-between mx-3">
-        <div className="max-w-105">
+      <div className="flex flex-row flex-wrap justify-between gap-2 mx-3">
+        <div className="min-w-0 flex-1 max-w-105">
           <h1 className="text-striking text-center text-3xl underline">
             Speed
           </h1>
-          <div className="flex flex-row gap-2">
-            <div className="flex flex-row m-2 gap-2">
+          <div className="flex flex-row flex-wrap gap-2">
+            <div className="flex flex-row flex-wrap m-2 gap-2">
               {Object.entries(character.speeds)
                 .filter(([, value]) => value > 0)
                 .map(([type, value]) => (
@@ -58,7 +58,7 @@ export default function OtherStatSection() {
             }
           />
         </div>
-        <div>
+        <div className="min-w-0 flex-1">
           <h1 className="text-striking text-center text-3xl underline">
             Senses
           </h1>

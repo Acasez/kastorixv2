@@ -16,7 +16,7 @@ export default function SavingThrowDisplay() {
       <h1 className="text-3xl text-striking text-center underline mb-2">
         Saving Throws
       </h1>
-      <div className="flex items-center justify-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {[
           { name: "Fortitude", stat: "PHY" },
           { name: "Reflex", stat: "DEX" },

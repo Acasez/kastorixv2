@@ -120,8 +120,8 @@ export default function SkillsTable() {
 
   // ========== RENDER ==========
   return (
-    <div>
-      <table className="w-70 border-collapse rounded-lg">
+    <div className="w-56 shrink-0 2xl:w-70">
+      <table className="w-full border-collapse rounded-lg">
         <thead>
           <tr className="bg-gray-900 text-text-light">
             <th className="px-3 py-2 text-left">Skill</th>
