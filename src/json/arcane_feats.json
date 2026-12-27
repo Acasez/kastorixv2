@@ -86,7 +86,7 @@
         "unlockedFeats": "",
         "spellsLearned": "(2) Apprentice",
         "metamagicsLearned": "",
-        "choice": "Aspects - Basic",
+        "choice": "",
         "gadgets": ""
     },
     {
@@ -341,7 +341,7 @@
         "unlockedFeats": "",
         "spellsLearned": "(2) Adept",
         "metamagicsLearned": "",
-        "choice": "Aspects - Adept",
+        "choice": "",
         "gadgets": ""
     },
     {
@@ -1001,7 +1001,7 @@
         "unlockedFeats": "",
         "spellsLearned": "",
         "metamagicsLearned": "",
-        "choice": "Aspects - Master",
+        "choice": "Aspects - elementalMagic",
         "gadgets": ""
     },
     {

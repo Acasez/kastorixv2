@@ -10,6 +10,7 @@ import { PROFICIENCY_LEVELS } from "../../constants/Proficiency";
 import { STRING_TO_STATKEY, type StatKey } from "../../types/StatKey";
 import type { Character } from "../../stores/useCharacterStore";
 import {
+  getAffectedProficiencyTargets,
   getProficiencyIncreaseTargets,
   getProficiencyTierIndex,
 } from "../../utils/proficiencyIncreases";
@@ -323,16 +324,27 @@ export default function ChoiceModal({
         loreSkills,
         character,
       ).map((target) => {
-        const tier = getEffectiveProficiencyTier(
-          character,
-          increase.category,
+        const affectedTargets = getAffectedProficiencyTargets(
+          increase,
           target,
-          selectionKey,
-          pendingIncreases,
         );
+        const affectedTiers = affectedTargets.map((affectedTarget) =>
+          getEffectiveProficiencyTier(
+            character,
+            increase.category,
+            affectedTarget,
+            selectionKey,
+            pendingIncreases,
+          ),
+        );
+        const tier = affectedTiers[0] ?? "Trained";
         const atMaximum =
-          getProficiencyTierIndex(tier) >=
-          getProficiencyTierIndex(increase.max);
+          affectedTiers.length === 0 ||
+          affectedTiers.every(
+            (affectedTier) =>
+              getProficiencyTierIndex(affectedTier) >=
+              getProficiencyTierIndex(increase.max),
+          );
         const duplicate = selectedByOtherSlot.has(target);
 
         return {
@@ -341,7 +353,9 @@ export default function ChoiceModal({
           reason: duplicate
             ? "Already selected for this feat"
             : atMaximum
-              ? `Already ${tier}; maximum is ${increase.max}`
+              ? increase.targets.includes("Aspect")
+                ? `All spells of this aspect are already ${increase.max} or higher`
+                : `Already ${tier}; maximum is ${increase.max}`
               : undefined,
         };
       });

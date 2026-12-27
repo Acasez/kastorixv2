@@ -173,8 +173,9 @@ export default function ChoiceItemDetail({
                       className="mt-3 flex flex-col gap-1"
                     >
                       <span className="font-bold">
-                        Increase {increase.category} proficiency (max{" "}
-                        {increase.max})
+                        {increase.targets.includes("Aspect")
+                          ? `Choose an aspect (max ${increase.max})`
+                          : `Increase ${increase.category} proficiency (max ${increase.max})`}
                       </span>
                       <select
                         value={selectedProfIncreaseSelections[index] ?? ""}

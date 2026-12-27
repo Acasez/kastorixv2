@@ -7,6 +7,7 @@ import arcaneFeats from "../data/arcaneFeats";
 import advantages from "../data/advantages";
 import spells from "../data/spells";
 import {
+  getAffectedProficiencyTargets,
   getProficiencyIncreaseTargets,
   type PendingIncrease,
 } from "./proficiencyIncreases";
@@ -95,7 +96,11 @@ export function getEffectiveProficiencies(
     }
   });
   const loreSkills = getCharacterLoreSkills(character);
-  const increases = [...pendingIncreases];
+  const increases = pendingIncreases.flatMap(({ increase, target }) =>
+    getAffectedProficiencyTargets(increase, target).map(
+      (affectedTarget) => ({ increase, target: affectedTarget }),
+    ),
+  );
 
   Object.entries(character.selections).forEach(([key, target]) => {
     if (
@@ -129,7 +134,11 @@ export function getEffectiveProficiencies(
         })),
       );
     } else if (!increase.appliesToAll && targets.includes(target)) {
-      increases.push({ increase, target });
+      increases.push(
+        ...getAffectedProficiencyTargets(increase, target).map(
+          (affectedTarget) => ({ increase, target: affectedTarget }),
+        ),
+      );
     }
   });
 

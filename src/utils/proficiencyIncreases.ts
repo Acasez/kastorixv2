@@ -18,6 +18,7 @@ const SPELL_GROUPS = [
   "AllSpells",
   "ElementalSpells",
   "AttunedSpells",
+  "Aspect",
   "Area",
   "Enhancement",
   "Attack",
@@ -143,6 +144,13 @@ export function getProficiencyIncreaseTargets(
       )
       .map(({ name }) => name);
   }
+  if (increase.targets.includes("Aspect")) {
+    return [
+      ...new Set(
+        spells.flatMap((spell) => spell.aspects.map(({ name }) => name)),
+      ),
+    ];
+  }
   if (increase.targets.includes("ElementalSpells")) {
     return spells
       .filter(
@@ -196,6 +204,18 @@ export function getProficiencyIncreaseTargets(
     if (target === "Shields") return ["Shield"];
     return [target];
   });
+}
+
+export function getAffectedProficiencyTargets(
+  increase: ProficiencyIncrease,
+  selectedTarget: string,
+): string[] {
+  if (!increase.targets.includes("Aspect")) return [selectedTarget];
+  return spells
+    .filter((spell) =>
+      spell.aspects.some((aspect) => aspect.name === selectedTarget),
+    )
+    .map(({ name }) => name);
 }
 
 export function getProficiencyTierIndex(tier: ProficiencyTierName): number {
