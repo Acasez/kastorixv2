@@ -309,7 +309,7 @@ export default function ChoiceModal({
 
       return getProficiencyIncreaseTargets(
         increase,
-        character.loreSkills ?? [],
+        loreSkills,
       ).map((target) => {
         const tier = getEffectiveProficiencyTier(
           character,

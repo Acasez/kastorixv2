@@ -2,7 +2,10 @@ import { useMemo } from "react";
 import { getProficiency } from "../constants/Proficiency";
 import { useCharacterStore } from "../stores/useCharacterStore";
 import type { StatKey } from "../types/StatKey";
-import { getEffectiveProficiencies } from "../utils/featProficiencies";
+import {
+  getEffectiveProficiencies,
+  getFeatGrantedLoreSkills,
+} from "../utils/featProficiencies";
 
 export function useCharacter() {
   const {
@@ -19,6 +22,16 @@ export function useCharacter() {
   const effectiveProficiencies = useMemo(
     () => getEffectiveProficiencies(character),
     [character],
+  );
+  const featGrantedLoreSkills = useMemo(
+    () => getFeatGrantedLoreSkills(character),
+    [character],
+  );
+  const effectiveLoreSkills = useMemo(
+    () => [
+      ...new Set([...(character.loreSkills ?? []), ...featGrantedLoreSkills]),
+    ],
+    [character.loreSkills, featGrantedLoreSkills],
   );
 
   // Add derived stats as getters
@@ -45,6 +58,8 @@ export function useCharacter() {
     handleGoldChange,
     handleInventoryChange,
     effectiveProficiencies,
+    effectiveLoreSkills,
+    featGrantedLoreSkills,
     ...derivedStats,
   };
 }

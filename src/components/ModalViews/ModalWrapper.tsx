@@ -19,8 +19,12 @@ export default function ModalWrapper({
   request,
   closeModal,
 }: ModalWrapperProps) {
-  const { character, updateCharacter, effectiveProficiencies } =
-    useCharacter();
+  const {
+    character,
+    updateCharacter,
+    effectiveProficiencies,
+    effectiveLoreSkills,
+  } = useCharacter();
   const handler = handlers[request.type];
   const choiceData = getChoiceData(request);
 
@@ -88,7 +92,7 @@ export default function ModalWrapper({
         ]}
         skillNames={skills.map(({ name }) => name)}
         skillProficiencies={effectiveProficiencies.skillProficiencies}
-        loreSkills={character.loreSkills ?? []}
+        loreSkills={effectiveLoreSkills}
         baseStats={character.baseStats}
         filterStorageKey={filterStorageKey}
         weaponProficiencies={

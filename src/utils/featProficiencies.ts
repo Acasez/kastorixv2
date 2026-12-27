@@ -34,6 +34,39 @@ function getDefaultTier(
   return category === "Spells" ? "Trained" : "Untrained";
 }
 
+export function getFeatGrantedLoreSkills(character: Character): string[] {
+  const loreSkills = new Set<string>();
+
+  Object.entries(character.selections).forEach(([key, target]) => {
+    const match = /^(.*):profIncrease:(\d+)$/.exec(key);
+    if (!match || !/\sLore$/i.test(target)) return;
+
+    const feat = generalFeats.find(
+      ({ name }) => character.selections[match[1]] === name,
+    );
+    const increase = feat?.profIncrease[Number(match[2])];
+    if (
+      increase?.category === "Skills" &&
+      (increase.targets.includes(target) ||
+        increase.targets.includes("Lore") ||
+        increase.targets.includes("AnySkill"))
+    ) {
+      loreSkills.add(target);
+    }
+  });
+
+  return [...loreSkills];
+}
+
+export function getCharacterLoreSkills(character: Character): string[] {
+  return [
+    ...new Set([
+      ...(character.loreSkills ?? []),
+      ...getFeatGrantedLoreSkills(character),
+    ]),
+  ];
+}
+
 export function getEffectiveProficiencies(
   character: Character,
   excludedSelectionKey?: string,
@@ -45,6 +78,7 @@ export function getEffectiveProficiencies(
     spellProficiencies: { ...character.spellProficiencies },
     weaponProficiencies: { ...character.weaponProficiencies },
   };
+  const loreSkills = getCharacterLoreSkills(character);
   const increases = [...pendingIncreases];
 
   Object.entries(character.selections).forEach(([key, target]) => {
@@ -68,7 +102,7 @@ export function getEffectiveProficiencies(
       increase &&
       getProficiencyIncreaseTargets(
         increase,
-        character.loreSkills ?? [],
+        loreSkills,
       ).includes(target)
     ) {
       increases.push({ increase, target });

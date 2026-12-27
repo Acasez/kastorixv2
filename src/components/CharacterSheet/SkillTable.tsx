@@ -10,8 +10,13 @@ import Tooltip from "../Tooltip";
 import armors from "../../data/armors";
 
 export default function SkillsTable() {
-  const { character, updateCharacter, effectiveProficiencies } =
-    useCharacter();
+  const {
+    character,
+    updateCharacter,
+    effectiveProficiencies,
+    effectiveLoreSkills,
+    featGrantedLoreSkills,
+  } = useCharacter();
   const [isAddingLoreSkill, setIsAddingLoreSkill] = useState(false);
   const [newLoreSkillName, setNewLoreSkillName] = useState("");
 
@@ -37,7 +42,9 @@ export default function SkillsTable() {
 
     const skillName = `${baseName} Lore`;
     if (
-      loreSkills.some((name) => name.toLowerCase() === skillName.toLowerCase())
+      effectiveLoreSkills.some(
+        (name) => name.toLowerCase() === skillName.toLowerCase(),
+      )
     ) {
       return;
     }
@@ -73,14 +80,15 @@ export default function SkillsTable() {
         armorPenalties: skill.armorPenalties,
       })),
       // Lore skills (strings)
-      ...loreSkills.map((name: string) => ({
+      ...effectiveLoreSkills.map((name: string) => ({
         type: "lore" as const,
         name,
         stat: "INT",
         armorPenalties: "None",
+        featGranted: featGrantedLoreSkills.includes(name),
       })),
     ];
-  }, [loreSkills]);
+  }, [effectiveLoreSkills, featGrantedLoreSkills]);
 
   // Calculate all row data
   const skillRows = useMemo(() => {
@@ -115,9 +123,17 @@ export default function SkillsTable() {
         armorPenalty,
         index,
         isLoreSkill,
+        isFeatGrantedLoreSkill:
+          skill.type === "lore" && skill.featGranted,
       };
     });
-  }, [character, allSkillsData, selectedArmor, armorPenalty, effectiveProficiencies]);
+  }, [
+    character,
+    allSkillsData,
+    selectedArmor,
+    armorPenalty,
+    effectiveProficiencies,
+  ]);
 
   // ========== RENDER ==========
   return (
@@ -136,7 +152,7 @@ export default function SkillsTable() {
               key={row.skillName}
               className={row.index % 2 === 0 ? "bg-sky-100" : "bg-gray-800"}
               onContextMenu={
-                row.isLoreSkill
+                row.isLoreSkill && !row.isFeatGrantedLoreSkill
                   ? (event) => {
                       if (
                         event.target instanceof HTMLElement &&
@@ -153,9 +169,11 @@ export default function SkillsTable() {
               <td
                 className={`px-2 ${row.index % 2 === 0 ? "text-text-black" : "text-text-light"}`}
                 title={
-                  row.isLoreSkill
-                    ? "Right-click to remove this Lore skill"
-                    : undefined
+                  row.isFeatGrantedLoreSkill
+                    ? "Granted by a feat; clear the feat selection to remove"
+                    : row.isLoreSkill
+                      ? "Right-click to remove this Lore skill"
+                      : undefined
                 }
               >
                 {row.skillName}
