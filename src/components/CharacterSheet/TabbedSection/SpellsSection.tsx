@@ -7,6 +7,7 @@ import spells from "../../../data/spells";
 import MetamagicsSection from "./MetamagicsSection";
 import { MultiOptionSwitch } from "../../CommonCreatureComponents/MultiOptionSwitch";
 import { useSpellModal } from "../../../hooks/useModalActions";
+import SpellProficiencyTab from "../../CommonCreatureComponents/SpellProficiencyTab";
 
 export default function SpellsSection() {
   const { character, updateCharacter } = useCharacter();
@@ -53,6 +54,7 @@ export default function SpellsSection() {
 
   return (
     <div className="p-4 text-white">
+      <SpellProficiencyTab />
       <div className="flex flex-row gap-3 mb-4">
         <div className="flex flex-col text-lg bg-bg-obsidian rounded-2xl px-2 p-1 ">
           <h1 className="">Base Spellshaping bonus: {spellshapingBonus}</h1>

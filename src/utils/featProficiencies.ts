@@ -5,10 +5,12 @@ import type { ProficiencyCategories } from "../types/Proficiency";
 import generalFeats from "../data/generalFeats";
 import arcaneFeats from "../data/arcaneFeats";
 import advantages from "../data/advantages";
+import spells from "../data/spells";
 import {
   getProficiencyIncreaseTargets,
   type PendingIncrease,
 } from "./proficiencyIncreases";
+import { getHighestSpellProficiency } from "./spellProficiency";
 
 type ProficiencyMaps = Pick<
   Character,
@@ -83,6 +85,15 @@ export function getEffectiveProficiencies(
     spellProficiencies: { ...character.spellProficiencies },
     weaponProficiencies: { ...character.weaponProficiencies },
   };
+  spells.forEach((spell) => {
+    const highestTier = getHighestSpellProficiency(
+      spell,
+      character.spellProficiencies,
+    );
+    if (highestTier) {
+      proficiencies.spellProficiencies[spell.name] = highestTier;
+    }
+  });
   const loreSkills = getCharacterLoreSkills(character);
   const increases = [...pendingIncreases];
 
