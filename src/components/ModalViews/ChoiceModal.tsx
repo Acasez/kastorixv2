@@ -342,6 +342,35 @@ export default function ChoiceModal({
       return { ...current, [selectedName]: updated };
     });
   };
+  useEffect(() => {
+    if (!selectedItem?.profIncrease?.length || !proficiencyOptions) return;
+
+    const index = selectedItem.profIncrease.findIndex((_, slotIndex) => {
+      const availableOptions =
+        proficiencyOptions[slotIndex]?.filter((option) => !option.disabled) ??
+        [];
+      return (
+        availableOptions.length === 1 &&
+        !availableOptions.some(
+          (option) =>
+            option.target === selectedProfIncreaseSelections[slotIndex],
+        )
+      );
+    });
+
+    if (index >= 0) {
+      const onlyOption = proficiencyOptions[index]?.find(
+        (option) => !option.disabled,
+      );
+      if (onlyOption) setProfIncreaseTarget(index, onlyOption.target);
+    }
+  }, [
+    proficiencyOptions,
+    setProfIncreaseTarget,
+    selectedItem,
+    selectedProfIncreaseSelections,
+    selectedName,
+  ]);
   const hasValidProfIncreaseSelections =
     !selectedItem?.profIncrease?.length ||
     (selectedProfIncreaseSelections.length ===
