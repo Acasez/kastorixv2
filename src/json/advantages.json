@@ -716,8 +716,8 @@
     {
         "name": "Attunement Mastery",
         "traits": "Attunement",
-        "description": "You have a true mastery over spells from your Attunement.\nYou learn 2 extra attuned spells of all ranks you know.\nYour proficiency level in spells of your Attunement increases one step (max Master).",
-        "profIncrease": "AttunedSpells - Master",
+        "description": "You have a true mastery over spells from your Attunement.\nYou learn 2 extra attuned spells of all ranks you know.\nYour proficiency level in spells of your Attunement increases one step (max Legendary).",
+        "profIncrease": "AttunedSpells - Legendary",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "16",
