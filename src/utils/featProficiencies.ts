@@ -33,12 +33,6 @@ const PROPERTIES_BY_CATEGORY = {
 
 const APPLY_TO_ALL_SELECTION = "*";
 const proficiencyFeats = [...generalFeats, ...arcaneFeats, ...advantages];
-const SPELL_TRAIT_TARGETS: Record<string, string> = {
-  Area: "Area",
-  Enhancement: "Enchantment",
-  Attack: "Attack",
-  Teleportation: "Teleportation",
-};
 
 function getSpellProfileGroupTarget(
   increase: (typeof proficiencyFeats)[number]["profIncrease"][number],
@@ -51,7 +45,10 @@ function getSpellProfileGroupTarget(
   }
   if (increase.targets.length !== 1) return undefined;
 
-  const trait = SPELL_TRAIT_TARGETS[increase.targets[0]];
+  const trait =
+    increase.targets[0] === "Enhancement"
+      ? "Enchantment"
+      : increase.targets[0];
   return trait ? getSpellProficiencyGroupKey("trait", trait) : undefined;
 }
 
@@ -165,9 +162,7 @@ export function getEffectiveProficiencies(
         increase.appliesToAll &&
         selectedTarget === APPLY_TO_ALL_SELECTION
       ) {
-        increases.push(
-          ...targets.map((target) => ({ increase, target })),
-        );
+        increases.push(...targets.map((target) => ({ increase, target })));
       } else if (!increase.appliesToAll && targets.includes(selectedTarget)) {
         increases.push(
           ...getAffectedProficiencyTargets(increase, selectedTarget).map(
@@ -238,6 +233,7 @@ export function getEffectiveProficiencyTier(
     pendingIncreases,
   );
   return (
-    proficiencies[property][target] ?? getDefaultTier(character, category, target)
+    proficiencies[property][target] ??
+    getDefaultTier(character, category, target)
   );
 }

@@ -21,6 +21,7 @@ const SPELL_GROUPS = [
   "Aspect",
   "Area",
   "Enhancement",
+  "Enchantment",
   "Attack",
   "Teleportation",
 ];
@@ -31,6 +32,7 @@ const APPLY_TO_ALL_GROUPS = [
   "AttunedSpells",
   "Area",
   "Enhancement",
+  "Enchantment",
   "Attack",
   "Teleportation",
   "AllWeapons",
@@ -175,20 +177,22 @@ export function getProficiencyIncreaseTargets(
       .map(({ name }) => name);
   }
   const spellTrait = increase.targets.find((target) =>
-    ["Area", "Enhancement", "Attack", "Teleportation"].includes(target),
+    [
+      "Area",
+      "Enhancement",
+      "Enchantment",
+      "Attack",
+      "Teleportation",
+    ].includes(target),
   );
   if (spellTrait) {
-    const traitName = spellTrait === "Enhancement" ? "Enchantment" : spellTrait;
+    const traitName =
+      spellTrait === "Enhancement" ? "Enchantment" : spellTrait;
     return spells
       .filter(
         (spell) =>
           (!character || character.knownSpells.includes(spell.name)) &&
-          spell.traits.some(
-            (trait) =>
-              trait.name === traitName ||
-              (spellTrait === "Enhancement" &&
-                trait.name === "Enhancement"),
-          ),
+          spell.traits.some((trait) => trait.name === traitName),
       )
       .map(({ name }) => name);
   }

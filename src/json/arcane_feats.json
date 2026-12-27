@@ -341,7 +341,7 @@
         "unlockedFeats": "",
         "spellsLearned": "(2) Adept",
         "metamagicsLearned": "",
-        "choice": "Aspects - elementalMagic",
+        "choice": "",
         "gadgets": ""
     },
     {
@@ -662,8 +662,8 @@
     {
         "name": "Enchanter",
         "traits": "",
-        "description": "You've trained with spells that enhance your or others' physical abilities.\nYou become Expert in casting spells with the Enhancement trait.\nIf you get a critical success on spellshaping a spell with the Enhancement trait, you recover mana equal to its rank.",
-        "profIncrease": "",
+        "description": "You've trained with spells that enhance your or others' physical abilities.\nYour proficiency level in spells with the Enchantment trait increases (max Expert).\nIf you get a critical success on spellshaping a spell with the Enchantmenttrait, you recover mana equal to its rank.",
+        "profIncrease": "Enchantment - Expert",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "6",
@@ -812,8 +812,8 @@
     {
         "name": "Spell Sharpshooter",
         "traits": "",
-        "description": "You're good at spells that target foes at range.\nYou become Expert in casting spells with the Attack trait.\nWhen casting spells with the Targeting trait you increase their range by 3 tiles.",
-        "profIncrease": "",
+        "description": "You're good at spells that target foes at range.\nYour proficiency level in spells with the Attack trait increases (max Expert).\nWhen casting spells with the Targeting trait you increase their range by 3 tiles.",
+        "profIncrease": "Attack - Expert",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "6",
@@ -1052,8 +1052,8 @@
     {
         "name": "Master Enchanter",
         "traits": "",
-        "description": "Enhancement spells become second nature to you and you can strengthen them to speed up allies.\nYour proficiency level with Enhancement spells increases (max Master).\nCreatures (including you) affected by your Enhancement spells may spend a focus point at the start of their turn to become Hastened 1 for that turn.",
-        "profIncrease": "Enhancement - Master",
+        "description": "Enhancement spells become second nature to you and you can strengthen them to speed up allies.\nYour proficiency level with Enchantment spells increases (max Master).\nCreatures (including you) affected by your Enhancement spells may spend a focus point at the start of their turn to become Hastened 1 for that turn.",
+        "profIncrease": "Enchantment - Master",
         "unlockedActions": "",
         "prerequisites": "",
         "level": "11",

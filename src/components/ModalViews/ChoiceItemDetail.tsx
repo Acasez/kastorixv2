@@ -165,15 +165,27 @@ export default function ChoiceItemDetail({
                   ) {
                     return null;
                   }
-                  return increase.appliesToAll ? (
+                  const availableOptions =
+                    proficiencyOptions?.[index]?.filter(
+                      (option) => !option.disabled,
+                    ) ?? [];
+                  const selectedTarget =
+                    selectedProfIncreaseSelections[index];
+                  const isAutomaticallySelected =
+                    availableOptions.length === 1 &&
+                    availableOptions[0]?.target === selectedTarget;
+
+                  return increase.appliesToAll || isAutomaticallySelected ? (
                     <p
                       key={`${selectedItem.name}-prof-increase-${index}`}
                       className="mt-3"
                     >
                       <strong>Proficiency:</strong>{" "}
-                      {increase.minimum
-                        ? `Sets ${getProficiencyIncreaseScope(increase)} to at least ${increase.max}`
-                        : `Increases proficiency in ${getProficiencyIncreaseScope(increase)} (max ${increase.max})`}
+                      {increase.appliesToAll
+                        ? increase.minimum
+                          ? `Sets ${getProficiencyIncreaseScope(increase)} to at least ${increase.max}`
+                          : `Increases proficiency in ${getProficiencyIncreaseScope(increase)} (max ${increase.max})`
+                        : `Increases proficiency in ${selectedTarget} (max ${increase.max})`}
                     </p>
                   ) : (
                     <label
@@ -250,6 +262,11 @@ function getProficiencyIncreaseScope(increase: ProficiencyIncrease): string {
   if (increase.targets.includes("AttunedSpells")) {
     return "all spells of your attunement";
   }
-  if (increase.targets.includes("Enhancement")) return "Enhancement spells";
+  if (
+    increase.targets.includes("Enhancement") ||
+    increase.targets.includes("Enchantment")
+  ) {
+    return "all Enchantment spells you know";
+  }
   return `all ${increase.targets[0]} spells you know`;
 }
