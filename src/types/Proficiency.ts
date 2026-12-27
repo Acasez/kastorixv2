@@ -10,4 +10,6 @@ export type ProficiencyIncrease = {
   category: ProficiencyCategories;
   targets: string[];
   max: ProficiencyTier;
+  appliesToAll?: boolean;
+  minimum?: boolean;
 };

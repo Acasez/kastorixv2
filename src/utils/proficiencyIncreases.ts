@@ -5,6 +5,7 @@ import type {
   ProficiencyCategories,
   ProficiencyIncrease,
 } from "../types/Proficiency";
+import type { Character } from "../stores/useCharacterStore";
 import skills from "../data/skills";
 import spells from "../data/spells";
 
@@ -13,6 +14,26 @@ const ANY_SKILL = "AnySkill";
 const ANY_SAVE = "AnySave";
 const ANY_SPELL = "AnySpell";
 const WEAPON_GROUP = "Weapon Group";
+const SPELL_GROUPS = [
+  "AllSpells",
+  "ElementalSpells",
+  "AttunedSpells",
+  "Area",
+  "Enhancement",
+  "Attack",
+  "Teleportation",
+];
+const WEAPON_GROUP_ALIASES = ["AllWeapons", "Shields"];
+const APPLY_TO_ALL_GROUPS = [
+  "AllSpells",
+  "ElementalSpells",
+  "AttunedSpells",
+  "Area",
+  "Enhancement",
+  "Attack",
+  "Teleportation",
+  "AllWeapons",
+];
 
 export type PendingIncrease = {
   increase: ProficiencyIncrease;
@@ -31,7 +52,9 @@ function getCategory(
   if (
     targets.every(
       (target) =>
-        target === WEAPON_GROUP || WEAPON_PROFICIENCY_GROUPS.includes(target),
+        target === WEAPON_GROUP ||
+        WEAPON_GROUP_ALIASES.includes(target) ||
+        WEAPON_PROFICIENCY_GROUPS.includes(target),
     )
   ) {
     return "WeaponGroups";
@@ -39,7 +62,9 @@ function getCategory(
   if (
     targets.every(
       (target) =>
-        target === ANY_SPELL || spells.some((spell) => spell.name === target),
+        target === ANY_SPELL ||
+        SPELL_GROUPS.includes(target) ||
+        spells.some((spell) => spell.name === target),
     )
   ) {
     return "Spells";
@@ -90,6 +115,10 @@ export function parseProficiencyIncreases(
         category: getCategory(targets, featName),
         targets,
         max: match[2] as ProficiencyIncrease["max"],
+        appliesToAll: targets.length === 1 && APPLY_TO_ALL_GROUPS.includes(targets[0]),
+        minimum:
+          targets.length === 1 &&
+          ["AllSpells", "AllWeapons"].includes(targets[0]),
       };
     });
 }
@@ -97,21 +126,76 @@ export function parseProficiencyIncreases(
 export function getProficiencyIncreaseTargets(
   increase: ProficiencyIncrease,
   loreSkills: string[],
+  character?: Character,
 ): string[] {
   if (increase.targets.includes(ANY_SKILL)) {
     return [...new Set([...skills.map(({ name }) => name), ...loreSkills])];
   }
   if (increase.targets.includes(ANY_SAVE)) return SAVES;
-  if (increase.targets.includes(ANY_SPELL)) {
-    return spells.map(({ name }) => name);
+  if (
+    increase.targets.includes(ANY_SPELL) ||
+    increase.targets.includes("AllSpells")
+  ) {
+    const knownSpellNames = new Set(character?.knownSpells ?? []);
+    return spells
+      .filter(
+        (spell) => !character || knownSpellNames.has(spell.name),
+      )
+      .map(({ name }) => name);
   }
-  if (increase.targets.includes(WEAPON_GROUP)) {
+  if (increase.targets.includes("ElementalSpells")) {
+    return spells
+      .filter(
+        (spell) =>
+          (!character || character.knownSpells.includes(spell.name)) &&
+          spell.aspects.every(
+            (aspect) => aspect.name !== "Arcane" && aspect.name !== "Void",
+          ),
+      )
+      .map(({ name }) => name);
+  }
+  if (increase.targets.includes("AttunedSpells")) {
+    return spells
+      .filter(
+        (spell) =>
+          character?.knownSpells.includes(spell.name) &&
+          character.attunement !== null &&
+          spell.aspects.some(
+            (aspect) => aspect.name === character.attunement,
+          ),
+      )
+      .map(({ name }) => name);
+  }
+  const spellTrait = increase.targets.find((target) =>
+    ["Area", "Enhancement", "Attack", "Teleportation"].includes(target),
+  );
+  if (spellTrait) {
+    const traitName = spellTrait === "Enhancement" ? "Enchantment" : spellTrait;
+    return spells
+      .filter(
+        (spell) =>
+          (!character || character.knownSpells.includes(spell.name)) &&
+          spell.traits.some(
+            (trait) =>
+              trait.name === traitName ||
+              (spellTrait === "Enhancement" &&
+                trait.name === "Enhancement"),
+          ),
+      )
+      .map(({ name }) => name);
+  }
+  if (
+    increase.targets.includes(WEAPON_GROUP) ||
+    increase.targets.includes("AllWeapons")
+  ) {
     return WEAPON_PROFICIENCY_GROUPS;
   }
 
-  return increase.targets.flatMap((target) =>
-    target === "Lore" ? loreSkills : [target],
-  );
+  return increase.targets.flatMap((target) => {
+    if (target === "Lore") return loreSkills;
+    if (target === "Shields") return ["Shield"];
+    return [target];
+  });
 }
 
 export function getProficiencyTierIndex(tier: ProficiencyTierName): number {

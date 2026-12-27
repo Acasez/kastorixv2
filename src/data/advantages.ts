@@ -5,6 +5,7 @@ import { lookupActions } from "./actions";
 import { parseUnlocks } from "../utils/parseUnlocks";
 import { lookupTraits } from "./traits";
 import { parseSpellsLearned } from "../utils/parseSpellsLearned";
+import { parseProficiencyIncreases } from "../utils/proficiencyIncreases";
 import type { CharacterChoiceValueKey } from "../stores/useCharacterStore";
 import { characterChoiceValueKeys } from "../constants/ChoiceValueKeys";
 import { lookup, lookupOne } from "../utils/lookupTypes";
@@ -28,6 +29,7 @@ export const advantages: Advantage[] = rawAdvantages.map((raw) => {
 
   return {
     ...raw,
+    profIncrease: parseProficiencyIncreases(raw.profIncrease, raw.name),
     choiceValueTarget,
     traits: lookupTraits(raw.traits),
     unlockedActions: lookupActions(raw.unlockedActions),

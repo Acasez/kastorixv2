@@ -156,39 +156,50 @@ export default function ChoiceItemDetail({
                 </div>
               )}
               {selectedItem.profIncrease?.map(
-                (increase: ProficiencyIncrease, index) => (
-                  <label
-                    key={`${selectedItem.name}-prof-increase-${index}`}
-                    className="mt-3 flex flex-col gap-1"
-                  >
-                    <span className="font-bold">
-                      Increase {increase.category} proficiency (max{" "}
-                      {increase.max})
-                    </span>
-                    <select
-                      value={selectedProfIncreaseSelections[index] ?? ""}
-                      onChange={(event) =>
-                        setProfIncreaseTarget(index, event.target.value)
-                      }
-                      className="w-full rounded border border-gray-400 bg-white p-2"
+                (increase: ProficiencyIncrease, index) =>
+                  increase.appliesToAll ? (
+                    <p
+                      key={`${selectedItem.name}-prof-increase-${index}`}
+                      className="mt-3"
                     >
-                      <option value="">Choose an option</option>
-                      {proficiencyOptions?.[index]?.map((option) => (
-                        <option
-                          key={option.target}
-                          value={option.target}
-                          disabled={option.disabled}
-                          title={option.reason}
-                        >
-                          {option.target}
-                          {option.disabled && option.reason
-                            ? ` (${option.reason})`
-                            : ""}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ),
+                      <strong>Proficiency:</strong>{" "}
+                      {increase.minimum
+                        ? `Sets ${getProficiencyIncreaseScope(increase)} to at least ${increase.max}`
+                        : `Increases proficiency in ${getProficiencyIncreaseScope(increase)} (max ${increase.max})`}
+                    </p>
+                  ) : (
+                    <label
+                      key={`${selectedItem.name}-prof-increase-${index}`}
+                      className="mt-3 flex flex-col gap-1"
+                    >
+                      <span className="font-bold">
+                        Increase {increase.category} proficiency (max{" "}
+                        {increase.max})
+                      </span>
+                      <select
+                        value={selectedProfIncreaseSelections[index] ?? ""}
+                        onChange={(event) =>
+                          setProfIncreaseTarget(index, event.target.value)
+                        }
+                        className="w-full rounded border border-gray-400 bg-white p-2"
+                      >
+                        <option value="">Choose an option</option>
+                        {proficiencyOptions?.[index]?.map((option) => (
+                          <option
+                            key={option.target}
+                            value={option.target}
+                            disabled={option.disabled}
+                            title={option.reason}
+                          >
+                            {option.target}
+                            {option.disabled && option.reason
+                              ? ` (${option.reason})`
+                              : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ),
               )}
             </div>
             <button
@@ -218,4 +229,17 @@ export default function ChoiceItemDetail({
       </div>
     </>
   );
+}
+
+function getProficiencyIncreaseScope(increase: ProficiencyIncrease): string {
+  if (increase.targets.includes("AllWeapons")) return "all weapon groups";
+  if (increase.targets.includes("AllSpells")) return "all spells you know";
+  if (increase.targets.includes("ElementalSpells")) {
+    return "all spells without the Arcane or Void aspect";
+  }
+  if (increase.targets.includes("AttunedSpells")) {
+    return "all spells of your attunement";
+  }
+  if (increase.targets.includes("Enhancement")) return "Enhancement spells";
+  return `all ${increase.targets[0]} spells you know`;
 }

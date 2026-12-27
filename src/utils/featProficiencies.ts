@@ -3,6 +3,8 @@ import type { ProficiencyTierName } from "../constants/Proficiency";
 import type { Character } from "../stores/useCharacterStore";
 import type { ProficiencyCategories } from "../types/Proficiency";
 import generalFeats from "../data/generalFeats";
+import arcaneFeats from "../data/arcaneFeats";
+import advantages from "../data/advantages";
 import {
   getProficiencyIncreaseTargets,
   type PendingIncrease,
@@ -23,6 +25,9 @@ const PROPERTIES_BY_CATEGORY = {
   WeaponGroups: "weaponProficiencies",
 } as const;
 
+const APPLY_TO_ALL_SELECTION = "*";
+const proficiencyFeats = [...generalFeats, ...arcaneFeats, ...advantages];
+
 function getDefaultTier(
   character: Character,
   category: ProficiencyCategories,
@@ -41,7 +46,7 @@ export function getFeatGrantedLoreSkills(character: Character): string[] {
     const match = /^(.*):profIncrease:(\d+)$/.exec(key);
     if (!match || !/\sLore$/i.test(target)) return;
 
-    const feat = generalFeats.find(
+    const feat = proficiencyFeats.find(
       ({ name }) => character.selections[match[1]] === name,
     );
     const increase = feat?.profIncrease[Number(match[2])];
@@ -94,17 +99,25 @@ export function getEffectiveProficiencies(
     const match = /^(.*):profIncrease:(\d+)$/.exec(key);
     if (!match) return;
 
-    const feat = generalFeats.find(
+    const feat = proficiencyFeats.find(
       ({ name }) => character.selections[match[1]] === name,
     );
     const increase = feat?.profIncrease[Number(match[2])];
-    if (
-      increase &&
-      getProficiencyIncreaseTargets(
-        increase,
-        loreSkills,
-      ).includes(target)
-    ) {
+    if (!increase) return;
+
+    const targets = getProficiencyIncreaseTargets(
+      increase,
+      loreSkills,
+      character,
+    );
+    if (increase.appliesToAll && target === APPLY_TO_ALL_SELECTION) {
+      increases.push(
+        ...targets.map((increaseTarget) => ({
+          increase,
+          target: increaseTarget,
+        })),
+      );
+    } else if (!increase.appliesToAll && targets.includes(target)) {
       increases.push({ increase, target });
     }
   });
@@ -132,7 +145,9 @@ export function getEffectiveProficiencies(
       ({ fullName }) => fullName === increase.max,
     );
     if (currentIndex < maxIndex) {
-      categoryMap[target] = PROFICIENCY_LEVELS[currentIndex + 1].fullName;
+      categoryMap[target] = increase.minimum
+        ? PROFICIENCY_LEVELS[maxIndex].fullName
+        : PROFICIENCY_LEVELS[currentIndex + 1].fullName;
     }
   });
 

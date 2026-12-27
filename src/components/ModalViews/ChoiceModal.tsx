@@ -292,12 +292,23 @@ export default function ChoiceModal({
     profIncreaseSelections[selectedName] ?? [];
   const proficiencyOptions =
     character && selectedItem?.profIncrease?.map((increase, index) => {
+      if (increase.appliesToAll) return [];
+
       const pendingIncreases = (selectedItem.profIncrease ?? []).flatMap(
         (otherIncrease, otherIndex) => {
           const target = selectedProfIncreaseSelections[otherIndex];
-          return otherIndex !== index && target
-            ? [{ increase: otherIncrease, target }]
-            : [];
+          if (otherIndex === index) return [];
+          if (otherIncrease.appliesToAll) {
+            return getProficiencyIncreaseTargets(
+              otherIncrease,
+              loreSkills,
+              character,
+            ).map((increaseTarget) => ({
+              increase: otherIncrease,
+              target: increaseTarget,
+            }));
+          }
+          return target ? [{ increase: otherIncrease, target }] : [];
         },
       );
       const selectedTarget = selectedProfIncreaseSelections[index];
@@ -310,6 +321,7 @@ export default function ChoiceModal({
       return getProficiencyIncreaseTargets(
         increase,
         loreSkills,
+        character,
       ).map((target) => {
         const tier = getEffectiveProficiencyTier(
           character,
@@ -345,18 +357,22 @@ export default function ChoiceModal({
   useEffect(() => {
     if (!selectedItem?.profIncrease?.length || !proficiencyOptions) return;
 
-    const index = selectedItem.profIncrease.findIndex((_, slotIndex) => {
-      const availableOptions =
-        proficiencyOptions[slotIndex]?.filter((option) => !option.disabled) ??
-        [];
-      return (
-        availableOptions.length === 1 &&
-        !availableOptions.some(
-          (option) =>
-            option.target === selectedProfIncreaseSelections[slotIndex],
-        )
-      );
-    });
+    const index = selectedItem.profIncrease.findIndex(
+      (increase, slotIndex) => {
+        if (increase.appliesToAll) return false;
+        const availableOptions =
+          proficiencyOptions[slotIndex]?.filter(
+            (option) => !option.disabled,
+          ) ?? [];
+        return (
+          availableOptions.length === 1 &&
+          !availableOptions.some(
+            (option) =>
+              option.target === selectedProfIncreaseSelections[slotIndex],
+          )
+        );
+      },
+    );
 
     if (index >= 0) {
       const onlyOption = proficiencyOptions[index]?.find(
@@ -371,15 +387,21 @@ export default function ChoiceModal({
     selectedProfIncreaseSelections,
     selectedName,
   ]);
-  const hasValidProfIncreaseSelections =
-    !selectedItem?.profIncrease?.length ||
-    (selectedProfIncreaseSelections.length ===
-      selectedItem.profIncrease.length &&
-      selectedProfIncreaseSelections.every((target, index) =>
-        proficiencyOptions?.[index]?.some(
-          (option) => option.target === target && !option.disabled,
-        ),
-      ));
+  const selectableIncreaseIndices =
+    selectedItem?.profIncrease?.flatMap((increase, index) =>
+      increase.appliesToAll ? [] : [index],
+    ) ?? [];
+  const hasValidProfIncreaseSelections = selectableIncreaseIndices.every(
+    (index) => {
+      const target = selectedProfIncreaseSelections[index];
+      return Boolean(
+        target &&
+          proficiencyOptions?.[index]?.some(
+            (option) => option.target === target && !option.disabled,
+          ),
+      );
+    },
+  );
 
   return (
     <div className="flex flex-col gap-4">

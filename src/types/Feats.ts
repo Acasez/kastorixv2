@@ -46,6 +46,7 @@ export type ArcaneFeat = {
   spellsLearned: SpellUnlock[];
   metamagicsLearned: string;
   choice: string;
+  profIncrease: ProficiencyIncrease[];
   gadgets: string;
   choiceValueTarget?: CharacterChoiceValueKey;
 };
@@ -63,6 +64,7 @@ export type Advantage = {
   spellsLearned: SpellUnlock[];
   metamagicsLearned: string;
   choice: string;
+  profIncrease: ProficiencyIncrease[];
   health: string;
   mana: string;
   gadgets: string;

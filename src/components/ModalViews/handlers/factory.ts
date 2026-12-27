@@ -120,8 +120,10 @@ export function createSelectionHandler(
         ),
       );
       const selectedProfIncreases = Object.fromEntries(
-        (chosenItem.profIncrease ?? []).flatMap((_, index) => {
-          const target = profIncreaseChoices?.[index];
+        (chosenItem.profIncrease ?? []).flatMap((increase, index) => {
+          const target = increase.appliesToAll
+            ? "*"
+            : profIncreaseChoices?.[index];
           return target
             ? [[`${selectionKey}:profIncrease:${index}`, target]]
             : [];
