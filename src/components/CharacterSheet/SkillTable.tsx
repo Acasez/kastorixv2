@@ -10,7 +10,8 @@ import Tooltip from "../Tooltip";
 import armors from "../../data/armors";
 
 export default function SkillsTable() {
-  const { character, updateCharacter } = useCharacter();
+  const { character, updateCharacter, effectiveProficiencies } =
+    useCharacter();
   const [isAddingLoreSkill, setIsAddingLoreSkill] = useState(false);
   const [newLoreSkillName, setNewLoreSkillName] = useState("");
 
@@ -90,7 +91,7 @@ export default function SkillsTable() {
       ] as keyof typeof character.baseStats;
 
       const tierName =
-        character.skillProficiencies[skill.name] ??
+        effectiveProficiencies.skillProficiencies[skill.name] ??
         (isLoreSkill ? "Trained" : "Untrained");
       const tier = getProficiency(tierName);
       const statValue = character.baseStats[statKey] ?? 0;
@@ -116,7 +117,7 @@ export default function SkillsTable() {
         isLoreSkill,
       };
     });
-  }, [character, allSkillsData, selectedArmor, armorPenalty]);
+  }, [character, allSkillsData, selectedArmor, armorPenalty, effectiveProficiencies]);
 
   // ========== RENDER ==========
   return (

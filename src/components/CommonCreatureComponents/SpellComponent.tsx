@@ -1,6 +1,6 @@
 import { getProficiency } from "../../constants/Proficiency";
 import type { ProficiencyTierName } from "../../constants/Proficiency";
-import { useCharacterStore } from "../../stores/useCharacterStore";
+import { useCharacter } from "../../hooks/useCharacter";
 import type { Spell } from "../../types/Spells";
 import ActionCostDisplay from "../Actions/ActionCostDisplay";
 import ProficiencyMarker from "./ProficiencyMarker";
@@ -28,7 +28,7 @@ export default function SpellComponent({
   proficiency,
   onProficiencyChange,
 }: SpellComponentProps) {
-  const { character } = useCharacterStore();
+  const { character, effectiveProficiencies } = useCharacter();
 
   if (Boolean(proficiency) !== Boolean(onProficiencyChange)) {
     throw new Error(
@@ -39,7 +39,9 @@ export default function SpellComponent({
     throw new Error("SpellComponent requires character in character mode");
   }
   const proficiencyTier =
-    proficiency ?? character?.skillProficiencies[spell.name] ?? "Trained";
+    proficiency ??
+    effectiveProficiencies.spellProficiencies[spell.name] ??
+    "Trained";
 
   return (
     <TooltipCard

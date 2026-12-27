@@ -1,7 +1,7 @@
 import { useCharacter } from "../../../hooks/useCharacter";
 import gadgets from "../../../data/gadgets";
 import { getCharacterGadgetGrant } from "../../../utils/characterSpellGrants";
-import { skillModifier } from "../../../constants/Proficiency";
+import { getProficiency } from "../../../constants/Proficiency";
 import { useGadgetModal } from "../../../hooks/useModalActions";
 import SectionLimitText from "./SectionLimitText";
 import AddButton from "./AddButton";
@@ -10,7 +10,8 @@ import ActionBox from "../../Actions/ActionBox";
 import { actionByName } from "../../../data/actions";
 
 export default function GadgetSection() {
-  const { character, updateCharacter } = useCharacter();
+  const { character, updateCharacter, effectiveProficiencies } =
+    useCharacter();
   const maxKnownGadgets = getCharacterGadgetGrant(character);
   const { openGadgetModal } = useGadgetModal();
 
@@ -34,7 +35,11 @@ export default function GadgetSection() {
         <h2 className="text-xl mb-2">Gadgets</h2>
         <p className="text-xl mb-2">
           Gadget Bonus:{" "}
-          {skillModifier(character, "Crafting", "INT") +
+          {(character.baseStats.INT +
+            getProficiency(
+              effectiveProficiencies.skillProficiencies.Crafting ??
+                "Untrained",
+            ).bonus) +
             character.baseStats.DEX}
         </p>
         <div className="flex items-center gap-3">

@@ -74,7 +74,12 @@ export function createSelectionHandler(
       const ownedNames = new Set<string>();
 
       Object.entries(character.selections).forEach(([key, selectedValue]) => {
-        if (typeof selectedValue !== "string") return;
+        if (
+          typeof selectedValue !== "string" ||
+          key.includes(":profIncrease:")
+        ) {
+          return;
+        }
 
         const isSameTypeSelection = key.startsWith(`${type}:`);
         const isNestedChoice = choiceNames.has(selectedValue);
@@ -93,7 +98,14 @@ export function createSelectionHandler(
         .map((item) => item.name);
     },
 
-    onConfirm: (character, updateCharacter, request, chosenItem, choice) => {
+    onConfirm: (
+      character,
+      updateCharacter,
+      request,
+      chosenItem,
+      choice,
+      profIncreaseChoices,
+    ) => {
       if (request.type !== type) return;
 
       const selectionKey = getSelectionKey(request);
@@ -102,8 +114,18 @@ export function createSelectionHandler(
       const choiceKey = `${selectionKey}:choice`;
       const selections = Object.fromEntries(
         Object.entries(character.selections).filter(
-          ([key]) => key !== choiceKey,
+          ([key]) =>
+            key !== choiceKey &&
+            !key.startsWith(`${selectionKey}:profIncrease:`),
         ),
+      );
+      const selectedProfIncreases = Object.fromEntries(
+        (chosenItem.profIncrease ?? []).flatMap((_, index) => {
+          const target = profIncreaseChoices?.[index];
+          return target
+            ? [[`${selectionKey}:profIncrease:${index}`, target]]
+            : [];
+        }),
       );
 
       const unlockedActionNames = chosenItem
@@ -158,6 +180,7 @@ export function createSelectionHandler(
           ...selections,
           [selectionKey]: chosenItem.name,
           ...(choice ? { [choiceKey]: choice } : {}),
+          ...selectedProfIncreases,
         },
         selectionLevels: {
           ...character.selectionLevels,

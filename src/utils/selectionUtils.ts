@@ -17,6 +17,7 @@ import metamagics from "../data/metamagics";
 import armors from "../data/armors";
 import gadgets from "../data/gadgets";
 import type { Action } from "../types/Action";
+import type { ProficiencyIncrease } from "../types/Proficiency";
 import { techniques } from "../data/actions";
 
 // Type for items that can have unlocked actions
@@ -26,6 +27,7 @@ export type UnlockableItem = {
   unlockedActions?: Action[];
   techniques?: Action[];
   choiceValueTarget?: CharacterChoiceValueKey;
+  profIncrease?: ProficiencyIncrease[];
 };
 
 const choiceValueUpdaters: Record<
@@ -92,6 +94,7 @@ export function clearSelection(
       ([key]) =>
         key !== selectionKey &&
         key !== `${selectionKey}:choice` &&
+        !key.startsWith(`${selectionKey}:profIncrease:`) &&
         !key.startsWith(`${selectionKey}:unlocked:`),
     ),
   );

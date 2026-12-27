@@ -5,6 +5,7 @@ import type { Speed } from "./SpeedTypes";
 import type { SpellUnlock } from "./Spells";
 import type { Trait } from "./Trait";
 import type { CharacterChoiceValueKey } from "../stores/useCharacterStore";
+import type { ProficiencyIncrease } from "./Proficiency";
 
 export type Background = {
   name: string;
@@ -27,6 +28,7 @@ export type GeneralFeat = {
   techniquesLearned: number;
   health: string;
   choice: string;
+  profIncrease: ProficiencyIncrease[];
   quickAccessSlots: number;
   focusPoints: number;
   choiceValueTarget?: CharacterChoiceValueKey;

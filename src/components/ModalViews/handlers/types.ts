@@ -17,5 +17,6 @@ export interface ModalHandler {
     request: ModalRequest,
     chosenItem: UnlockableItem,
     choice?: string,
+    profIncreaseChoices?: string[],
   ) => void;
 }

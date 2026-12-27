@@ -14,7 +14,10 @@ export function getFeatCollectionsFromSelections(
 ): FeatCollections {
   const selectedNames = new Set(
     Object.entries(selections ?? {})
-      .filter(([key]) => !key.endsWith(":choice"))
+      .filter(
+        ([key]) =>
+          !key.endsWith(":choice") && !key.includes(":profIncrease:"),
+      )
       .map(([, name]) => name),
   );
   const getNames = (items: { name: string }[]) => {

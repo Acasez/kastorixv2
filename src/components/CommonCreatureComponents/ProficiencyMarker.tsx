@@ -6,6 +6,7 @@ import {
 } from "../../constants/Proficiency";
 import type { Character } from "../../stores/useCharacterStore";
 import type { ProficiencyCategories } from "../../types/Proficiency";
+import { getEffectiveProficiencies } from "../../utils/featProficiencies";
 
 type ProficiencyProperty = keyof Pick<
   Character,
@@ -64,9 +65,12 @@ export default function ProficiencyMarker({
   }
 
   const proficiencyProperty = PROFICIENCY_PROPERTY_BY_CATEGORY[category];
-  const proficiencies = golem
+  const characterProficiencies = golem
     ? (character.golem?.weaponProficiencies ?? {})
     : character[proficiencyProperty];
+  const proficiencies = golem
+    ? characterProficiencies
+    : getEffectiveProficiencies(character)[proficiencyProperty];
   const currentTierName: ProficiencyTierName =
     proficiency ?? proficiencies[skillName] ?? defaultTier;
   const currentTier = getProficiency(currentTierName);
@@ -94,7 +98,7 @@ export default function ProficiencyMarker({
 
     updateCharacter({
       [proficiencyProperty]: {
-        ...proficiencies,
+        ...characterProficiencies,
         [skillName]: nextTier,
       },
     });

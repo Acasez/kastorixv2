@@ -1,6 +1,8 @@
+import { useMemo } from "react";
 import { getProficiency } from "../constants/Proficiency";
 import { useCharacterStore } from "../stores/useCharacterStore";
 import type { StatKey } from "../types/StatKey";
+import { getEffectiveProficiencies } from "../utils/featProficiencies";
 
 export function useCharacter() {
   const {
@@ -14,10 +16,16 @@ export function useCharacter() {
     handleInventoryChange,
   } = useCharacterStore();
 
+  const effectiveProficiencies = useMemo(
+    () => getEffectiveProficiencies(character),
+    [character],
+  );
+
   // Add derived stats as getters
   const derivedStats = (() => {
     const getPassive = (skill: string, stat: StatKey) => {
-      const proficiency = character.skillProficiencies[skill] || "Untrained";
+      const proficiency =
+        effectiveProficiencies.skillProficiencies[skill] || "Untrained";
       const tier = getProficiency(proficiency);
       return 10 + (tier.bonus || 0) + character.baseStats[stat];
     };
@@ -36,6 +44,7 @@ export function useCharacter() {
     handleNameChange,
     handleGoldChange,
     handleInventoryChange,
+    effectiveProficiencies,
     ...derivedStats,
   };
 }

@@ -5,14 +5,29 @@ import type { ChoiceItem } from "./ChoiceItem";
 import ActionIcon from "../Actions/ActionIcon";
 import type { UnlockableItem } from "../../utils/selectionUtils";
 import TraitComponent from "../CommonCreatureComponents/TraitComponent";
+import type { ProficiencyIncrease } from "../../types/Proficiency";
+
+type ProficiencyOption = {
+  target: string;
+  disabled: boolean;
+  reason?: string;
+};
 
 interface ChoiceItemDetailProps {
   selectedItem: ChoiceItem | undefined;
   selectedChoiceName: string;
   setSelectedChoiceName: (value: SetStateAction<string>) => void;
   selectedChoice: ChoiceItem | undefined;
+  selectedProfIncreaseSelections: string[];
+  proficiencyOptions: ProficiencyOption[][] | undefined;
+  setProfIncreaseTarget: (index: number, target: string) => void;
   isDisabled: (item: ChoiceItem) => boolean;
-  onConfirm: (value: UnlockableItem, choice?: string | undefined) => void;
+  hasValidProfIncreaseSelections: boolean;
+  onConfirm: (
+    value: UnlockableItem,
+    choice?: string,
+    profIncreaseChoices?: string[],
+  ) => void;
   confirmLabel: string;
 }
 
@@ -21,7 +36,11 @@ export default function ChoiceItemDetail({
   selectedChoiceName,
   setSelectedChoiceName,
   selectedChoice,
+  selectedProfIncreaseSelections,
+  proficiencyOptions,
+  setProfIncreaseTarget,
   isDisabled,
+  hasValidProfIncreaseSelections,
   onConfirm,
   confirmLabel,
 }: ChoiceItemDetailProps) {
@@ -136,6 +155,41 @@ export default function ChoiceItemDetail({
                   )}
                 </div>
               )}
+              {selectedItem.profIncrease?.map(
+                (increase: ProficiencyIncrease, index) => (
+                  <label
+                    key={`${selectedItem.name}-prof-increase-${index}`}
+                    className="mt-3 flex flex-col gap-1"
+                  >
+                    <span className="font-bold">
+                      Increase {increase.category} proficiency (max{" "}
+                      {increase.max})
+                    </span>
+                    <select
+                      value={selectedProfIncreaseSelections[index] ?? ""}
+                      onChange={(event) =>
+                        setProfIncreaseTarget(index, event.target.value)
+                      }
+                      className="w-full rounded border border-gray-400 bg-white p-2"
+                    >
+                      <option value="">Choose an option</option>
+                      {proficiencyOptions?.[index]?.map((option) => (
+                        <option
+                          key={option.target}
+                          value={option.target}
+                          disabled={option.disabled}
+                          title={option.reason}
+                        >
+                          {option.target}
+                          {option.disabled && option.reason
+                            ? ` (${option.reason})`
+                            : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ),
+              )}
             </div>
             <button
               type="button"
@@ -143,11 +197,16 @@ export default function ChoiceItemDetail({
                 isDisabled(selectedItem) ||
                 Boolean(
                   selectedItem.choiceOptions?.length && !selectedChoiceName,
-                )
+                ) ||
+                !hasValidProfIncreaseSelections
               }
               className="bg-lime-300 p-1 rounded-md mt-4 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed self-start"
               onClick={() =>
-                onConfirm(selectedItem, selectedChoiceName || undefined)
+                onConfirm(
+                  selectedItem,
+                  selectedChoiceName || undefined,
+                  selectedProfIncreaseSelections,
+                )
               }
             >
               {confirmLabel}

@@ -3,6 +3,7 @@ import type { Species } from "../../types/Species";
 import type { DetailField } from "./choiceData";
 import type { CharacterChoiceValueKey } from "../../stores/useCharacterStore";
 import type { Trait } from "../../types/Trait";
+import type { ProficiencyIncrease } from "../../types/Proficiency";
 
 export interface ChoiceItem {
   name: string;
@@ -25,4 +26,5 @@ export interface ChoiceItem {
   choiceValueTarget?: CharacterChoiceValueKey;
   choiceOptions?: ChoiceItem[];
   species?: Species[];
+  profIncrease?: ProficiencyIncrease[];
 }

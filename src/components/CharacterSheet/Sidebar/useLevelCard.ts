@@ -63,7 +63,10 @@ export default function useLevelCard(level: number) {
       !key.startsWith(`${selectionKey}:unlocked:`);
 
     const selections = Object.fromEntries(
-      Object.entries(character.selections).filter(([key]) => isRemoved(key)),
+      Object.entries(character.selections).filter(
+        ([key]) =>
+          isRemoved(key) && !key.startsWith(`${selectionKey}:profIncrease:`),
+      ),
     );
     const selectionLevels = character.selectionLevels
       ? Object.fromEntries(

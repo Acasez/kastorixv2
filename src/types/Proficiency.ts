@@ -7,6 +7,7 @@ export type ProficiencyCategories =
 export type ProficiencyTier = "Trained" | "Expert" | "Master" | "Legendary";
 
 export type ProficiencyIncrease = {
-  target: string;
+  category: ProficiencyCategories;
+  targets: string[];
   max: ProficiencyTier;
 };

@@ -7,7 +7,7 @@ import Tooltip from "../../Tooltip";
 import { armors } from "../../../data/armors";
 
 export default function SavingThrowDisplay() {
-  const { character } = useCharacter();
+  const { character, effectiveProficiencies } = useCharacter();
   const selectedArmor = armors.find((armor) => armor.name === character.armor);
   const heavyArmorPenalty =
     selectedArmor?.type === "Heavy" ? (selectedArmor?.penalties ?? 0) : 0;
@@ -23,7 +23,8 @@ export default function SavingThrowDisplay() {
           { name: "Will", stat: "WIL" },
         ].map((save) => {
           const tierName =
-            character.saveProficiencies[save.name] ?? "Untrained";
+            effectiveProficiencies.saveProficiencies[save.name] ??
+            "Untrained";
           const tier = getProficiency(tierName);
           const stat = character.baseStats[STRING_TO_STATKEY[save.stat]] ?? 0;
           const bonus =

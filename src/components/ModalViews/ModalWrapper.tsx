@@ -19,15 +19,27 @@ export default function ModalWrapper({
   request,
   closeModal,
 }: ModalWrapperProps) {
-  const { character, updateCharacter } = useCharacter();
+  const { character, updateCharacter, effectiveProficiencies } =
+    useCharacter();
   const handler = handlers[request.type];
   const choiceData = getChoiceData(request);
 
   const currentValue = handler.getCurrentValue(character, request);
   const blockedChoices = handler.getBlockedChoices(character, request);
 
-  const onConfirm = (value: UnlockableItem, choice?: string) => {
-    handler.onConfirm(character, updateCharacter, request, value, choice);
+  const onConfirm = (
+    value: UnlockableItem,
+    choice?: string,
+    profIncreaseChoices?: string[],
+  ) => {
+    handler.onConfirm(
+      character,
+      updateCharacter,
+      request,
+      value,
+      choice,
+      profIncreaseChoices,
+    );
     closeModal();
   };
 
@@ -68,11 +80,14 @@ export default function ModalWrapper({
           ...character.ancestryFeats,
           ...(character.golem?.upgrades ?? []),
           ...Object.entries(character.selections)
-            .filter(([key]) => !key.endsWith(":choice"))
+            .filter(
+              ([key]) =>
+                !key.endsWith(":choice") && !key.includes(":profIncrease:"),
+            )
             .map(([, selectedName]) => selectedName),
         ]}
         skillNames={skills.map(({ name }) => name)}
-        skillProficiencies={character.skillProficiencies ?? {}}
+        skillProficiencies={effectiveProficiencies.skillProficiencies}
         loreSkills={character.loreSkills ?? []}
         baseStats={character.baseStats}
         filterStorageKey={filterStorageKey}
@@ -80,8 +95,12 @@ export default function ModalWrapper({
           request.type === "weapon"
             ? request.owner === "golem"
               ? character.golem?.weaponProficiencies
-              : character.weaponProficiencies
+              : effectiveProficiencies.weaponProficiencies
             : undefined
+        }
+        character={character}
+        selectionKey={
+          "selectionKey" in request ? request.selectionKey : undefined
         }
         confirmLabel={request.title}
         initialValue={currentValue}

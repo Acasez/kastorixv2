@@ -7,7 +7,8 @@ import WeaponProficiencyTab from "../../CommonCreatureComponents/WeaponProficien
 import { getWeaponProficiency } from "../../../utils/weaponProficiency";
 
 export default function StrikesSection() {
-  const { character, updateCharacter } = useCharacter();
+  const { character, updateCharacter, effectiveProficiencies } =
+    useCharacter();
   const { openWeaponModal } = useWeaponModal();
 
   const onRemoveWeapon = (weapon: string) => {
@@ -33,7 +34,7 @@ export default function StrikesSection() {
                   fixedProficiency={getWeaponProficiency(
                     weapon.type,
                     weapon.weaponGroup,
-                    character.weaponProficiencies,
+                    effectiveProficiencies.weaponProficiencies,
                   )}
                 />
               ))}

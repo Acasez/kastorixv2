@@ -8,6 +8,12 @@ import type { ChoiceItem } from "./ChoiceItem";
 import type { ProficiencyTierName } from "../../constants/Proficiency";
 import { PROFICIENCY_LEVELS } from "../../constants/Proficiency";
 import { STRING_TO_STATKEY, type StatKey } from "../../types/StatKey";
+import type { Character } from "../../stores/useCharacterStore";
+import {
+  getProficiencyIncreaseTargets,
+  getProficiencyTierIndex,
+} from "../../utils/proficiencyIncreases";
+import { getEffectiveProficiencyTier } from "../../utils/featProficiencies";
 
 const filterCache: Record<string, Record<string, string>> = {};
 
@@ -26,7 +32,13 @@ interface ChoiceModalProps {
   maxLevel: number;
   disabledNames?: string[];
   filterFields?: { label: string; value: string }[];
-  onConfirm: (value: UnlockableItem, choice?: string) => void;
+  character?: Character;
+  selectionKey?: string;
+  onConfirm: (
+    value: UnlockableItem,
+    choice?: string,
+    profIncreaseChoices?: string[],
+  ) => void;
 }
 
 function getFilterValues(value: unknown): string[] {
@@ -82,6 +94,8 @@ export default function ChoiceModal({
   maxLevel,
   disabledNames = [],
   filterFields = [],
+  character,
+  selectionKey,
   onConfirm,
 }: ChoiceModalProps) {
   const [search, setSearch] = useState("");
@@ -244,6 +258,19 @@ export default function ChoiceModal({
   const [selectedChoiceName, setSelectedChoiceName] = useState(
     () => (initialValue ? initialChoice : null) ?? "",
   );
+  const [profIncreaseSelections, setProfIncreaseSelections] = useState<
+    Record<string, string[]>
+  >(() => {
+    if (!initialValue || !selectionKey) return {};
+    const initialItem = items.find((item) => item.name === initialValue);
+    if (!initialItem?.profIncrease?.length) return {};
+    return {
+      [initialValue]: initialItem.profIncrease.map(
+        (_, index) =>
+          character?.selections[`${selectionKey}:profIncrease:${index}`] ?? "",
+      ),
+    };
+  });
 
   const filteredItems = items.filter((item) => {
     const matchesName = item.name.toLowerCase().includes(search.toLowerCase());
@@ -261,6 +288,69 @@ export default function ChoiceModal({
   const selectedChoice = selectedItem?.choiceOptions?.find(
     (choice) => choice.name === selectedChoiceName,
   );
+  const selectedProfIncreaseSelections =
+    profIncreaseSelections[selectedName] ?? [];
+  const proficiencyOptions =
+    character && selectedItem?.profIncrease?.map((increase, index) => {
+      const pendingIncreases = (selectedItem.profIncrease ?? []).flatMap(
+        (otherIncrease, otherIndex) => {
+          const target = selectedProfIncreaseSelections[otherIndex];
+          return otherIndex !== index && target
+            ? [{ increase: otherIncrease, target }]
+            : [];
+        },
+      );
+      const selectedTarget = selectedProfIncreaseSelections[index];
+      const selectedByOtherSlot = new Set(
+        selectedProfIncreaseSelections.filter(
+          (_, otherIndex) => otherIndex !== index,
+        ),
+      );
+
+      return getProficiencyIncreaseTargets(
+        increase,
+        character.loreSkills ?? [],
+      ).map((target) => {
+        const tier = getEffectiveProficiencyTier(
+          character,
+          increase.category,
+          target,
+          selectionKey,
+          pendingIncreases,
+        );
+        const atMaximum =
+          getProficiencyTierIndex(tier) >=
+          getProficiencyTierIndex(increase.max);
+        const duplicate = selectedByOtherSlot.has(target);
+
+        return {
+          target,
+          disabled: duplicate || (target !== selectedTarget && atMaximum),
+          reason: duplicate
+            ? "Already selected for this feat"
+            : atMaximum
+              ? `Already ${tier}; maximum is ${increase.max}`
+              : undefined,
+        };
+      });
+    });
+
+  const setProfIncreaseTarget = (index: number, target: string) => {
+    setProfIncreaseSelections((current) => {
+      const updated = [...(current[selectedName] ?? [])];
+      updated[index] = target;
+      return { ...current, [selectedName]: updated };
+    });
+  };
+  const hasValidProfIncreaseSelections =
+    !selectedItem?.profIncrease?.length ||
+    (selectedProfIncreaseSelections.length ===
+      selectedItem.profIncrease.length &&
+      selectedProfIncreaseSelections.every((target, index) =>
+        proficiencyOptions?.[index]?.some(
+          (option) => option.target === target && !option.disabled,
+        ),
+      ));
 
   return (
     <div className="flex flex-col gap-4">
@@ -308,7 +398,11 @@ export default function ChoiceModal({
           selectedChoiceName={selectedChoiceName}
           setSelectedChoiceName={setSelectedChoiceName}
           selectedChoice={selectedChoice}
+          selectedProfIncreaseSelections={selectedProfIncreaseSelections}
+          proficiencyOptions={proficiencyOptions}
+          setProfIncreaseTarget={setProfIncreaseTarget}
           isDisabled={isDisabled}
+          hasValidProfIncreaseSelections={hasValidProfIncreaseSelections}
           onConfirm={onConfirm}
           confirmLabel={confirmLabel}
         />

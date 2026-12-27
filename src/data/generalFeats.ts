@@ -6,10 +6,12 @@ import { parseResistances, parseSpeeds } from "../utils/parseNamedUtils";
 import { parseUnlocks } from "../utils/parseUnlocks";
 import { lookupActions } from "./actions";
 import { lookupTraits } from "./traits";
+import { parseProficiencyIncreases } from "../utils/proficiencyIncreases";
 
 export const generalFeats: GeneralFeat[] = rawGeneralFeats.map((raw) => {
   return {
     ...raw,
+    profIncrease: parseProficiencyIncreases(raw.profIncrease, raw.name),
     traits: lookupTraits(raw.traits),
     unlockedActions: lookupActions(raw.unlockedActions),
     techniques: lookupActions(raw.techniques),
