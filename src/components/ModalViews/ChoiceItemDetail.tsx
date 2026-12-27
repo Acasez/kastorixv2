@@ -130,7 +130,9 @@ export default function ChoiceItemDetail({
               {selectedItem.choiceOptions && (
                 <div className="mt-4">
                   <p className="font-bold">
-                    Choose {selectedItem.choice?.replace(/\s*-\s*Choice$/i, "")}
+                    {selectedItem.choice?.startsWith("Aspects -")
+                      ? "Choose an aspect"
+                      : `Choose ${selectedItem.choice?.replace(/\s*-\s*Choice$/i, "")}`}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {selectedItem.choiceOptions.map((choice) => (
@@ -156,8 +158,14 @@ export default function ChoiceItemDetail({
                 </div>
               )}
               {selectedItem.profIncrease?.map(
-                (increase: ProficiencyIncrease, index) =>
-                  increase.appliesToAll ? (
+                (increase: ProficiencyIncrease, index) => {
+                  if (
+                    increase.targets.includes("Aspect") &&
+                    selectedItem.choiceOptions?.length
+                  ) {
+                    return null;
+                  }
+                  return increase.appliesToAll ? (
                     <p
                       key={`${selectedItem.name}-prof-increase-${index}`}
                       className="mt-3"
@@ -200,7 +208,8 @@ export default function ChoiceItemDetail({
                         ))}
                       </select>
                     </label>
-                  ),
+                  );
+                },
               )}
             </div>
             <button

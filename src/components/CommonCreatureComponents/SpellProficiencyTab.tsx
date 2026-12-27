@@ -11,7 +11,7 @@ const SPELL_ASPECTS = [
 ].sort();
 
 export default function SpellProficiencyTab() {
-  const { character, updateCharacter } = useCharacter();
+  const { character, updateCharacter, effectiveProficiencies } = useCharacter();
 
   const renderGroup = (
     title: string,
@@ -33,7 +33,9 @@ export default function SpellProficiencyTab() {
                 skillName={name}
                 category="Spells"
                 defaultTier="Trained"
-                proficiency={character.spellProficiencies[key] ?? "Trained"}
+                proficiency={
+                  effectiveProficiencies.spellProficiencies[key] ?? "Trained"
+                }
                 onProficiencyChange={(tier) =>
                   updateCharacter({
                     spellProficiencies: {

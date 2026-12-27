@@ -164,10 +164,26 @@ export default function useLevelCard(level: number) {
     const selectionKey = `${type}:${level}`;
     const selectedName = character.selections[selectionKey] ?? action;
     const selectedChoice = character.selections[`${selectionKey}:choice`];
+    const selectedItem =
+      selectedName === action || type === "statIncrease"
+        ? undefined
+        : getChoiceItem(type, selectedName);
+    const aspectIncreaseIndex = selectedItem?.profIncrease?.findIndex(
+      (increase) => increase.targets.includes("Aspect"),
+    );
+    const selectedAspect =
+      aspectIncreaseIndex !== undefined && aspectIncreaseIndex >= 0
+        ? character.selections[
+            `${selectionKey}:profIncrease:${aspectIncreaseIndex}`
+          ]
+        : undefined;
+    const hasAspectIncrease =
+      aspectIncreaseIndex !== undefined && aspectIncreaseIndex >= 0;
 
-    return selectedChoice
-      ? `${selectedName} - ${selectedChoice}`
-      : selectedName;
+    if (selectedChoice) return `${selectedName} - ${selectedChoice}`;
+    if (selectedAspect) return `${selectedName} - ${selectedAspect}`;
+    if (hasAspectIncrease) return `${selectedName} (Choose Aspect)`;
+    return selectedName;
   };
 
   const hasChosenItem = (action: string) => {

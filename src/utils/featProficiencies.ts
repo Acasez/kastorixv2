@@ -11,7 +11,10 @@ import {
   getProficiencyIncreaseTargets,
   type PendingIncrease,
 } from "./proficiencyIncreases";
-import { getHighestSpellProficiency } from "./spellProficiency";
+import {
+  getHighestSpellProficiency,
+  getSpellProficiencyGroupKey,
+} from "./spellProficiency";
 
 type ProficiencyMaps = Pick<
   Character,
@@ -30,6 +33,27 @@ const PROPERTIES_BY_CATEGORY = {
 
 const APPLY_TO_ALL_SELECTION = "*";
 const proficiencyFeats = [...generalFeats, ...arcaneFeats, ...advantages];
+const SPELL_TRAIT_TARGETS: Record<string, string> = {
+  Area: "Area",
+  Enhancement: "Enchantment",
+  Attack: "Attack",
+  Teleportation: "Teleportation",
+};
+
+function getSpellProfileGroupTarget(
+  increase: (typeof proficiencyFeats)[number]["profIncrease"][number],
+  selectedTarget: string,
+): string | undefined {
+  if (increase.targets.includes("Aspect")) {
+    return selectedTarget === APPLY_TO_ALL_SELECTION
+      ? undefined
+      : getSpellProficiencyGroupKey("aspect", selectedTarget);
+  }
+  if (increase.targets.length !== 1) return undefined;
+
+  const trait = SPELL_TRAIT_TARGETS[increase.targets[0]];
+  return trait ? getSpellProficiencyGroupKey("trait", trait) : undefined;
+}
 
 function getDefaultTier(
   character: Character,
@@ -86,90 +110,116 @@ export function getEffectiveProficiencies(
     spellProficiencies: { ...character.spellProficiencies },
     weaponProficiencies: { ...character.weaponProficiencies },
   };
+  const loreSkills = getCharacterLoreSkills(character);
+  const groupIncreases: PendingIncrease[] = [];
+  const increases: PendingIncrease[] = [];
+  const pendingGroupTargets = new Set<string>();
+
+  pendingIncreases.forEach(({ increase, target }) => {
+    const groupTarget = getSpellProfileGroupTarget(increase, target);
+    if (groupTarget) {
+      const key = `${groupTarget}:${increase.max}`;
+      if (!pendingGroupTargets.has(key)) {
+        pendingGroupTargets.add(key);
+        groupIncreases.push({ increase, target: groupTarget });
+      }
+      return;
+    }
+
+    increases.push(
+      ...getAffectedProficiencyTargets(increase, target).map(
+        (affectedTarget) => ({ increase, target: affectedTarget }),
+      ),
+    );
+  });
+
+  Object.entries(character.selections).forEach(([selectionKey, featName]) => {
+    if (
+      selectionKey.includes(":profIncrease:") ||
+      selectionKey.endsWith(":choice") ||
+      selectionKey === excludedSelectionKey
+    ) {
+      return;
+    }
+
+    const feat = proficiencyFeats.find(({ name }) => name === featName);
+    if (!feat) return;
+
+    feat.profIncrease.forEach((increase, index) => {
+      const selectedTarget =
+        character.selections[`${selectionKey}:profIncrease:${index}`] ??
+        (increase.targets.includes("Aspect")
+          ? character.selections[`${selectionKey}:choice`]
+          : undefined);
+      if (!selectedTarget) return;
+
+      const targets = getProficiencyIncreaseTargets(
+        increase,
+        loreSkills,
+        character,
+      );
+      const groupTarget = getSpellProfileGroupTarget(increase, selectedTarget);
+      if (groupTarget) {
+        groupIncreases.push({ increase, target: groupTarget });
+      } else if (
+        increase.appliesToAll &&
+        selectedTarget === APPLY_TO_ALL_SELECTION
+      ) {
+        increases.push(
+          ...targets.map((target) => ({ increase, target })),
+        );
+      } else if (!increase.appliesToAll && targets.includes(selectedTarget)) {
+        increases.push(
+          ...getAffectedProficiencyTargets(increase, selectedTarget).map(
+            (target) => ({ increase, target }),
+          ),
+        );
+      }
+    });
+  });
+
+  const applyIncreases = (increaseList: PendingIncrease[]) => {
+    increaseList.sort(
+      (left, right) =>
+        PROFICIENCY_LEVELS.findIndex(
+          ({ fullName }) => fullName === left.increase.max,
+        ) -
+        PROFICIENCY_LEVELS.findIndex(
+          ({ fullName }) => fullName === right.increase.max,
+        ),
+    );
+
+    increaseList.forEach(({ increase, target }) => {
+      const property = PROPERTIES_BY_CATEGORY[increase.category];
+      const categoryMap = proficiencies[property];
+      const currentTier =
+        categoryMap[target] ??
+        getDefaultTier(character, increase.category, target);
+      const currentIndex = PROFICIENCY_LEVELS.findIndex(
+        ({ fullName }) => fullName === currentTier,
+      );
+      const maxIndex = PROFICIENCY_LEVELS.findIndex(
+        ({ fullName }) => fullName === increase.max,
+      );
+      if (currentIndex < maxIndex) {
+        categoryMap[target] = increase.minimum
+          ? PROFICIENCY_LEVELS[maxIndex].fullName
+          : PROFICIENCY_LEVELS[currentIndex + 1].fullName;
+      }
+    });
+  };
+
+  applyIncreases(groupIncreases);
   spells.forEach((spell) => {
     const highestTier = getHighestSpellProficiency(
       spell,
-      character.spellProficiencies,
+      proficiencies.spellProficiencies,
     );
     if (highestTier) {
       proficiencies.spellProficiencies[spell.name] = highestTier;
     }
   });
-  const loreSkills = getCharacterLoreSkills(character);
-  const increases = pendingIncreases.flatMap(({ increase, target }) =>
-    getAffectedProficiencyTargets(increase, target).map(
-      (affectedTarget) => ({ increase, target: affectedTarget }),
-    ),
-  );
-
-  Object.entries(character.selections).forEach(([key, target]) => {
-    if (
-      !key.includes(":profIncrease:") ||
-      (excludedSelectionKey &&
-        (key === excludedSelectionKey ||
-          key.startsWith(`${excludedSelectionKey}:profIncrease:`)))
-    ) {
-      return;
-    }
-
-    const match = /^(.*):profIncrease:(\d+)$/.exec(key);
-    if (!match) return;
-
-    const feat = proficiencyFeats.find(
-      ({ name }) => character.selections[match[1]] === name,
-    );
-    const increase = feat?.profIncrease[Number(match[2])];
-    if (!increase) return;
-
-    const targets = getProficiencyIncreaseTargets(
-      increase,
-      loreSkills,
-      character,
-    );
-    if (increase.appliesToAll && target === APPLY_TO_ALL_SELECTION) {
-      increases.push(
-        ...targets.map((increaseTarget) => ({
-          increase,
-          target: increaseTarget,
-        })),
-      );
-    } else if (!increase.appliesToAll && targets.includes(target)) {
-      increases.push(
-        ...getAffectedProficiencyTargets(increase, target).map(
-          (affectedTarget) => ({ increase, target: affectedTarget }),
-        ),
-      );
-    }
-  });
-
-  increases.sort(
-    (left, right) =>
-      PROFICIENCY_LEVELS.findIndex(
-        ({ fullName }) => fullName === left.increase.max,
-      ) -
-      PROFICIENCY_LEVELS.findIndex(
-        ({ fullName }) => fullName === right.increase.max,
-      ),
-  );
-
-  increases.forEach(({ increase, target }) => {
-    const property = PROPERTIES_BY_CATEGORY[increase.category];
-    const categoryMap = proficiencies[property];
-    const currentTier =
-      categoryMap[target] ??
-      getDefaultTier(character, increase.category, target);
-    const currentIndex = PROFICIENCY_LEVELS.findIndex(
-      ({ fullName }) => fullName === currentTier,
-    );
-    const maxIndex = PROFICIENCY_LEVELS.findIndex(
-      ({ fullName }) => fullName === increase.max,
-    );
-    if (currentIndex < maxIndex) {
-      categoryMap[target] = increase.minimum
-        ? PROFICIENCY_LEVELS[maxIndex].fullName
-        : PROFICIENCY_LEVELS[currentIndex + 1].fullName;
-    }
-  });
+  applyIncreases(increases);
 
   return proficiencies;
 }

@@ -289,11 +289,23 @@ export default function ChoiceModal({
   const selectedChoice = selectedItem?.choiceOptions?.find(
     (choice) => choice.name === selectedChoiceName,
   );
-  const selectedProfIncreaseSelections =
+  const storedProfIncreaseSelections =
     profIncreaseSelections[selectedName] ?? [];
+  const selectedProfIncreaseSelections =
+    selectedItem?.profIncrease?.map((increase, index) =>
+      increase.targets.includes("Aspect") && selectedItem.choiceOptions?.length
+        ? selectedChoiceName || storedProfIncreaseSelections[index] || ""
+        : storedProfIncreaseSelections[index] ?? "",
+    ) ?? storedProfIncreaseSelections;
   const proficiencyOptions =
     character && selectedItem?.profIncrease?.map((increase, index) => {
-      if (increase.appliesToAll) return [];
+      if (
+        increase.appliesToAll ||
+        (increase.targets.includes("Aspect") &&
+          selectedItem.choiceOptions?.length)
+      ) {
+        return [];
+      }
 
       const pendingIncreases = (selectedItem.profIncrease ?? []).flatMap(
         (otherIncrease, otherIndex) => {
@@ -403,7 +415,10 @@ export default function ChoiceModal({
   ]);
   const selectableIncreaseIndices =
     selectedItem?.profIncrease?.flatMap((increase, index) =>
-      increase.appliesToAll ? [] : [index],
+      increase.appliesToAll ||
+      (increase.targets.includes("Aspect") && selectedItem.choiceOptions?.length)
+        ? []
+        : [index],
     ) ?? [];
   const hasValidProfIncreaseSelections = selectableIncreaseIndices.every(
     (index) => {
