@@ -742,6 +742,20 @@
         "gadgets": ""
     },
     {
+        "name": "Scavenge Mana",
+        "traits": "",
+        "description": "Your good at gathering mana even in tense situations.\nWhen you fail (not critically fail) at Mana Recovery Checks you recover half the listed mana.\nYour proficiency level in Mana Sensing increases (max Master).",
+        "unlockedActions": "",
+        "prerequisites": "",
+        "level": "6",
+        "repeatable": "",
+        "unlockedFeats": "6",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
         "name": "Spell Sharpshooter",
         "traits": "",
         "description": "You're good at spells that target foes at range.\nYou become Expert in casting spells with the Attack trait.\nWhen casting spells with the Targeting trait you increase their range by 3 tiles.",
@@ -786,9 +800,9 @@
     {
         "name": "Compress Spell",
         "traits": "",
-        "description": "Your dimensionalism studies have led to a way to compress spells in \"dimensional bubbles\" and keep them for later.\nYou learn the Compress Spell metamagic, ignoring its normal level requirement.\nYour proficiency level in Arcana or Channeling increases (max Master).",
+        "description": "Your dimensionalism studies have led to a way to compress spells in \"dimensional bubbles\" and keep them for later.\nYou learn the Compress Spell metamagic, ignoring its normal level requirement.\nYour proficiency level in Arcana, Channeling or Dimensionalism Lore increases (max Master).",
         "unlockedActions": "",
-        "prerequisites": "Trained in Arcana",
+        "prerequisites": "Trained in Dimensionalism Lore",
         "level": "8",
         "repeatable": "",
         "unlockedFeats": "",
@@ -916,6 +930,20 @@
         "unlockedActions": "",
         "prerequisites": "[Spellbreaking]",
         "level": "10",
+        "repeatable": "",
+        "unlockedFeats": "",
+        "spellsLearned": "",
+        "metamagicsLearned": "",
+        "choice": "",
+        "gadgets": ""
+    },
+    {
+        "name": "Reactive Magecraft",
+        "traits": "",
+        "description": "You are used to responding quickly with magic.\nYou have one extra reaction per round, which can only be used to cast spells",
+        "unlockedActions": "",
+        "prerequisites": "",
+        "level": "",
         "repeatable": "",
         "unlockedFeats": "",
         "spellsLearned": "",

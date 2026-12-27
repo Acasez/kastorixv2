@@ -16,5 +16,11 @@
         "description": "",
         "prerequisites": "",
         "level": "4"
+    },
+    {
+        "name": "Healing Weave",
+        "description": "When you are reduced to below half health you may spend 10 mana to gain Fast Healing 5.\nYou can only use this once per day",
+        "prerequisites": "",
+        "level": "4"
     }
 ]

@@ -198,7 +198,7 @@
         "type": "Biological",
         "species": "Naga",
         "prerequisites": "",
-        "level": "",
+        "level": "1",
         "unlockedFeats": "",
         "speeds": "",
         "resistances": ""
@@ -272,6 +272,18 @@
         "prerequisites": "[Lesser Pseudo-Attunement]",
         "level": "5",
         "unlockedFeats": "Arcane Feat - Level 1",
+        "speeds": "",
+        "resistances": ""
+    },
+    {
+        "name": "Limited Flight",
+        "description": "You've trained your wings further allowing you to fly freely, even if it does exhaust you.\nAfter you use the Take Off action you can choose to have a fly speed equal to your Glide speed for a minute. If you do you take one level of Exhaustion.\nDouble the amount of times you can use Take Off each day.",
+        "unlockedActions": "",
+        "type": "Biological",
+        "species": "Aruna",
+        "prerequisites": "[Take Off]",
+        "level": "",
+        "unlockedFeats": "",
         "speeds": "",
         "resistances": ""
     },

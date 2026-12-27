@@ -61,7 +61,7 @@
     },
     {
         "name": "Smith",
-        "description": "You have forged weapons and more next to the fire.\nYou are trained in Crafting and Athletics.\nYou gain the Weaponsmith feat.\nYou start with 10 gold pieces and a smiths hammer.",
+        "description": "You have forged weapons and more next to the fire.\nYou are trained in Crafting and Athletics.\nYou gain the Weaponsmith feat.\nYou start with 10 gold pieces and a smith's hammer.",
         "generalFeat": "Weaponsmith"
     },
     {

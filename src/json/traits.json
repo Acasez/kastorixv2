@@ -28,7 +28,7 @@
     {
         "name": "Animal",
         "appliesTo": "Creatures",
-        "flavor": "Common animals can be found all thoughout Kastorix",
+        "flavor": "Common animals can be found all throughout Kastorix",
         "effect": "",
         "specialAction": "",
         "modifiable": "",

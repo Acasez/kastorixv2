@@ -109,7 +109,7 @@
     },
     {
         "name": "Creature Claw",
-        "dice": "1d10",
+        "dice": "1d6",
         "damageType": "slashing",
         "hands": "1",
         "range": "1",
@@ -341,11 +341,11 @@
         "damageType": "slashing",
         "hands": "1",
         "range": "1",
-        "traits": "",
+        "traits": "Sweep",
         "description": "",
-        "price": "",
-        "type": "",
-        "weaponGroup": ""
+        "price": "2 gp",
+        "type": "Martial",
+        "weaponGroup": "Axe"
     },
     {
         "name": "Maul",

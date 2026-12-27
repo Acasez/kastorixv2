@@ -91,7 +91,7 @@
     },
     {
         "name": "Knight",
-        "desc": "Fight with hearvy armor and weapons to protect your allies",
+        "desc": "Fight with heavy armor and weapons to protect your allies",
         "keyStat": "PHY",
         "secondaryStats": "WIL",
         "advantages": "Experienced",
@@ -100,7 +100,7 @@
     },
     {
         "name": "Martial Artist",
-        "desc": "Fight unarmed with quick strikes and manuevers.",
+        "desc": "Fight unarmed with quick strikes and maneuvers.",
         "keyStat": "DEX",
         "secondaryStats": "PHY",
         "advantages": "Swift",
@@ -154,7 +154,7 @@
     },
     {
         "name": "Tactician",
-        "desc": "Guide your allies to victory with tactical manuevers",
+        "desc": "Guide your allies to victory with tactical maneuvers",
         "keyStat": "INT",
         "secondaryStats": "PHY, DEX",
         "advantages": "Battlemaster",

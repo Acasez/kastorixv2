@@ -28,20 +28,6 @@
         "techniqueRank": ""
     },
     {
-        "name": "Adrenaline Surge",
-        "actions": "Free",
-        "trigger": "",
-        "requirement": "You are below half health and have no temporary hit points",
-        "manaCost": "",
-        "focusCost": "",
-        "description": "Become hastened 1 this turn, regain 1 focus point and gain 3 temporary hit points",
-        "traits": "",
-        "skill": "",
-        "sourceType": "General Feat",
-        "source": "Adrenaline Surge",
-        "techniqueRank": ""
-    },
-    {
         "name": "Aim",
         "actions": "1",
         "trigger": "",
@@ -692,7 +678,7 @@
         "requirement": "",
         "manaCost": "",
         "focusCost": "",
-        "description": "You make a maneuver that appears as a strike to throw an enemy off-guard.\nMake a Deception check against the Perception roll of an enemy within melee strike range.\nSuccess: The creature becomes off-guard 2 for the rest of the turn.\nCritical Success: The creature becomes off-guard 2 until the end of its next turn.",
+        "description": "You make a maneuver that appears as a strike to throw an enemy off-guard.\nMake a Deception check against the Perception roll of an enemy within melee strike range.\nSuccess: The creature becomes off-guard 2 for the rest of the turn.\nCritical Success: The creature becomes off-guard 2 until the start of its next turn.",
         "traits": "Technique",
         "skill": "Deception",
         "sourceType": "Technique",
@@ -1081,8 +1067,8 @@
         "name": "Line Ender Shot",
         "actions": "2",
         "trigger": "",
-        "requirement": "",
-        "manaCost": "10",
+        "requirement": "You are wielding a weapon in the Bow weapon group or a thrown weapon",
+        "manaCost": "30",
         "focusCost": "2",
         "description": "With mighty force you fire or throw a projectile, causing it to hit all foes in a line.\nMake a ranged Strike, against all creatures in a 1 tile wide line along your weapons first and second range increments.\nCreatures hit need to make a basic Reflex saving throw, taking 1d10 + normal weapon damage damage.",
         "traits": "Blade Art, Technique",
@@ -1406,7 +1392,7 @@
         "requirement": "",
         "manaCost": "",
         "focusCost": "",
-        "description": "Make a Diplomacyroll against the Will save of a creature you can see within 6 tiles.\nSuccess: The target becomes off-guard 1 until the end of its next turn, as the quip distracts them.\nCritical Success: It becomes off-guard 2 instead.\nRegardless of the roll, the target is immune to Quip for an hour.",
+        "description": "Make a Diplomacy Roll against the Will save of a creature you can see within 6 tiles.\nSuccess: The target becomes off-guard 1 until the end of its next turn, as the quip distracts them.\nCritical Success: It becomes off-guard 2 instead.\nRegardless of the roll, the target is immune to Quip for an hour.",
         "traits": "Skill, Verbal, Mental",
         "skill": "Persuasion",
         "sourceType": "General Feat",
@@ -2268,6 +2254,20 @@
         "techniqueRank": ""
     },
     {
+        "name": "Twin Feint",
+        "actions": "2",
+        "trigger": "",
+        "requirement": "You are wielding two melee weapons",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Make a quick feint, followed by a strike with two weapons.\nFeint, then Strike twice, once with each weapon.",
+        "traits": "Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Refined"
+    },
+    {
         "name": "Um, Actually",
         "actions": "Reaction",
         "trigger": "You hear a statement you believe to wrong about a skill or lore you are trained in.",
@@ -2280,6 +2280,20 @@
         "sourceType": "General Feat",
         "source": "Academic",
         "techniqueRank": ""
+    },
+    {
+        "name": "Vengeful Strike",
+        "actions": "Reaction",
+        "trigger": "You took hit from a melee strike or spell",
+        "requirement": "",
+        "manaCost": "",
+        "focusCost": "",
+        "description": "Make a Reactive Strike against the creature. \nOn a hit you add your PHY to the damage roll again.",
+        "traits": "Technique",
+        "skill": "",
+        "sourceType": "Technique",
+        "source": "",
+        "techniqueRank": "Simple"
     },
     {
         "name": "Whirlwind Strike",

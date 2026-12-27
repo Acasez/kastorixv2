@@ -1,10 +1,18 @@
 [
     {
-        "name": "Smoke Bomb",
+        "name": "Flashbang",
         "type": "Bomb",
-        "effect": "Create a 4 tile radius cloud of smoke obscuring creatures inside.\nThe smoke lasts an amount of around equal to your INT + 1\nWhen you craft Smoke Bombs you get 3",
+        "effect": "Throw a device to create a burst of light in a 3 tile radius area.\nCreatures inside need to make a Fortitude save.\n Success: Target is dazzled for one turn.\n Failure: Target is blinded for one turn and dazzled for one minute \n Critical Failure: Target is blinded for one minute\nWhile affected by this, the creatures can spend one action to attempt to redo the save, removing the remaining effects on a success.",
         "level": "1",
-        "upgrade": "The radius of smoke clouds increases to 6\nAdditionally you get 5 smoke bombs instead of 3",
+        "upgrade": "",
+        "upgradeLevel": ""
+    },
+    {
+        "name": "Grappling Hook",
+        "type": "Held Item",
+        "effect": "Move to a location at higher elevation within 5 tiles. \nOpportunity attacks have disadvantage on this movement. \nAfter using your Grappling Hook you must reel it in as an action before you can use it again.",
+        "level": "1",
+        "upgrade": "You may attempt to pull a medium or smaller creature within 5 tiles to you with your grappling hook. \nIt makes a Reflex or Fortitude saving throw against your Crafting or Athletics, being pulled on a failure.\nOn a critical failure you may also grapple or knock the creature prone.",
         "upgradeLevel": "5"
     },
     {
@@ -16,14 +24,6 @@
         "upgradeLevel": "5"
     },
     {
-        "name": "Grappling Hook",
-        "type": "Held Item",
-        "effect": "Move to a location at higher elevation within 5 tiles. \nOpportunity attacks have disadvantage on this movement. \nAfter using your Grappling Hook you must reel it in as an action before you can use it again.",
-        "level": "1",
-        "upgrade": "You may attempt to pull a medium or smaller creature within 5 tiles to you with your grappling hook. \nIt makes a Reflex or Fortitude saving throw against your Crafting or Athletics, being pulled on a failure.\nOn a critical failure you may also grapple or knock the creature prone.",
-        "upgradeLevel": "5"
-    },
-    {
         "name": "Runic Detector",
         "type": "Thrown Device",
         "effect": "Throw a tiny device that detects any Wards or Runes within 10 tiles \nThe device has 4 health\nIf recovered the Runic Detector can be used up to three times per day",
@@ -32,12 +32,12 @@
         "upgradeLevel": ""
     },
     {
-        "name": "Flashbang",
+        "name": "Smoke Bomb",
         "type": "Bomb",
-        "effect": "Throw a device to create a burst of light in a 3 tile radius area.\nCreatures inside need to make a Fortitude save.\n Success: Target is dazzled for one turn.\n Failure: Target is blinded for one turn and dazzled for one minute \n Critical Failure: Target is blinded for one minute\nWhile affected by this, the creatures can spend one action to attempt to redo the save, removing the remaining effects on a success.",
+        "effect": "Create a 4 tile radius cloud of smoke obscuring creatures inside.\nThe smoke lasts an amount of around equal to your INT + 1\nWhen you craft Smoke Bombs you get 3",
         "level": "1",
-        "upgrade": "",
-        "upgradeLevel": ""
+        "upgrade": "The radius of smoke clouds increases to 6\nAdditionally you get 5 smoke bombs instead of 3",
+        "upgradeLevel": "5"
     },
     {
         "name": "Spark Bomb",
@@ -48,35 +48,11 @@
         "upgradeLevel": ""
     },
     {
-        "name": "Mana Dampener",
-        "type": "Thrown Device",
-        "effect": "Throw a small device that projects a 6 tile radius area that disrupts spellshaping\nThe device has 4 health.\nAll spellshaping checks in the area have a -3 penalty in the area.\nThe area lasts for a minute or until the device is destroyed",
-        "level": "3",
-        "upgrade": "With some complex tinkering, your Mana Dampener now works based on mana signatures allowing it to not affect you and your allies.\nYou and allies you select when you craft it are not affected.\nAdditionally have made it sturdier, it now has 10 health.",
-        "upgradeLevel": "15"
-    },
-    {
         "name": "Boots of Jumping",
         "type": "Equipment",
         "effect": "When you Leap or High Jump you jump an additional 3 tiles.\nAdditionally when calculating fall damage from that jump, reduce the fall distance by 5. \nYou can use Boots of Jumping 3 times per day",
         "level": "3",
         "upgrade": "When you use your Boots of Jumping you can spend an extra charge to stay in the air. \nAt the end your turn you fall 10 tiles, taking no fall damage, and landing standing.\nIf you are still in the air at the start of your next turn you fall as normal.",
-        "upgradeLevel": "9"
-    },
-    {
-        "name": "Manasight Goggles",
-        "type": "Equipment",
-        "effect": "You have advantage on Mana Sensing and Identify Spell checks until the start of next turn. \nYou can use Manasight Goggles 3 times per day",
-        "level": "3",
-        "upgrade": "When using your Manasight Goggles you instead get truesight for the duration",
-        "upgradeLevel": "12"
-    },
-    {
-        "name": "Silence Emitter",
-        "type": "Thrown Device",
-        "effect": "Throw a tiny device that projects a 6 tile radius area within where no sounds can be heard.\nThe device has 4 health\nThe area lasts for a minute or until the device is destroyed",
-        "level": "3",
-        "upgrade": "Increase the radius to 10 tiles, and health to 12.",
         "upgradeLevel": "9"
     },
     {
@@ -96,6 +72,22 @@
         "upgradeLevel": "15"
     },
     {
+        "name": "Mana Dampener",
+        "type": "Thrown Device",
+        "effect": "Throw a small device that projects a 6 tile radius area that disrupts spellshaping\nThe device has 4 health.\nAll spellshaping checks in the area have a -3 penalty in the area.\nThe area lasts for a minute or until the device is destroyed",
+        "level": "3",
+        "upgrade": "With some complex tinkering, your Mana Dampener now works based on mana signatures allowing it to not affect you and your allies.\nYou and allies you select when you craft it are not affected.\nAdditionally have made it sturdier, it now has 10 health.",
+        "upgradeLevel": "15"
+    },
+    {
+        "name": "Manasight Goggles",
+        "type": "Equipment",
+        "effect": "You have advantage on Mana Sensing and Identify Spell checks until the start of next turn. \nYou can use Manasight Goggles 3 times per day",
+        "level": "3",
+        "upgrade": "When using your Manasight Goggles you instead get truesight for the duration",
+        "upgradeLevel": "12"
+    },
+    {
         "name": "Orb of Unweaving",
         "type": "Bomb",
         "effect": "Throw a specially designed bomb that does no damage but attempts to disrupt a nearby spell effect.\nThe Orb can target a spell effect such as a Water Ball or effects on a creature. \nIf it targets a creature, the creature gets to first make a Reflex save\nThen make a Gadget roll against the Will Save of the caster of the spell, ending the spell on a success",
@@ -112,9 +104,17 @@
         "upgradeLevel": "9"
     },
     {
-        "name": "Teleportation Ward Device",
+        "name": "Silence Emitter",
         "type": "Thrown Device",
-        "effect": "Throw a small teleportation ward that projects a 8x8 tile area that blocks teleportation effects\nThe device has 6 health\nWhen any creature would teleport inside or into the area, make a gadget check with a +5 bonus against them\nOn a success the device blocks the teleportation",
+        "effect": "Throw a tiny device that projects a 6 tile radius area within where no sounds can be heard.\nThe device has 4 health\nThe area lasts for a minute or until the device is destroyed",
+        "level": "3",
+        "upgrade": "Increase the radius to 10 tiles, and health to 12.",
+        "upgradeLevel": "9"
+    },
+    {
+        "name": "Mimic Beacon",
+        "type": "Thrown Device",
+        "effect": "Throw a tiny device that projects a stationary illusory image of you above it.\nThe illusion breaks if it would take damage.\nThe device has 6 health, and breaks automatically after a minute.",
         "level": "6",
         "upgrade": "",
         "upgradeLevel": ""
@@ -128,11 +128,35 @@
         "upgradeLevel": ""
     },
     {
-        "name": "Mimic Beacon",
+        "name": "Teleportation Ward Device",
         "type": "Thrown Device",
-        "effect": "Throw a tiny device that projects a stationary illusory image of you above it.\nThe illusion breaks if it would take damage.\nThe device has 6 health",
+        "effect": "Throw a small teleportation ward that projects a 8x8 tile area that blocks teleportation effects\nThe device has 6 health\nWhen any creature would teleport inside or into the area, make a gadget check with a +5 bonus against them\nOn a success the device blocks the teleportation",
         "level": "6",
         "upgrade": "",
         "upgradeLevel": ""
+    },
+    {
+        "name": "Blink Crystal",
+        "type": "Thrown Device",
+        "effect": "This tiny device can be used to teleport once thrown.\nBefore being thrown, the crystal must first be readied. Reading the Crystal costs an action and 5 mana.\nAfter being thrown, you can spend 1 action to teleport to crystal, as long as you are within 15 tiles of it.\nThe device has 6 health, and loses it's charge after a minute",
+        "level": "9",
+        "upgrade": "You can now teleport as a reaction to having to make a saving throw.\nAddtionally the range of crystal increases to 25 and it's health increases to 15",
+        "upgradeLevel": "18"
+    },
+    {
+        "name": "Distortion Field Generator",
+        "type": "Thrown Device",
+        "effect": "Throw a tiny device that projects a shimmering field in an spherical area.\nWhen you throw the device you can choose the size of the field, up to 4 tile radius.\nReflex saving throws against projectile attacks that enter from outside the field have a bonus equal to your INT.\nThe device has 6 health, and breaks automatically after a minute.",
+        "level": "9",
+        "upgrade": "The area can now be up to 7 tiles wide, and you can adjust the size of the area with a manipulate action.\nThe device has 15 health.",
+        "upgradeLevel": "15"
+    },
+    {
+        "name": "Temporal Cache Device",
+        "type": "Equipment",
+        "effect": "This small device, a belt, clock or similiar device, can store fragments of your time.\nAs an action you can infuse a fragment of time into the clock, which stays there for up to a minute\nAt the start of your turn you can unwind the device, spending the time fragment to become Hastened 1 for the turn.\nThe device can be used three times per day.",
+        "level": "12",
+        "upgrade": "If the device would run out of uses you can now make a DC 20 Arcana check to restore it.\nAdditionally you can spend all three charges to become Hastened 2 for the turn instead.",
+        "upgradeLevel": "18"
     }
 ]
