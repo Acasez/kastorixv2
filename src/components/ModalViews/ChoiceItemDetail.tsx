@@ -169,24 +169,34 @@ export default function ChoiceItemDetail({
                     proficiencyOptions?.[index]?.filter(
                       (option) => !option.disabled,
                     ) ?? [];
-                  const selectedTarget =
-                    selectedProfIncreaseSelections[index];
+                  const selectedTarget = selectedProfIncreaseSelections[index];
                   const isAutomaticallySelected =
                     availableOptions.length === 1 &&
                     availableOptions[0]?.target === selectedTarget;
 
-                  return increase.appliesToAll || isAutomaticallySelected ? (
+                  return increase.appliesToAll ? (
                     <p
                       key={`${selectedItem.name}-prof-increase-${index}`}
                       className="mt-3"
                     >
                       <strong>Proficiency:</strong>{" "}
-                      {increase.appliesToAll
-                        ? increase.minimum
-                          ? `Sets ${getProficiencyIncreaseScope(increase)} to at least ${increase.max}`
-                          : `Increases proficiency in ${getProficiencyIncreaseScope(increase)} (max ${increase.max})`
-                        : `Increases proficiency in ${selectedTarget} (max ${increase.max})`}
+                      {increase.minimum
+                        ? `Sets ${getProficiencyIncreaseScope(increase)} to at least ${increase.max}`
+                        : `Increases proficiency in ${getProficiencyIncreaseScope(increase)} (max ${increase.max})`}
                     </p>
+                  ) : isAutomaticallySelected ? (
+                    <div
+                      key={`${selectedItem.name}-prof-increase-${index}`}
+                      className="mt-3"
+                    >
+                      <span className="font-bold">
+                        Increase {increase.category} proficiency (max{" "}
+                        {increase.max})
+                      </span>
+                      <div className="mt-1 flex items-center justify-between rounded border p-1 px-2">
+                        <span className="font-semibold">{selectedTarget}</span>
+                      </div>
+                    </div>
                   ) : (
                     <label
                       key={`${selectedItem.name}-prof-increase-${index}`}
@@ -202,22 +212,28 @@ export default function ChoiceItemDetail({
                         onChange={(event) =>
                           setProfIncreaseTarget(index, event.target.value)
                         }
-                        className="w-full rounded border border-gray-400 bg-white p-2"
+                        className={`w-full rounded border border-gray-400 bg-white p-2 ${
+                          selectedProfIncreaseSelections[index]
+                            ? "font-semibold"
+                            : ""
+                        }`}
                       >
-                        <option value="">Choose an option</option>
-                        {proficiencyOptions?.[index]?.map((option) => (
-                          <option
-                            key={option.target}
-                            value={option.target}
-                            disabled={option.disabled}
-                            title={option.reason}
-                          >
-                            {option.target}
-                            {option.disabled && option.reason
-                              ? ` (${option.reason})`
-                              : ""}
-                          </option>
-                        ))}
+                        <span className="font-medium">
+                          <option value="">Choose an option</option>
+                          {proficiencyOptions?.[index]?.map((option) => (
+                            <option
+                              key={option.target}
+                              value={option.target}
+                              disabled={option.disabled}
+                              title={option.reason}
+                            >
+                              {option.target}
+                              {option.disabled && option.reason
+                                ? ` (${option.reason})`
+                                : ""}
+                            </option>
+                          ))}
+                        </span>
                       </select>
                     </label>
                   );
