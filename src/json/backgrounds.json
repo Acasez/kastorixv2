@@ -2,71 +2,85 @@
     {
         "name": "Acolyte",
         "description": "You've served in a temple or church.\nYou're trained in Religion Lore or a lore about a faith of your choice.\nYou are also trained in Crafting, Society or Insight.\nYou gain the Skilled feat.\nYou start with 7 gold pieces and a holy symbol.",
-        "generalFeat": "Skilled"
+        "generalFeat": "Skilled",
+        "profIncrease": "Crafting/Society/Insight - Trained, Religion Lore - Trained"
     },
     {
         "name": "Airship Pilot",
         "description": "You've trained to pilot airships and navigate the skies.\nYou're trained in Airship Lore and Crafting, Arcana or Survival.\nYou gain the Expert Pilot feat.\nYou start with 5 gold pieces and an airship piloting license.",
-        "generalFeat": "Expert Pilot"
+        "generalFeat": "Expert Pilot",
+        "profIncrease": "Crafting/Arcana/Survival- Trained, Airship Lore - Trained"
     },
     {
         "name": "Artisan",
-        "description": "You have trained in a craft or trade.\nYou are trained in Crafting.\nYou are also trained in Sleight of Hand, Society or Persuasion.\nYou gain the Skilled feat.\nYou start with a set of artisan's tools and 10 gold pieces.",
-        "generalFeat": "Skilled"
+        "description": "You have trained in a craft or trade.\nYou are trained in Crafting.\nYou are also trained in Sleight of Hand, Society or Diplomacy.\nYou gain the Skilled feat.\nYou start with a set of artisan's tools and 10 gold pieces.",
+        "generalFeat": "Skilled",
+        "profIncrease": "Sleight of Hand/Society/Diplomacy- Trained, Crafting - Trained"
     },
     {
         "name": "Criminal",
         "description": "You have stayed on the other side of the law.\nYou are trained in Sleight of Hand or Stealth.\nYou gain the Sneaky feat.\nYou are also trained in Underworld Lore.\nYou start with 8 gold pieces.",
-        "generalFeat": "Sneaky"
+        "generalFeat": "Sneaky",
+        "profIncrease": "Sleight of Hand/Stealth - Trained, Underworld Lore - Trained"
     },
     {
         "name": "Entertainer",
         "description": "You make money performing, making music or dancing.\nYou are trained in Performance.\nYou are also trained in Acrobatics or Athletics, and in one instrument of your choice.\nYou gain the Quick Witted feat.\nYou start with an instrument of your choice and 12 gold pieces.",
-        "generalFeat": "Quick Witted"
+        "generalFeat": "Quick Witted",
+        "profIncrease": "Acrobatics/Athletics - Trained, Performance - Trained"
     },
     {
         "name": "Explorer",
         "description": "You have traveled to many different places and seen many different things.\nYou are trained in Survival or Nature.\nYou also become trained in Geography Lore\nYou gain the Surveyor feat.\nYou start with a set of traveler's clothes, a bedroll and 8 gold pieces.",
-        "generalFeat": "Surveyor"
+        "generalFeat": "Surveyor",
+        "profIncrease": "Nature/Survival- Trained, Geography Lore - Trained"
     },
     {
         "name": "Hunter",
         "description": "You've learned how to hunt using traditional ranged weapons or runeguns.\nYou are trained in the Bows, Crossbows or Runeguns weapon groups.\nYou are also trained in Nature or Survival.\nYou gain the Marksman feat.\nYou start with a ranged weapon you are trained in and 10 gold pieces.",
-        "generalFeat": "Marksman"
+        "generalFeat": "Marksman",
+        "profIncrease": "Nature/Survival - Trained, Biw/Crossbow/Runegun - Trained"
     },
     {
         "name": "Labourer",
         "description": "You have been working hard at tough jobs and can take on physical strain other people might not be able to.\nYou're trained in Athletics.\nYou are also trained in Crafting, Survival or Brawling.\nYou gain the Defensive Training feat.\nYou start with a set of sturdy tools and 5 gold pieces.",
-        "generalFeat": "Defensive Training"
+        "generalFeat": "Defensive Training",
+        "profIncrease": "Crafting/Brawling/Survival - Trained, Athletics - Trained"
     },
     {
         "name": "Medic",
         "description": "You are practiced in the art of healing and curing.\nYou are trained in Medicine.\nYou are also trained in Athletics, Crafting, Insight or Sleight of Hand.\nYou gain the Battlefield Medic feat.\nYou start with 5 gold pieces and a medicine kit.",
-        "generalFeat": "Battlefield Medic"
+        "generalFeat": "Battlefield Medic",
+        "profIncrease": "Crafting/Athletics/Insight/Sleight of Hand - Trained, Medicine - Trained"
     },
     {
         "name": "Noble",
         "description": "You come from a wealthy or influential family.\nYou are trained in two of Society, Insight and Diplomacy.\nYou gain the Skilled feat.\nYou start with 15 gold pieces and have a seal from your house.",
-        "generalFeat": "Skilled"
+        "generalFeat": "Skilled",
+        "profIncrease": "Society/Insight/Diplomacy - Trained, Society/Insight/Diplomacy - Trained"
     },
     {
         "name": "Scholar",
-        "description": "You have spent years studying a specific field of knowledge.\nYou are trained in Academia Lore.\nYou are also trained in Arcana, Crafting or Nature.\nYou gain the Dedicated Student feat.\nYou start with a book on your field of study and 5 gold pieces.",
-        "generalFeat": "Dedicated Student"
+        "description": "You have spent years studying a specific field of knowledge.\nYou are trained in Academia Lore.\nYou are also trained in Arcana, Crafting, Nature or Society\nYou gain the Dedicated Student feat.\nYou start with a book on your field of study and 5 gold pieces.",
+        "generalFeat": "Dedicated Student",
+        "profIncrease": "Crafting/Arcana/Nature/Society - Trained, Academia Lore - Trained"
     },
     {
         "name": "Soldier",
         "description": "You have trained and fought in an army or militia.\nYou are trained in two of Athletics, Brawling and Strategy.\nYou gain the Army Training feat.\nYou start with a set of light armor and a martial weapon of your choice (worth at most 10 gold pieces).",
-        "generalFeat": "Army Training"
+        "generalFeat": "Army Training",
+        "profIncrease": "Athletics/Brawling/Strategy- Trained, Athletics/Brawling/Strategy- Trained"
     },
     {
         "name": "Smith",
         "description": "You have forged weapons and more next to the fire.\nYou are trained in Crafting and Athletics.\nYou gain the Weaponsmith feat.\nYou start with 10 gold pieces and a smith's hammer.",
-        "generalFeat": "Weaponsmith"
+        "generalFeat": "Weaponsmith",
+        "profIncrease": "Crafting - Trained, Athletics - Trained"
     },
     {
         "name": "Spy",
         "description": "You have worked in the shadows, gathering information and secrets.\nYou are trained in Stealth or Deception.\nYou learn an additional language of your choice.\nYou gain the Sneaky feat.\nYou start with a disguise kit, a forged identity and 10 gold pieces.",
-        "generalFeat": "Sneaky"
+        "generalFeat": "Sneaky",
+        "profIncrease": "Stealth/Deception - Trained"
     }
 ]

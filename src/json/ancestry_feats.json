@@ -2,6 +2,7 @@
     {
         "name": "Clawfighter",
         "description": "You have trained in fighting with your claws. \nYou gain Martial Arts Training Feat",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Aruna, Dragonkin, Naga, Yirte",
@@ -14,6 +15,7 @@
     {
         "name": "Coil Up",
         "description": "You learned to coil your body up, to later move in bursts of speed.\nYou have the Coil Up action",
+        "profIncrease": "",
         "unlockedActions": "Coil Up",
         "type": "Biological",
         "species": "Naga",
@@ -26,6 +28,7 @@
     {
         "name": "Combat Regeneration",
         "description": "You've learned how to use your regenerative abilities in combat.\nYou learn the Combat Regeneration action.",
+        "profIncrease": "",
         "unlockedActions": "Combat Regeneration",
         "type": "Biological",
         "species": "Troll",
@@ -38,6 +41,7 @@
     {
         "name": "Drums of War",
         "description": "Music is important to the Brannur and you've learned the tools of your people. \nYour proficiency level in Performance increases (max Expert). \nYou have the Drums of War action, which you can use once per day",
+        "profIncrease": "Performance - Expert",
         "unlockedActions": "Drums of War",
         "type": "Cultural",
         "species": "Brannur",
@@ -50,6 +54,7 @@
     {
         "name": "Elven Blood",
         "description": "The elves might be gone but you still have a drop of their blood in your ancestry.\nYou have resistance 5 to cold damage.\nYou have advantage on saves against the Illusion trait",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Brannur, Gnome, Human",
@@ -62,6 +67,7 @@
     {
         "name": "Forest Stalker",
         "description": "You've trained to fight and hunt in the forests and jungles of your homeland.\nYour proficiency level in Stealth increases (max Expert).\nYour proficiency level with the Bows weapon group increases (max Trained).",
+        "profIncrease": "Stealth - Expert, Bow - Expert",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Yirte",
@@ -74,6 +80,7 @@
     {
         "name": "Formation Fighting",
         "description": "You have fought shoulder to shoulder with your allies.\nYou have a +1 bonus to melee strikes and spell attacks when adjacent to at least two allies.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Brannur, Dragonkin, Human",
@@ -86,6 +93,7 @@
     {
         "name": "Fruits of Civilization",
         "description": "The Draconium is the center of civilization and your pride comes from its glory.\nWhen you use Proud Bearing, you add an additional +1 bonus if you are Expert in the check, increasing to +2 for Master and +3 for Legendary.\nYou can use Proud Bearing one more time per hour.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Dragonkin",
@@ -98,6 +106,7 @@
     {
         "name": "Jungle Swimmer",
         "description": "You've grown up swimming in the many rivers and lakes of your homeland.\nYou have 4 tiles Swim Speed.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Naga, Yirte",
@@ -110,6 +119,7 @@
     {
         "name": "Lesser Dragonbreath",
         "description": "You've learned to use your attunement to imitate the breath of your draconic ancestor. \nYou gain the Dragonbreath action, breathing out a cone of magic connected to your attunement",
+        "profIncrease": "",
         "unlockedActions": "Dragonbreath",
         "type": "Biological",
         "species": "Dragonkin",
@@ -122,6 +132,7 @@
     {
         "name": "Lesser Pseudo-Attunement",
         "description": "While not a true attunement, you have absorbed some elemental energies from your environment, giving you something similar.\nGain the Basic Elemental Magic feat.\nYou have small visible connections to your elements.\nThis might be patches of stone for an Earth Pseudo-Attunement, or hair that flows like water for a Water one.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Gnome",
@@ -134,6 +145,7 @@
     {
         "name": "Marsh Walker",
         "description": "You've learned to navigate the wet and dangerous grounds of your homeland.\nYou ignore difficult terrain caused by wetlands, swamps, jungles and similar environments.\nYou have a +3 bonus to Survival and Nature checks regarding those environments.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Naga",
@@ -146,6 +158,7 @@
     {
         "name": "Powerful Tail",
         "description": "You can use your powerful tail to block incoming attacks and whack foes.\nYour tail is a natural weapon that deals 1d4 bludgeoning damage.\nYour tail has the Block 1, Trip and Shove traits.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Dragonkin, Naga",
@@ -158,6 +171,7 @@
     {
         "name": "Powerful Wingflap",
         "description": "Aruna wings don't generally provide enough lift to fly, but with enough strength and the right technique you can temporarily take off.\nYou have the Take Off action. You can use it a number of times equal to your PHY each day.",
+        "profIncrease": "",
         "unlockedActions": "Take Off",
         "type": "Biological",
         "species": "Aruna",
@@ -170,6 +184,7 @@
     {
         "name": "Resilience",
         "description": "You won't go down when most would fall.\nOnce per day when you would be reduced to zero health, stay at 1 health instead.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Brannur",
@@ -182,6 +197,7 @@
     {
         "name": "Sensitive Nose",
         "description": "While all yirte have a greater sense of smell than most, you have trained your nose beyond that. \nYou have an imprecise sense of smell, which you can use to try to find creatures or objects. \nYour proficiency level in Perception increases (max Expert).",
+        "profIncrease": "Perception - Expert",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Yirte",
@@ -194,6 +210,7 @@
     {
         "name": "Smell Magic",
         "description": "Using your split tongue and nagas have a connection to magic, you can smell magic.\nYou have the Smell Magic action.\nYour proficiency level in Perception increases (max Expert).",
+        "profIncrease": "Perception - Expert",
         "unlockedActions": "Smell Magic",
         "type": "Biological",
         "species": "Naga",
@@ -206,6 +223,7 @@
     {
         "name": "Sha'des'ka Practioner",
         "description": "You trained in the ancient Naga art of Sha'des'ka, or its modern form Arcane Dueling. \nYou gain the Duelist Feat",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Naga",
@@ -217,7 +235,8 @@
     },
     {
         "name": "Subterranean Expertise",
-        "description": "You've learned all you can about the depths you call home and can navigate them with ease.\nYour proficiency level with Depths Below Lore increases (max Expert).\nYou ignore difficult terrain from natural rocks and earthen formations.",
+        "description": "You've learned all you can about the depths you call home and can navigate them with ease.\nYour proficiency level in Caverns Below Lore increases (max Expert).\nYou ignore difficult terrain from natural rocks and earthen formations.",
+        "profIncrease": "Caverns Below Lore - Expert",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Vesper",
@@ -230,6 +249,7 @@
     {
         "name": "Unorthodox Wielder",
         "description": "You've always been fascinated with unique, advanced weapons. \nLearn the Advanced Weapon Fighter General Feat.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Human",
@@ -242,6 +262,7 @@
     {
         "name": "Updraft Glider",
         "description": "Your used to gliding around on the cliffs and updrafts of hot volcanic air.\nYou ignore difficult terrain from harsh winds and airborne obstacles.\nSmoke does not cause medium and larger creatures to become obscured to you.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Aruna",
@@ -254,6 +275,7 @@
     {
         "name": "Waters of the Isles",
         "description": "You've grown up swimming around the waters of Te'ohuvi and learned of creatures there.\nYou have 3 tiles Swim Speed.\nYou have a +2 bonus on Nature and Survival checks connected to aquatic creatures.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Troll",
@@ -266,6 +288,7 @@
     {
         "name": "Pseudo-Attunement",
         "description": "Your elemental connection has grown\nGain the Adept Elemental Magic feat.\nThe elemental connection you have has increased.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Gnome",
@@ -277,7 +300,8 @@
     },
     {
         "name": "Limited Flight",
-        "description": "You've trained your wings further allowing you to fly freely, even if it does exhaust you.\nAfter you use the Take Off action you can choose to have a fly speed equal to your Glide speed for a minute. If you do you take one level of Exhaustion.\nDouble the amount of times you can use Take Off each day.",
+        "description": "You've trained your wings further allowing you to fly freely for a moment, even if it does exhaust you.\nAfter you use the Take Off action you can choose to have a fly speed equal to your Glide speed for a minute. If you do you take one level of Exhaustion.\nDouble the amount of times you can use Take Off each day.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Aruna",
@@ -290,6 +314,7 @@
     {
         "name": "Inspiring Presence",
         "description": "Your pride inspires your companions.\nAfter you use Proud Bearing, up to 5 nearby allies gain a +1 bonus on their next roll. This bonus increases to +2 if you succeed on the roll, or +3 if you critically succeed.\nYou can use Proud Bearing one more time per hour.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Dragonkin",
@@ -302,6 +327,7 @@
     {
         "name": "Lightning Strike",
         "description": "You take advantage of the speed from Coil Up to hit foes that aren't expecting it.\nAfter you use the free Step or Stride from Coil Up, your next Strike that turn gains a +2 attack bonus.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Naga",
@@ -314,6 +340,7 @@
     {
         "name": "Spellward",
         "description": "You've learned some of the old techniques used by the Spear's Legacy mercenary company to fight battlemages.\nYou have a +1 bonus to all saves against spells.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Cultural",
         "species": "Brannur",
@@ -326,6 +353,7 @@
     {
         "name": "Strong Blood",
         "description": "Your regeneration is more powerful than most trolls.\nYou can use your Regeneration trait once more per long rest.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Troll",
@@ -338,6 +366,7 @@
     {
         "name": "Tougher Hide",
         "description": "Hardened by battle, your hide is tougher than even most trolls.\nYour resistance to physical damage increases by 2.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Troll",
@@ -350,6 +379,7 @@
     {
         "name": "Winged Dragonkin",
         "description": "You've been chosen to undergo the Ritual of Wings.\nThis ritual is generally only granted to high-ranking Dragonkin of the Draconium.\nYour new draconic wings grant you 5 tiles flying speed.",
+        "profIncrease": "",
         "unlockedActions": "",
         "type": "Biological",
         "species": "Dragonkin",

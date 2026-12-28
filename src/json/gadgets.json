@@ -158,5 +158,13 @@
         "level": "12",
         "upgrade": "If the device would run out of uses you can now make a DC 20 Arcana check to restore it.\nAdditionally you can spend all three charges to become Hastened 2 for the turn instead.",
         "upgradeLevel": "18"
+    },
+    {
+        "name": "Scanning Staff",
+        "type": "Equipment",
+        "effect": "A staff that when held in one hand can be slammed into the ground as an action.\nWhen used it scans the area in a 10 tile sphere around it on top of the staff, display it as a perfect map.\nThe map displays the terrain as if it has tremorsense, revealing creatures or objects behind walls, but not flying or hovering creatures.\nThe staff can be used once per day.",
+        "level": "6",
+        "upgrade": "The area of the staff is now 15 tiles.\nYou can use twice per day.",
+        "upgradeLevel": "12"
     }
 ]
