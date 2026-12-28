@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ChoiceItemDetail from "./ChoiceItemDetail";
 import SearchField from "../SearchField";
 import DropDownMenu from "../DropDownMenu";
@@ -295,10 +295,11 @@ export default function ChoiceModal({
     selectedItem?.profIncrease?.map((increase, index) =>
       increase.targets.includes("Aspect") && selectedItem.choiceOptions?.length
         ? selectedChoiceName || storedProfIncreaseSelections[index] || ""
-        : storedProfIncreaseSelections[index] ?? "",
+        : (storedProfIncreaseSelections[index] ?? ""),
     ) ?? storedProfIncreaseSelections;
   const proficiencyOptions =
-    character && selectedItem?.profIncrease?.map((increase, index) => {
+    character &&
+    selectedItem?.profIncrease?.map((increase, index) => {
       if (
         increase.appliesToAll ||
         (increase.targets.includes("Aspect") &&
@@ -331,103 +332,90 @@ export default function ChoiceModal({
         ),
       );
 
-      return getProficiencyIncreaseTargets(
-        increase,
-        loreSkills,
-        character,
-      ).map((target) => {
-        const affectedTargets = getAffectedProficiencyTargets(
-          increase,
-          target,
-        );
-        const affectedTiers = affectedTargets.map((affectedTarget) =>
-          getEffectiveProficiencyTier(
-            character,
-            increase.category,
-            affectedTarget,
-            selectionKey,
-            pendingIncreases,
-          ),
-        );
-        const tier = affectedTiers[0] ?? "Trained";
-        const atMaximum =
-          affectedTiers.length === 0 ||
-          affectedTiers.every(
-            (affectedTier) =>
-              getProficiencyTierIndex(affectedTier) >=
-              getProficiencyTierIndex(increase.max),
+      return getProficiencyIncreaseTargets(increase, loreSkills, character).map(
+        (target) => {
+          const affectedTargets = getAffectedProficiencyTargets(
+            increase,
+            target,
           );
-        const duplicate = selectedByOtherSlot.has(target);
+          const affectedTiers = affectedTargets.map((affectedTarget) =>
+            getEffectiveProficiencyTier(
+              character,
+              increase.category,
+              affectedTarget,
+              selectionKey,
+              pendingIncreases,
+            ),
+          );
+          const tier = affectedTiers[0] ?? "Trained";
+          const atMaximum =
+            affectedTiers.length === 0 ||
+            affectedTiers.every(
+              (affectedTier) =>
+                getProficiencyTierIndex(affectedTier) >=
+                getProficiencyTierIndex(increase.max),
+            );
+          const duplicate = selectedByOtherSlot.has(target);
 
-        return {
-          target,
-          disabled: duplicate || (target !== selectedTarget && atMaximum),
-          reason: duplicate
-            ? "Already selected for this feat"
-            : atMaximum
-              ? increase.targets.includes("Aspect")
-                ? `All spells of this aspect are already ${increase.max} or higher`
-                : `Already ${tier}; maximum is ${increase.max}`
-              : undefined,
-        };
-      });
-    });
-
-  const setProfIncreaseTarget = (index: number, target: string) => {
-    setProfIncreaseSelections((current) => {
-      const updated = [...(current[selectedName] ?? [])];
-      updated[index] = target;
-      return { ...current, [selectedName]: updated };
-    });
-  };
-  useEffect(() => {
-    if (!selectedItem?.profIncrease?.length || !proficiencyOptions) return;
-
-    const index = selectedItem.profIncrease.findIndex(
-      (increase, slotIndex) => {
-        if (increase.appliesToAll) return false;
-        const availableOptions =
-          proficiencyOptions[slotIndex]?.filter(
-            (option) => !option.disabled,
-          ) ?? [];
-        return (
-          availableOptions.length === 1 &&
-          !availableOptions.some(
-            (option) =>
-              option.target === selectedProfIncreaseSelections[slotIndex],
-          )
-        );
-      },
-    );
-
-    if (index >= 0) {
-      const onlyOption = proficiencyOptions[index]?.find(
-        (option) => !option.disabled,
+          return {
+            target,
+            disabled: duplicate || (target !== selectedTarget && atMaximum),
+            reason: duplicate
+              ? "Already selected for this feat"
+              : atMaximum
+                ? increase.targets.includes("Aspect")
+                  ? `All spells of this aspect are already ${increase.max} or higher`
+                  : `Already ${tier}; maximum is ${increase.max}`
+                : undefined,
+          };
+        },
       );
-      if (onlyOption) setProfIncreaseTarget(index, onlyOption.target);
-    }
-  }, [
-    proficiencyOptions,
-    setProfIncreaseTarget,
-    selectedItem,
-    selectedProfIncreaseSelections,
-    selectedName,
-  ]);
+    });
+
+  const resolvedProfIncreaseSelections =
+    selectedItem?.profIncrease?.map((increase, index) => {
+      if (increase.appliesToAll) return "*";
+
+      const selectedTarget = selectedProfIncreaseSelections[index];
+      const availableOptions =
+        proficiencyOptions?.[index]?.filter((option) => !option.disabled) ?? [];
+      if (
+        selectedTarget &&
+        availableOptions.some((option) => option.target === selectedTarget)
+      ) {
+        return selectedTarget;
+      }
+      return availableOptions.length === 1
+        ? availableOptions[0].target
+        : (selectedTarget ?? "");
+    }) ?? selectedProfIncreaseSelections;
+
+  const setProfIncreaseTarget = useCallback(
+    (index: number, target: string) => {
+      setProfIncreaseSelections((current) => {
+        const updated = [...(current[selectedName] ?? [])];
+        updated[index] = target;
+        return { ...current, [selectedName]: updated };
+      });
+    },
+    [selectedName],
+  );
   const selectableIncreaseIndices =
     selectedItem?.profIncrease?.flatMap((increase, index) =>
       increase.appliesToAll ||
-      (increase.targets.includes("Aspect") && selectedItem.choiceOptions?.length)
+      (increase.targets.includes("Aspect") &&
+        selectedItem.choiceOptions?.length)
         ? []
         : [index],
     ) ?? [];
   const hasValidProfIncreaseSelections = selectableIncreaseIndices.every(
     (index) => {
-      const target = selectedProfIncreaseSelections[index];
+      const target = resolvedProfIncreaseSelections[index];
       return Boolean(
         target &&
-          proficiencyOptions?.[index]?.some(
-            (option) => option.target === target && !option.disabled,
-          ),
+        proficiencyOptions?.[index]?.some(
+          (option) => option.target === target && !option.disabled,
+        ),
       );
     },
   );
@@ -478,7 +466,7 @@ export default function ChoiceModal({
           selectedChoiceName={selectedChoiceName}
           setSelectedChoiceName={setSelectedChoiceName}
           selectedChoice={selectedChoice}
-          selectedProfIncreaseSelections={selectedProfIncreaseSelections}
+          selectedProfIncreaseSelections={resolvedProfIncreaseSelections}
           proficiencyOptions={proficiencyOptions}
           setProfIncreaseTarget={setProfIncreaseTarget}
           isDisabled={isDisabled}

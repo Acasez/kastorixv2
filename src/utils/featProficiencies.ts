@@ -38,6 +38,7 @@ function getSpellProfileGroupTarget(
   increase: (typeof proficiencyFeats)[number]["profIncrease"][number],
   selectedTarget: string,
 ): string | undefined {
+  if (increase.category !== "Spells") return undefined;
   if (increase.targets.includes("Aspect")) {
     return selectedTarget === APPLY_TO_ALL_SELECTION
       ? undefined
@@ -63,25 +64,59 @@ function getDefaultTier(
   return category === "Spells" ? "Trained" : "Untrained";
 }
 
+function getSelectedProficiencyIncreaseTarget(
+  character: Character,
+  selectionKey: string,
+  increase: (typeof proficiencyFeats)[number]["profIncrease"][number],
+  index: number,
+  loreSkills: string[],
+): string | undefined {
+  const selectedTarget =
+    character.selections[`${selectionKey}:profIncrease:${index}`] ??
+    (increase.targets.includes("Aspect")
+      ? character.selections[`${selectionKey}:choice`]
+      : undefined);
+  if (selectedTarget) return selectedTarget;
+
+  const targets = getProficiencyIncreaseTargets(increase, loreSkills, character);
+  return increase.targets.length === 1 &&
+    targets.length === 1 &&
+    targets[0] === increase.targets[0]
+    ? targets[0]
+    : undefined;
+}
+
 export function getFeatGrantedLoreSkills(character: Character): string[] {
   const loreSkills = new Set<string>();
 
-  Object.entries(character.selections).forEach(([key, target]) => {
-    const match = /^(.*):profIncrease:(\d+)$/.exec(key);
-    if (!match || !/\sLore$/i.test(target)) return;
-
-    const feat = proficiencyFeats.find(
-      ({ name }) => character.selections[match[1]] === name,
-    );
-    const increase = feat?.profIncrease[Number(match[2])];
+  Object.entries(character.selections).forEach(([selectionKey, featName]) => {
     if (
-      increase?.category === "Skills" &&
-      (increase.targets.includes(target) ||
-        increase.targets.includes("Lore") ||
-        increase.targets.includes("AnySkill"))
+      selectionKey.includes(":profIncrease:") ||
+      selectionKey.endsWith(":choice")
     ) {
-      loreSkills.add(target);
+      return;
     }
+
+    const feat = proficiencyFeats.find(({ name }) => name === featName);
+    feat?.profIncrease.forEach((increase, index) => {
+      const target = getSelectedProficiencyIncreaseTarget(
+        character,
+        selectionKey,
+        increase,
+        index,
+        character.loreSkills ?? [],
+      );
+      if (
+        target &&
+        /\sLore$/i.test(target) &&
+        increase.category === "Skills" &&
+        (increase.targets.includes(target) ||
+          increase.targets.includes("Lore") ||
+          increase.targets.includes("AnySkill"))
+      ) {
+        loreSkills.add(target);
+      }
+    });
   });
 
   return [...loreSkills];
@@ -143,11 +178,13 @@ export function getEffectiveProficiencies(
     if (!feat) return;
 
     feat.profIncrease.forEach((increase, index) => {
-      const selectedTarget =
-        character.selections[`${selectionKey}:profIncrease:${index}`] ??
-        (increase.targets.includes("Aspect")
-          ? character.selections[`${selectionKey}:choice`]
-          : undefined);
+      const selectedTarget = getSelectedProficiencyIncreaseTarget(
+        character,
+        selectionKey,
+        increase,
+        index,
+        loreSkills,
+      );
       if (!selectedTarget) return;
 
       const targets = getProficiencyIncreaseTargets(
