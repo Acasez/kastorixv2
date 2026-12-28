@@ -5,6 +5,8 @@ import type { ProficiencyCategories } from "../types/Proficiency";
 import generalFeats from "../data/generalFeats";
 import arcaneFeats from "../data/arcaneFeats";
 import advantages from "../data/advantages";
+import ancestryFeats from "../data/ancestryFeats";
+import backgrounds from "../data/backgrounds";
 import spells from "../data/spells";
 import {
   getAffectedProficiencyTargets,
@@ -32,7 +34,13 @@ const PROPERTIES_BY_CATEGORY = {
 } as const;
 
 const APPLY_TO_ALL_SELECTION = "*";
-const proficiencyFeats = [...generalFeats, ...arcaneFeats, ...advantages];
+const proficiencyFeats = [
+  ...generalFeats,
+  ...arcaneFeats,
+  ...advantages,
+  ...ancestryFeats,
+  ...backgrounds,
+];
 
 function getSpellProfileGroupTarget(
   increase: (typeof proficiencyFeats)[number]["profIncrease"][number],

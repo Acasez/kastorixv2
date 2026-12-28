@@ -39,7 +39,7 @@
         "name": "Hunter",
         "description": "You've learned how to hunt using traditional ranged weapons or runeguns.\nYou are trained in the Bows, Crossbows or Runeguns weapon groups.\nYou are also trained in Nature or Survival.\nYou gain the Marksman feat.\nYou start with a ranged weapon you are trained in and 10 gold pieces.",
         "generalFeat": "Marksman",
-        "profIncrease": "Nature/Survival - Trained, Biw/Crossbow/Runegun - Trained"
+        "profIncrease": "Nature/Survival - Trained, Bow/Crossbow/Runegun - Trained"
     },
     {
         "name": "Labourer",

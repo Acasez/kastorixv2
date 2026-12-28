@@ -214,7 +214,14 @@ export function createPropertyHandler<T extends keyof Character>(
 
     getBlockedChoices: () => [],
 
-    onConfirm: (character, updateCharacter, request, chosenItem) => {
+    onConfirm: (
+      character,
+      updateCharacter,
+      request,
+      chosenItem,
+      _choice,
+      profIncreaseChoices,
+    ) => {
       if (request.type !== type) return;
 
       const updates: Partial<Character> = {
@@ -230,9 +237,29 @@ export function createPropertyHandler<T extends keyof Character>(
       }
 
       if (type === "background" && "selectionKey" in request) {
+        const selectionKey = request.selectionKey;
+        const selections = Object.fromEntries(
+          Object.entries(character.selections).filter(
+            ([key]) =>
+              key !== selectionKey &&
+              key !== `${selectionKey}:choice` &&
+              !key.startsWith(`${selectionKey}:profIncrease:`),
+          ),
+        );
+        const selectedProfIncreases = Object.fromEntries(
+          (chosenItem.profIncrease ?? []).flatMap((increase, index) => {
+            const target = increase.appliesToAll
+              ? "*"
+              : profIncreaseChoices?.[index];
+            return target
+              ? [[`${selectionKey}:profIncrease:${index}`, target]]
+              : [];
+          }),
+        );
         updates.selections = {
-          ...character.selections,
-          [request.selectionKey]: chosenItem.name,
+          ...selections,
+          [selectionKey]: chosenItem.name,
+          ...selectedProfIncreases,
         };
       }
 

@@ -11,6 +11,7 @@ export type Background = {
   name: string;
   description: string;
   generalFeat: GeneralFeat | null;
+  profIncrease: ProficiencyIncrease[];
 };
 
 export type GeneralFeat = {
@@ -82,6 +83,7 @@ export type AncestryFeat = {
   unlockedFeats: Unlock[];
   speeds: Speed[];
   resistances: Resistance[];
+  profIncrease: ProficiencyIncrease[];
 };
 
 export type AncestryFeatType = "Cultural" | "Biological";
