@@ -46,6 +46,7 @@ export type PendingIncrease = {
 function getCategory(
   targets: string[],
   featName: string,
+  source: string,
 ): ProficiencyCategories {
   if (
     targets.every((target) => target === ANY_SAVE || SAVES.includes(target))
@@ -85,7 +86,7 @@ function getCategory(
   }
 
   throw new Error(
-    `Cannot determine proficiency category for "${featName}" targets: ${targets.join(", ")}`,
+    `Cannot determine proficiency category for "${featName}" while parsing "${source}". Unrecognized target(s): ${targets.join(", ")}`,
   );
 }
 
@@ -105,7 +106,7 @@ export function parseProficiencyIncreases(
       );
       if (!match) {
         throw new Error(
-          `Invalid proficiency increase for "${featName}": "${entry}"`,
+          `Invalid proficiency increase for "${featName}" while parsing "${value}": "${entry}"`,
         );
       }
 
@@ -113,9 +114,14 @@ export function parseProficiencyIncreases(
         .split("/")
         .map((target) => target.trim())
         .filter(Boolean);
+      if (targets.length === 0) {
+        throw new Error(
+          `Invalid proficiency increase for "${featName}" while parsing "${value}": "${entry}" has no target`,
+        );
+      }
 
       return {
-        category: getCategory(targets, featName),
+        category: getCategory(targets, featName, value),
         targets,
         max: match[2] as ProficiencyIncrease["max"],
         appliesToAll: targets.length === 1 && APPLY_TO_ALL_GROUPS.includes(targets[0]),
