@@ -35,7 +35,7 @@ export function LoreInfobox({ population, document }: LoreInfoboxProps) {
     : [];
 
   return (
-    <aside className="my-4 w-full border border-gray-400 bg-slate-50 text-left text-lg text-gray-700 shadow-sm md:float-right md:ml-6 md:w-100">
+    <aside className="my-4 w-full border border-gray-400 bg-slate-50 text-left text-lg text-gray-700 shadow-sm md:float-right md:ml-6 md:w-110">
       <h2 className="border-b border-gray-400 bg-slate-200 px-4 py-5 text-center text-2xl font-semibold">
         {document.title}
       </h2>
