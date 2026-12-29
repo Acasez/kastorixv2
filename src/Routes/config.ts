@@ -43,6 +43,58 @@ export function flattenRoutes(nodes: RouteNode[]): RoutableRoute[] {
   });
 }
 
+const lorePage = lazy(() => import("../pages/Lore"));
+const loreMarkdownFiles = import.meta.glob("../markdown/Lore/**/*.md", {
+  query: "?raw",
+  import: "default",
+});
+
+function loreRouteSegment(segment: string): string {
+  return encodeURIComponent(segment.toLowerCase().replace(/\s+/g, "-"));
+}
+
+function createLoreNavigation(): RouteNode[] {
+  const categories: RouteNode[] = [];
+
+  for (const filePath of Object.keys(loreMarkdownFiles)) {
+    const relativePath = filePath
+      .replace("../markdown/Lore/", "")
+      .replace(/\.md$/i, "");
+    const segments = relativePath.split("/");
+    const directorySegments = segments.slice(0, -1);
+    let currentNodes = categories;
+    const routeSegments: string[] = [];
+
+    for (const segment of directorySegments) {
+      routeSegments.push(segment);
+      let category = currentNodes.find(
+        (node) => node.header === segment && node.children,
+      );
+
+      if (!category) {
+        category = {
+          path: `/kastorixv2/lore/${routeSegments.map(loreRouteSegment).join("/")}`,
+          component: lorePage,
+          header: segment,
+          children: [],
+        };
+        currentNodes.push(category);
+      }
+
+      currentNodes = category.children ?? [];
+    }
+
+    const title = segments[segments.length - 1];
+    currentNodes.push({
+      path: `/kastorixv2/lore/${segments.map(loreRouteSegment).join("/")}`,
+      component: lorePage,
+      header: title,
+    });
+  }
+
+  return categories;
+}
+
 export const routes: RouteNode[] = [
   {
     path: "/kastorixv2/",
@@ -79,6 +131,18 @@ export const routes: RouteNode[] = [
     component: lazy(() => import("../pages/Builds")),
     header: "Builds",
     createHeader: true,
+  },
+  {
+    path: "/kastorixv2/lore",
+    component: lorePage,
+    header: "Lore",
+    createHeader: true,
+    children: createLoreNavigation(),
+  },
+  {
+    path: "/kastorixv2/lore/*",
+    component: lorePage,
+    createHeader: false,
   },
 ];
 
