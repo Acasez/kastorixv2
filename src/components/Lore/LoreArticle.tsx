@@ -1,8 +1,5 @@
 import { NavLink } from "react-router-dom";
-import {
-  getLorePopulation,
-  normalizeLorePath,
-} from "../../data/lore";
+import { getLorePopulation, normalizeLorePath } from "../../data/lore";
 import type { LoreDocument } from "../../types/Lore";
 import { LoreInfobox } from "./LoreInfobox";
 import { LoreMarkdown } from "./LoreMarkdown";
@@ -13,7 +10,7 @@ function splitExampleSpellsSection(
 ): { before: string; after: string } | undefined {
   const lines = content.split(/\r?\n/);
   const start = lines.findIndex((line) =>
-    /^### .+ Spells Examples by Rank\s*$/.test(line.trim()),
+    /^### .+ Spells\s*$/.test(line.trim()),
   );
   if (start < 0) return undefined;
 

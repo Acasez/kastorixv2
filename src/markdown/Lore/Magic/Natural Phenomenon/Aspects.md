@@ -11,18 +11,17 @@ There are 10 known aspects of magic, discovered and mapped out by scholars and m
 There is also a large number of lesser aspects that cannot be attuned to, but may be incorporated into spells and artifice. 
 #### Fundamental Aspects
 - **[[Arcane - Aspect|Arcane]]** - Opposite: Void. Cannot be Attuned to.
-- Void - Opposite Arcane. Cannot be Attuned to.
+- [[Void - Aspect|Void]] - Opposite Arcane. Cannot be Attuned to.
 #### Primal Aspects
-- **[[Arcane - Aspect|Arcane]]** - No known opposite. Cannot be Attuned to.
-- **[[Fire - Aspect|Fire]]** --- Opposite: Water
-- **[[Water - Aspect|Water]]** --- Opposite: Fire
-- **[[Earth - Aspect|Earth]]** --- Opposite: Air
 - **[[Air - Aspect|Air]]** --- Opposite: Earth
+- **[[Fire - Aspect|Fire]]** --- Opposite: Water
+- **[[Earth - Aspect|Earth]]** --- Opposite: Air
+- **[[Water - Aspect|Water]]** --- Opposite: Fire
 #### Secondary Aspects
-- **[[Metal - Aspect|Metal]]** --- Opposite: Lightning
-- **[[Lightning - Aspect|Lightning]]** --- Opposite: Metal
 - **[[Darkness - Aspect|Darkness]]** --- Opposite: Light
 - **[[Light - Aspect|Light]]** --- Opposite: Darkness
+- **[[Lightning - Aspect|Lightning]]** --- Opposite: Metal
+- **[[Metal - Aspect|Metal]]** --- Opposite: Lightning
 #### Lesser Aspects
 - **Ice** --- Opposite: Magma 
 - **Magma** --- Opposite: Ice
@@ -30,7 +29,8 @@ There is also a large number of lesser aspects that cannot be attuned to, but ma
 - **Wood** --- Opposite: Bone
 - **Crystal** --- Opposite: Acid
 - **Acid** --- Opposite: Crystal
-- **Gravity** --- Opposite Unknown
+- **Gravity** --- Opposite Density
+- **Density** --- Opposite Gravity
 ### Applications and Implications
 #### Wizards
 Wizards often study aspects to refine their spellcasting. Understanding the nature of each aspect allows them to craft spells with greater precision and effectiveness. Many spells combine different aspects like using Fire and Water to create steam or Metal and Light to make metallic surfaces glow. Advanced spells might use three or more aspects.

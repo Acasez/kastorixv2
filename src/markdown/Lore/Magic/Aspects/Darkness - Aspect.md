@@ -6,24 +6,8 @@ aliases:
   - Darkness
 ---
 ### Overview
-Shadow is one of the secondary [[Aspects|aspects]] of magic and the opposite of [[Light - Aspect|light]]. Shadow spells are rare, with few common uses. 
-### Shadow Spells Examples by Rank
-#### Apprentice
-##### Darken 
-
-#### Adept
-##### Darkness
- 
-#### Magus
-##### Creeping Shadows
-
-##### Shadowstrike
-
-#### High Magus
-##### Move with the Shade
-
-#### Archmage
-##### Eclipse
+Darkness is one of the secondary [[Aspects|aspects]] of magic and the opposite of [[Light - Aspect|light]]. Shadow spells are rare, with few common uses. 
+### Darkness Spells 
 
 ### Shadow Connected Creatures
 - **Shades**: [[Shades]] are iconic shadow creatures that look like non-descript humanoid shadows. They are said to posses lost knowledge and memories

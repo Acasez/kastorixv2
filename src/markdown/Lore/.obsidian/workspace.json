@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "People/Living/Xir Tenzium Willafir.md",
+                "file": "Magic/Aspects/Arcane - Aspect.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Xir Tenzium Willafir"
+              "title": "Arcane - Aspect"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "People/Living/Xir Tenzium Willafir.md",
+                "file": "Magic/Aspects/Arcane - Aspect.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "People/Living/Xir Tenzium Willafir.md",
+                "file": "Magic/Aspects/Arcane - Aspect.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "People/Living/Xir Tenzium Willafir.md",
+                "file": "Magic/Aspects/Arcane - Aspect.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,7 +190,18 @@
   },
   "active": "c42e40da7b5d68e8",
   "lastOpenFiles": [
+    "Magic/Natural Phenomenon/Aspects.md",
+    "Magic/Aspects/Void - Aspect.md",
+    "Magic/Aspects/Arcane - Aspect.md",
+    "Magic/Aspects/Water - Aspect.md",
+    "Magic/Aspects/Metal - Aspect.md",
+    "Magic/Aspects/Lightning - Aspect.md",
+    "Magic/Aspects/Light - Aspect.md",
+    "Magic/Aspects/Fire - Aspect.md",
+    "Magic/Aspects/Air - Aspect.md",
+    "Magic/Aspects/Darkness - Aspect.md",
     "People/Living/Father Flame.md",
+    "People/Living/Xir Tenzium Willafir.md",
     "People/Living/Goderei.md",
     "People/Living/Invriex.md",
     "People/Living/Sariyuu.md",
@@ -205,17 +216,6 @@
     "Technology/Ships/The Cobalt Wave.md",
     "Technology/Ships/Sword and Flower.md",
     "Technology/Ships/Suns Glory.md",
-    "Technology/Ships/Leviathan.md",
-    "Technology/Ships/Dawnseeker.md",
-    "Technology/Ships/Aetherwing.md",
-    "Stellar/Teivis.md",
-    "Stellar/Kastorix.md",
-    "Species/Yirte.md",
-    "Species/Vesper.md",
-    "Species/Troll.md",
-    "Species/Shyvarjarna.md",
-    "Species/Sapients.md",
-    "Species/Null Gnomes.md",
     "Magic/Spells & Techniques/Untitled.base",
     "Magic/Natural Phenomenon/Untitled 1.base",
     "Magic/Natural Phenomenon/Untitled.base"
