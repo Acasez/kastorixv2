@@ -1,6 +1,8 @@
 ---
 aliases:
   - yirte
+tags:
+  - PlayerSpecies
 ---
 **Average Lifespan:** 80 years
 **Size:** 1.0-1.4 meters

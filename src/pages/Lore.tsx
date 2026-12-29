@@ -1,5 +1,11 @@
 import ReactMarkdown, { type Components } from "react-markdown";
 import { NavLink, useLocation } from "react-router-dom";
+import { speciesByName } from "../data/species";
+
+interface LoreInfoField {
+  label: string;
+  value: string;
+}
 
 interface LoreDocument {
   title: string;
@@ -7,6 +13,7 @@ interface LoreDocument {
   directory: string;
   content: string;
   aliases: string[];
+  infoFields: LoreInfoField[];
 }
 
 const markdownFiles = import.meta.glob<string>("../markdown/Lore/**/*.md", {
@@ -21,6 +28,33 @@ function normalizePath(path: string): string {
     .filter(Boolean)
     .map((part) => part.trim().toLowerCase().replace(/\s+/g, "-"))
     .join("/");
+}
+
+function extractInitialInfo(content: string): {
+  content: string;
+  fields: LoreInfoField[];
+} {
+  const lines = content.split(/\r?\n/);
+  const fields: LoreInfoField[] = [];
+  let lineIndex = 0;
+
+  for (; lineIndex < lines.length; lineIndex++) {
+    const line = lines[lineIndex].trim();
+    if (!line && fields.length > 0) continue;
+
+    const match = line.match(/^\*\*(.+?):?\*\*:?\s*(.+)$/);
+    if (!match) break;
+
+    fields.push({
+      label: match[1].trim(),
+      value: match[2].trim(),
+    });
+  }
+
+  return {
+    content: fields.length ? lines.slice(lineIndex).join("\n").trimStart() : content,
+    fields,
+  };
 }
 
 function parseDocument(path: string, markdown: string): LoreDocument {
@@ -38,6 +72,9 @@ function parseDocument(path: string, markdown: string): LoreDocument {
       const match = line.match(/^\s*-\s*(.+?)\s*$/);
       return match ? [match[1].replace(/^["']|["']$/g, "")] : [];
     }) ?? [];
+  const { content, fields } = extractInitialInfo(
+    frontmatter ? markdown.slice(frontmatter[0].length) : markdown,
+  );
 
   return {
     title,
@@ -47,8 +84,9 @@ function parseDocument(path: string, markdown: string): LoreDocument {
       )
       .join("/"),
     directory: segments.slice(0, -1).join("/"),
-    content: frontmatter ? markdown.slice(frontmatter[0].length) : markdown,
+    content,
     aliases,
+    infoFields: fields,
   };
 }
 
@@ -61,6 +99,17 @@ for (const document of documents) {
   for (const name of [document.title, ...document.aliases, document.slug]) {
     documentsByName.set(normalizePath(name), document);
   }
+}
+
+const populations = new Map<string, string>();
+const sapientsDocument = documents.find(
+  (document) => normalizePath(document.title) === "sapients",
+);
+for (const [, population, speciesName] of
+  sapientsDocument?.content.matchAll(
+    /^Population;\s*(.+?)\s*\r?\n\[\[([^\]|#]+)(?:\|[^\]]+)?\]\]/gm,
+  ) ?? []) {
+  populations.set(normalizePath(speciesName), population.trim());
 }
 
 function resolveWikiLinks(markdown: string): string {
@@ -111,6 +160,84 @@ const markdownComponents: Components = {
   ),
   li: ({ children }) => <li>{children}</li>,
 };
+
+function LoreInfobox({ document }: { document: LoreDocument }) {
+  const population = populations.get(normalizePath(document.title));
+  const playableSpecies = speciesByName[document.title];
+  const hasContent =
+    population || document.infoFields.length > 0 || playableSpecies;
+
+  if (!hasContent) return null;
+
+  const playableTraits = playableSpecies
+    ? [
+        {
+          name: playableSpecies.traitOne,
+          description: playableSpecies.traitOneDesc,
+        },
+        {
+          name: playableSpecies.traitTwo,
+          description: playableSpecies.traitTwoDesc,
+        },
+        {
+          name: playableSpecies.traitThree,
+          description: playableSpecies.traitThreeDesc,
+        },
+        {
+          name: playableSpecies.traitFour,
+          description: playableSpecies.traitFourDesc,
+        },
+      ]
+    : [];
+
+  return (
+    <aside className="my-4 w-full border border-gray-400 bg-slate-50 text-left text-lg text-gray-700 shadow-sm md:float-right md:ml-6 md:w-80">
+      <h2 className="border-b border-gray-400 bg-slate-200 px-4 py-5 text-center text-2xl font-semibold">
+        {document.title}
+      </h2>
+      <dl className="space-y-2 px-5 py-4">
+        {population && (
+          <div className="flex justify-between gap-3">
+            <dt className="font-semibold">Population</dt>
+            <dd className="text-right">{population}</dd>
+          </div>
+        )}
+        {document.infoFields.map(({ label, value }) => (
+          <div className="flex justify-between gap-3" key={label}>
+            <dt className="font-semibold">{label}</dt>
+            <dd className="text-right">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {playableSpecies && (
+        <section className="mx-5 border-t-2 border-blue-600 py-4">
+          <dl className="space-y-2 text-center">
+            <div>
+              <dt className="inline font-semibold">Playable size: </dt>
+              <dd className="inline">{playableSpecies.size}</dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold">Starting Health: </dt>
+              <dd className="inline">{playableSpecies.health}</dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold">Starting Mana: </dt>
+              <dd className="inline">{playableSpecies.mana}</dd>
+            </div>
+          </dl>
+          <dl className="mt-4 space-y-3">
+            {playableTraits.map(({ name, description }) => (
+              <div className="text-center" key={name}>
+                <dt className="font-semibold">{name}</dt>
+                <dd className="whitespace-pre-line">{description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+    </aside>
+  );
+}
 
 function LoreIndex({ directory }: { directory: string }) {
   const currentDirectory = normalizePath(directory);
@@ -250,6 +377,7 @@ export default function Lore() {
       <h1 className="my-8 text-center text-5xl font-bold text-orange-500">
         {document.title}
       </h1>
+      <LoreInfobox document={document} />
       <ReactMarkdown components={markdownComponents}>
         {resolveWikiLinks(document.content)}
       </ReactMarkdown>
