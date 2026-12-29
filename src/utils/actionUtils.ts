@@ -1,6 +1,9 @@
 import type { Action } from "../types/Action";
 
 // src/utils/actionUtils.ts
+const actionIconPath = (name: string) =>
+  `${import.meta.env.BASE_URL}images/Icons/${name}.png`;
+
 export const getActionIcons = (actionCost: string): string[] => {
   const cost = actionCost.trim().toLowerCase();
   const icons: string[] = [];
@@ -10,45 +13,45 @@ export const getActionIcons = (actionCost: string): string[] => {
     const [min, max] = cost.split("-").map((s) => s.trim());
 
     // Add the minimum action icon
-    if (min === "1") icons.push("./images/Icons/OneAction.png");
-    if (min === "2") icons.push("./images/Icons/TwoActions.png");
-    if (min === "3") icons.push("./images/Icons/ThreeActions.png");
+    if (min === "1") icons.push(actionIconPath("OneAction"));
+    if (min === "2") icons.push(actionIconPath("TwoActions"));
+    if (min === "3") icons.push(actionIconPath("ThreeActions"));
 
     // Add the line separator
-    icons.push("./images/Icons/Line.png");
+    icons.push(actionIconPath("Line"));
 
     // Add the maximum action icon
-    if (max === "1") icons.push("./images/Icons/OneAction.png");
-    if (max === "2") icons.push("./images/Icons/TwoActions.png");
-    if (max === "3") icons.push("./images/Icons/ThreeActions.png");
+    if (max === "1") icons.push(actionIconPath("OneAction"));
+    if (max === "2") icons.push(actionIconPath("TwoActions"));
+    if (max === "3") icons.push(actionIconPath("ThreeActions"));
   } else if (cost.includes("or")) {
     // Handle ranges like "1-2", "1-3", or "2-3"
     const [min, max] = cost.split("or").map((s) => s.trim());
 
     // Add the minimum action icon
-    if (min === "1") icons.push("./images/Icons/OneAction.png");
-    if (min === "2") icons.push("./images/Icons/TwoActions.png");
-    if (min === "3") icons.push("./images/Icons/ThreeActions.png");
+    if (min === "1") icons.push(actionIconPath("OneAction"));
+    if (min === "2") icons.push(actionIconPath("TwoActions"));
+    if (min === "3") icons.push(actionIconPath("ThreeActions"));
 
     // Add the line separator
-    icons.push("./images/Icons/SlashLine.png");
+    icons.push(actionIconPath("SlashLine"));
 
     // Add the maximum action icon
-    if (max === "1") icons.push("./images/Icons/OneAction.png");
-    if (max === "2") icons.push("./images/Icons/TwoActions.png");
-    if (max === "3") icons.push("./images/Icons/ThreeActions.png");
+    if (max === "1") icons.push(actionIconPath("OneAction"));
+    if (max === "2") icons.push(actionIconPath("TwoActions"));
+    if (max === "3") icons.push(actionIconPath("ThreeActions"));
   } else {
     // Handle single costs
-    if (cost === "1") icons.push("./images/Icons/OneAction.png");
-    if (cost === "2") icons.push("./images/Icons/TwoActions.png");
-    if (cost === "3") icons.push("./images/Icons/ThreeActions.png");
+    if (cost === "1") icons.push(actionIconPath("OneAction"));
+    if (cost === "2") icons.push(actionIconPath("TwoActions"));
+    if (cost === "3") icons.push(actionIconPath("ThreeActions"));
     if (cost === "0" || cost === "free") {
-      icons.push("./images/Icons/FreeAction.png");
+      icons.push(actionIconPath("FreeAction"));
     }
     if (cost === "r" || cost === "reaction" || cost.includes("reaction"))
-      icons.push("./images/Icons/Reaction.png");
+      icons.push(actionIconPath("Reaction"));
     if (cost === "l" || cost === "lair")
-      icons.push("./images/Icons/LairAction.png");
+      icons.push(actionIconPath("LairAction"));
   }
 
   return icons;

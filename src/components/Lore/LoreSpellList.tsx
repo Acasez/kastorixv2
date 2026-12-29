@@ -1,19 +1,12 @@
 import { SPELL_RANKS } from "../../constants/SpellRanks";
 import spells from "../../data/spells";
 import type { Spell } from "../../types/Spells";
+import ActionCostDisplay from "../Actions/ActionCostDisplay";
+import TraitComponent from "../CommonCreatureComponents/TraitComponent";
 
 function SpellCard({ spell }: { spell: Spell }) {
   const fields = [
-    { label: "Actions", value: spell.actions },
     { label: "Aspects", value: spell.aspects.map((aspect) => aspect.name).join(", ") },
-    {
-      label: "Traits",
-      value: spell.traits
-        .map((trait) =>
-          trait.parameter ? `${trait.name} (${trait.parameter})` : trait.name,
-        )
-        .join(", "),
-    },
     { label: "Range", value: String(spell.range) },
     { label: "Target", value: spell.target },
     { label: "Duration", value: spell.duration },
@@ -21,7 +14,13 @@ function SpellCard({ spell }: { spell: Spell }) {
 
   return (
     <article className="rounded border border-gray-400 bg-slate-50 p-4 text-base text-gray-800 shadow-sm">
-      <h5 className="mb-2 text-xl font-semibold text-orange-700">{spell.name}</h5>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <h5 className="text-xl font-semibold text-orange-700">{spell.name}</h5>
+        <div className="flex items-center gap-2">
+          <strong>Actions:</strong>
+          <ActionCostDisplay cost={spell.actions} traits={spell.traits} />
+        </div>
+      </div>
       {spell.flavor && <p className="mb-3 italic">{spell.flavor}</p>}
       <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
         {fields.map(({ label, value }) => (
@@ -30,6 +29,16 @@ function SpellCard({ spell }: { spell: Spell }) {
             <dd className="inline">{value}</dd>
           </div>
         ))}
+        {spell.traits.length > 0 && (
+          <div className="sm:col-span-2">
+            <dt className="mb-1 font-semibold">Traits</dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {spell.traits.map((trait) => (
+                <TraitComponent key={trait.name} trait={trait} />
+              ))}
+            </dd>
+          </div>
+        )}
       </dl>
       {spell.effect && (
         <p className="mt-3 whitespace-pre-line">
