@@ -82,7 +82,21 @@ export function getTechniqueChoiceItems(rank?: string): ChoiceItem[] {
     ? techniques.filter((technique) => technique.techniqueRank === rank)
     : techniques;
 
-  return createChoiceItems(availableTechniques, TECHNIQUE_FIELDS);
+  return availableTechniques.map((technique) => ({
+    ...createChoiceItems([technique], TECHNIQUE_FIELDS)[0],
+    actionIcons: getActionIcons(technique.actions),
+  }));
+}
+
+export function getSpellChoiceItems(rank?: string): ChoiceItem[] {
+  const availableSpells = rank
+    ? spells.filter((spell) => spell.rank === rank)
+    : spells;
+
+  return availableSpells.map((spell) => ({
+    ...createChoiceItems([spell], SPELL_FIELDS)[0],
+    actionIcons: getActionIcons(spell.actions),
+  }));
 }
 
 export function getGadgetChoiceItems(): ChoiceItem[] {
@@ -207,17 +221,6 @@ export function getWeaponChoiceItems(
         includedWeaponGroups?.includes(weapon.weaponGroup)),
   );
   return createChoiceItems(availableWeapons, WEAPON_FIELDS);
-}
-
-export function getSpellChoiceItems(rank?: string): ChoiceItem[] {
-  const availableSpells = rank
-    ? spells.filter((spell) => spell.rank.endsWith(` ${rank}`))
-    : spells;
-
-  return availableSpells.map((spell) => ({
-    ...createChoiceItems([spell], SPELL_FIELDS)[0],
-    actionIcons: getActionIcons(spell.actions),
-  }));
 }
 
 export function getArmorChoiceItems(): ChoiceItem[] {
