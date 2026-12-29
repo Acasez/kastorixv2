@@ -1403,24 +1403,22 @@ aliases:
   - channeling staff
   - battlestaff
 tags:
-  - update
 ---
 ### Overview
-Magical staves, or staffs, have long been an iconic weapon of choice for [[Wizardry|wizards]] and other spellcasters throughout the history of Kastorix. Despite their iconic status, magical staves are actually rarely used in everyday spellcasting. Most spellcasters prefer to keep their hands free, as staves offer few practical benefits for general use. However, when employed, staves serve specialized and significant roles. The two primary types of magical staves are **channelling staves** and **battlestaves**, each designed for specific magical purposes.
-### Channelling Staves
-Channelling staves are primarily used to aid in the casting of long-range spells. These staves feature a pointed tip, usually crafted from crystal or another magical material, which helps focus and direct the caster’s magical energy. This design makes them particularly useful for spellcasters who need to aim with precision over long distances.
+Magical staves, or staffs, have long been an iconic weapon of choice for [[Wizardry|wizards]] and other spellcasters throughout the history of Kastorix. Despite their iconic status, magical staves are actually rarely used in everyday spellcasting. Most spellcasters prefer to keep their hands free, as staves offer few practical benefits for general use. However, when employed, staves serve specialized and significant roles. The two primary types of magical staves are **channeling staves** and **battlestaves**, each designed for specific magical purposes.
+### Channeling Staves
+Channeling staves are primarily used to aid in the casting of long-range spells. These staves feature a pointed tip, usually crafted from crystal or another magical material, which helps focus and direct the caster’s magical energy. This design makes them particularly useful for spellcasters who need to aim with precision over long distances.
 #### Usage and Design
 - **Apprentices and Combat Spellcasters:** Many apprentices and spellcasters unaccustomed to combat find channeling staves helpful for aiming their spells. While experienced mages might use their hands, claws, or magical senses to direct their spells, a staff provides a steady point of reference.
 - **Specialized Roles:** Certain magic disciplines, such as lightning magic, benefit significantly from the use of channeling staves due to the need for precise targeting.
-- **Varied Lengths:** While traditional channeling staves are quite long, modern advancements have led to the creation of shorter versions, some as compact as a shortsword, providing greater mobility while sacrificing little precision.
 ### Battlestaves
-Battlestaves are designed for spellcasters who engage in close-range combat. These staves are built to conduct magic efficiently and serve as effective melee weapons. The primary advantage of a battlestaff lies in its ability to extend the caster’s reach, allowing them to "touch" their target with spells without physical contact, thus bypassing certain magical defenses like [[Auras|auras]].
+Battlestaves are designed for spellcasters who engage in close-range combat. These staves are built to conduct magic efficiently and serve as effective melee weapons. The primary advantage of a battlestaff lies in its ability to extend the caster’s reach, allowing them to "touch" their target with spells at longer reach.
 #### Usage and Design
-- **Close Combat:** Battlestaves are favoured by spellcasters who must fight at close quarters. Touching a target to cast a spell can be risky, but a battlestaff provides the necessary reach to do so safely.
-- **Duelling:** In magical duels, battlestaves are somewhat common. For instance, the duellist [[Huefen]] at Ishyin is renowned for his skill with a battlestaff. While some mages prefer using spears or glaives for similar purposes, bladed weapons are banned in most mage duels.
+- **Close Combat:** Battlestaves are favored by spellcasters who must fight at close quarters. Touching a target to cast a spell can be risky, but a battlestaff provides the necessary reach to do so safely.
+- **Dueling:** In magical duels, battlestaves are somewhat common. For instance, the duelist [[Huefen]] at Ishyin is renowned for his skill with a battlestaff. While some mages prefer using spears or glaives for similar purposes, bladed weapons are banned in most mage duels.
 - **Durability and Melee Use:** Battlestaves are robust and often used as physical weapons, providing spellcasters with a reliable means of defense and offense in close combat scenarios.
 ### Experimental and Rare Uses
-While channelling staves and battlestaves are the most common types, there are other, more experimental uses for magical staves:
+While channeling staves and battlestaves are the most common types, there are other, more experimental uses for magical staves:
 - **Enhancement Staves:** Numerous attempts have been made to create staves that can enhance magic as it is being cast. These staves aim to amplify the power or efficiency of spells. However, most of these experiments have ended in failure, as the process of augmenting magic in real-time is highly complex and unstable.
 - **Casting Aids:** The field of creating items that assist in casting magic, or even cast spells independently, remains an area of active research. Success has been limited, and such items are rare and often unreliable.`,"../markdown/Lore/Magic/Artifice & Alchemy/Mana Storage.md":`---
 aliases:
@@ -1533,38 +1531,8 @@ aliases:
 Air is one of the four primal [[Aspects|aspects]] of magic and the opposite of [[Earth - Aspect|earth]]. A spellcaster that primarily casts air spells is sometimes called an **aeromancer**. Air spells tend to focus on mobility, knockback, and manipulating weather or pressure. Aeromancers excel at controlling battlefields with gusts of wind, disorienting opponents, and making swift movements. They often have a reputation for speed, versatility, and adapting to changing circumstances. Their magic can range from gentle breezes to powerful destructive forces like storms and tornadoes.
 
 Due to its widespread nature, air magic is one of the most accessible aspects for beginning mages, though mastering the intricacies of airflow, pressure, and temperature requires deep understanding
-### Air Spells Examples by Rank
-#### Apprentice
-##### Gust
-Creates a sudden burst of wind that can push away small objects, unbalance foes, or snuff out small flames. Often used in duels to disorient opponents.
-##### Gentle Breeze
-Summons a cool breeze that refreshes or soothes. A common spell in hot climates or social gatherings.
-#### Adept
-##### Wind Wall
-Creates a solid barrier of whirling wind that deflects arrows, small projectiles, and slows down those who attempt to cross it.
-##### Levitate
-Allows a mid-sized object or creature to float freely, moving slowly through the air. Popular among the [[Aruna|aruna]] since its allows them to fly with their wings.
-##### Tailwind
-Summons a burst of wind behind the caster or target, greatly enhancing movement speed in the direction of the wind. Often used in travel or to outmaneuver foes in combat.
-##### Air Bubble
-Generates a small pocket of breathable air around the caster or target, useful for traveling underwater or in toxic environments for a brief time.
-##### Whirlwind
-Creates a small, localized whirlwind capable of lifting loose objects and debris into the air to disorient opponents.
-#### Magus
-##### Fly
-The most famous air spell, flight is a goal for many spellcasters. The spell requires concentration and has a high mana cost, but allows free flight. Efficient and safe use of flight requires a lot of training.  
-##### Dust Devil
-Summons a rotating column of dust and wind, which can be used to damage enemies or obscure their vision. This spell is often used in desert environments or open fields to gain an advantage in combat.
-##### Air Slice
-Concentrates wind into a blade-like force that can cut through obstacles or enemies. It is favored for its precision and speed.
-#### High Magus
-##### Storm
-Intensifies an existing storm or generates one from scratch, creating strong winds, lightning, and heavy rain. The power of the storm depends on the environment and the caster's mana reserves. 
-##### Wind Walk
-Wind walking is slower than flight spells, but easier and requires less concentration. Archmages can apply it to small groups of people.
-#### Archmage
-##### Tornado
-One of the four great destructive spells, summoning a massive tornado that can rip through structures, uproot trees, and devastate entire battlefields. The spell takes a great deal of mana and time to form but is nearly unstoppable once created.
+### Air Spells
+
 ### Air Connected Creatures
 [[Wheirran]], pelican like creatures that use their connection to the aspect of air to fly faster and hunt and defend themselves with gusts of wind
 
@@ -1581,41 +1549,9 @@ aliases:
 There is much debate if arcane is an aspect or just the absence of one. Arcane has no physical elements and there are no sorcerers with arcane attunements, but many scholars still call arcane an aspect of its own. Arcane spells are extremely common and versatile and used by all wizards in some form.   
 
 Many types of magic like [[Teleportation|teleportation]] and the creation of [[Mana Constructs|mana constructs]] rely the arcane aspect
-### Air Spells Examples by Rank
-#### Apprentice
-##### Gust
-Creates a sudden burst of wind that can push away small objects, unbalance foes, or snuff out small flames. Often used in duels to disorient opponents.
-##### Gentle Breeze
-Summons a cool breeze that refreshes or soothes. A common spell in hot climates or social gatherings.
-#### Adept
-##### Wind Wall
-Creates a solid barrier of whirling wind that deflects arrows, small projectiles, and slows down those who attempt to cross it.
-##### Levitate
-Allows a mid-sized object or creature to float freely, moving slowly through the air. Popular among the [[Aruna|aruna]] since its allow them to fly with their wings.
-##### Tailwind
-Summons a burst of wind behind the caster or target, greatly enhancing movement speed in the direction of the wind. Often used in travel or to outmaneuver foes in combat.
-##### Air Bubble
-Generates a small pocket of breathable air around the caster or target, useful for traveling underwater or in toxic environments for a brief time.
-##### Whirlwind
-Creates a small, localized whirlwind capable of lifting loose objects and debris into the air to disorient opponents.
-#### Magus
-##### Fly
-The most famous air spell, flight is a goal for many spellcasters. The spell requires concentration and has a high mana cost, but allows free flight. Efficient and safe use of flight requires a lot of training.  
-##### Dust Devil
-Summons a rotating column of dust and wind, which can be used to damage enemies or obscure their vision. This spell is often used in desert environments or open fields to gain an advantage in combat.
-##### Air Slice
-Concentrates wind into a blade-like force that can cut through obstacles or enemies. It is favored for its precision and speed.
-#### High Magus
-##### Storm
-Intensifies an existing storm or generates one from scratch, creating strong winds, lightning, and heavy rain. The power of the storm depends on the environment and the caster's mana reserves. 
-##### Wind Walk
-Wind walking is slower than flight spells, but easier and requires less concentration. Archmages can apply it to small groups of people.
-#### Archmage
-##### Tornado
-One of the four great destructive spells, summoning a massive tornado that can rip through structures, uproot trees, and devastate entire battlefields. The spell takes a great deal of mana and time to form but is nearly unstoppable once created.
-### Arcane Connected Creatures
+### Arcane Spells
 
-### Famous Aeromancers`,"../markdown/Lore/Magic/Aspects/Darkness - Aspect.md":`---
+`,"../markdown/Lore/Magic/Aspects/Darkness - Aspect.md":`---
 aliases:
   - shadow
   - Shadow
@@ -1623,24 +1559,8 @@ aliases:
   - Darkness
 ---
 ### Overview
-Shadow is one of the secondary [[Aspects|aspects]] of magic and the opposite of [[Light - Aspect|light]]. Shadow spells are rare, with few common uses. 
-### Shadow Spells Examples by Rank
-#### Apprentice
-##### Darken 
-
-#### Adept
-##### Darkness
- 
-#### Magus
-##### Creeping Shadows
-
-##### Shadowstrike
-
-#### High Magus
-##### Move with the Shade
-
-#### Archmage
-##### Eclipse
+Darkness is one of the secondary [[Aspects|aspects]] of magic and the opposite of [[Light - Aspect|light]]. Shadow spells are rare, with few common uses. 
+### Darkness Spells 
 
 ### Shadow Connected Creatures
 - **Shades**: [[Shades]] are iconic shadow creatures that look like non-descript humanoid shadows. They are said to posses lost knowledge and memories
@@ -1693,34 +1613,8 @@ aliases:
 Fire is one of the four primal [[Aspects|aspects]] of magic. A spellcaster that primarily casts fire-based spells is called a **pyromancer**. Fire magic embodies both destructive power and vibrant energy, and while it is often associated with devastation, it is also a force of renewal and transformation. Fire spells tend to focus on destruction, rapid mobility, and control over heat. Pyromancers can incinerate enemies, create walls of flame, or use fire as a tool for industry or everyday tasks. Fire spells are more potent when there is an external source of flame, as creating fire from nothing consumes significantly more mana.
 
 Pyromancers also need to be cautious, as fire is inherently wild and unpredictable. Misuse can easily lead to collateral damage, making precision and control essential for advanced practitioners.
-### Fire Spells Examples by Rank
-#### Apprentice
-##### Heat
-A utility spell that allows the caster to heat objects by touch. Commonly used in cold environments to provide warmth or to heat food and liquids. Experienced magi can generate enough heat to melt softer metals like lead or tin.
-##### Ignite
-Causes a flammable object to burst into flames. It is commonly used to light torches, campfires, or other fuel sources. The spell is often taught early because of its simplicity and practicality.
-##### Fire Bolt
-Fires a small bolt of concentrated flame that causes burns on contact. One of the most common offensive spells for apprentice pyromancers due to its low mana cost and effectiveness in combat.
-#### Adept
-##### Breathe Fire
-Allows the caster to exhale flames, much like a dragon. This spell is excellent for close-range combat or spreading fire over multiple enemies. Adepts who master this spell can control its intensity, from a small jet of fire to a wide arc of flames.
-##### Flameshape
-Allows the caster to manipulate existing fire, shaping it into various forms. It can be used defensively to create fire shields or offensively to turn fire into weapons. Pyromancers also use it in performances, making elaborate displays of controlled fire for entertainment.
-##### Flame Jet
-A versatile spell that propels a jet of flame from the caster’s hands. Advanced users can use this spell for movement, creating bursts of flame to boost their speed or leap across the battlefield. It requires precise control to prevent the caster from being harmed by their own flames.
-#### Magus
-##### Fire Whip
-Creates a long, flexible whip made of flame. This spell can be used to strike enemies from a distance or entangle them in searing fire. Variants include flame swords, chains, or other weapons, all formed from controlled fire.
-##### Fireball
-One of the most iconic pyromancy spells, Fireball creates a large sphere of flame that explodes on impact, dealing massive damage to everything in its radius. Despite its simplicity, it remains one of the most effective offensive spells for pyromancers.
-#### High Magus
-##### Fiery Body
-Transforms the caster's body into living flame. In this form, they become resistant to physical damage and immune to fire-based attacks. The caster can also pass through barriers and obstacles by slipping through cracks and spaces like a flame. However, maintaining this form requires a significant amount of mana.
-##### Wall of Flames
-Summons a towering wall of fire that blocks passage and burns any enemies that attempt to cross it. The wall can be extended or shaped depending on the caster's skill. It is an excellent tool for defense or for controlling the battlefield by cutting off routes of escape.
-#### Archmage
-##### Inferno
-One of the four great destructive spells, Inferno engulfs a massive area in a raging firestorm. The spell creates an unrelenting blaze that consumes everything in its path, leaving only scorched land behind. Casting Inferno requires immense mana and control, and its use is often restricted due to the level of destruction it causes.
+### Fire Spells
+#### 
 ### Air Connected Creatures
 - **[[Phoenix]]**: Phoenixes are powerful magical birds with a strong connection to fire and the ability to reincarnate into an egg upon dying.
 - **Nessarim**: Small fire elementals common in **the ashen lands** in central Santsim. These mischievous creatures take on various shapes, often resembling small animals made of living flame. While they are not overtly hostile, they have a penchant for setting things on fire, making them troublesome in populated areas. They can be warded off with water or trapped in magic circles, though they will flee if faced with a serious threat.
@@ -1733,26 +1627,8 @@ aliases:
 ---
 ### Overview
 Light is one of the secondary [[Aspects|aspects]] of magic and the opposite of [[Darkness - Aspect|shadow]]. Light spells like glow are often some of the first spells taught to apprentices as there are few ways to harm with them. 
-### Light Spells Examples by Rank
-#### Apprentice
-##### Glow 
-Causes an item to glow with light soft. A common starter spell
-##### Blinding Flash
-Creates a flash of light that can blind foes
-#### Adept
-##### Beam of Light
-Casts a beam of light  
-#### Magus
-##### Highlight
-Causes a creature or object, or part of them to glow. Often used to highlight weaknesses or to mark targets
-##### Lightshow
+### Light Spells
 
-#### High Magus
-##### Illuminate
-Illuminates a wide areas, dispelling most magical darkness. 
-#### Archmage
-##### Sunbeam
-Creates an intense beam of light capable of burning and blinding creatures. Favored spell of El-Shavrian archmages. 
 ### Light Connected Creatures
 - **Coatl**: [[Coatl]] are highly magical serpentine creatures with a high intelligence
 - **Oykots**: [[Oykot|Oykots]] or sun foxes are small creatures that can absorb sunlight for nourishment or to use for defense. 
@@ -1767,29 +1643,9 @@ aliases:
 Lightning is a secondary [[Aspects|aspects]] of magic and is the opposite aspect of acid. It is one of the more difficult aspects to master, with very few apprentice or adept-level spells. Despite its challenging nature, lightning magic is known for having some of the fastest attack speeds and a high destructive potential. The aspect of lightning is also closely tied to the element of air, and many lightning spells are empowered when cast during storms or in stormy environments.
 
 While incredibly fast, most lightning magic does not produce **true lightning**, but rather what is referred to as **mage's lightning**. Unlike natural lightning, mage's lightning travels slower and can be blocked or dodged by opponents with exceptional speed or reflexes. Despite this, its still faster than even high powered runegun bullets.
-### Air Spells Examples by Rank
-#### Apprentice
-##### Zap
-The only apprentice-level lightning spell, Zap is a simple spell that produces a small shock. While it lacks the raw power of more advanced spells, it can be used to momentarily stun enemies. It is often used as a basic deterrent in close combat situations or for minor utility purposes.
-#### Adept
-##### Electrify
-Electrify allows the caster to charge an object with electrical energy, causing it to carry a dangerous current. This spell can turn mundane items like swords, spears, or chains into deadly, electrified weapons. The spell was famously used by the Shockblades, an elite regiment in the Republic of Thrainze over 200 years ago, who would charge their weapons with lightning before entering battle.
-##### Lightning Shroud
-A defensive spell that envelops an area or object in a protective shield, repelling any incoming electrical or lightning-based attacks. 
-#### Magus
-##### Lightning Bolt
-Lightning Bolt is the most iconic lightning spell. It allows the caster to hurl a fast-moving bolt of electrical energy at a target. This spell is favored by battlemages due to its combination of speed, range, and power. 
-##### Thunder Step
-A high-speed movement spell that allows the caster to quickly move short distances in a flash of lightning, leaving behind a burst of electricity at their departure point. Thunder Step is useful both in combat and for quick escapes, though it requires careful control to avoid injuring allies or damaging the surroundings.
-#### High Magus
-##### Storm
-Intensifies an existing storm or generates one from scratch, creating strong winds, lightning, and heavy rain. The power of the storm depends on the environment and the caster's mana reserves. 
-##### Chain Lightning
-An advanced form of Lightning Bolt, Chain Lightning sends out multiple arcs of electricity that jump from target to target. The lightning forks between enemies, making it devastating when facing groups of foes. It is a favorite of battle-hardened magi due to its efficiency in large skirmishes.
-#### Archmage
-##### True Lightning
-**True Lightning** is an Archmage-level spell that calls down a bolt of natural lightning from the sky. Known to be unavoidable once cast.  The spell requires a stormy sky and an immense amount of mana, but its sheer destructive power makes it one of the most feared spells in the world of magic. It is often used to obliterate powerful foes or destroy large structures.
-### Air Connected Creatures
+### Lightning Spells
+
+### Lightning Connected Creatures
 - **Sparkfly**: These butterfly-like creatures are small, glowing insects that generate a field of static electricity around their wings. While generally harmless, their sparks can cause minor shocks when they swarm, and their presence often foreshadows stormy weather. They are frequently found in regions with high concentrations of mana or near thunderstorms.
 - **Thunderbird**: A massive, bird-like creature that controls lightning and thunder. Thunderbirds are said to be able to summon storms and rain down lightning upon their foes. They are extremely rare, but sightings often coincide with major storms or natural disasters.
 ### Famous Lightning Mages
@@ -1804,34 +1660,21 @@ Metal is one of the secondary [[Aspects|aspects]] of magic and the opposite of c
 
 While metal magic is versatile, it is most prominent among battlemages, as it synergizes well with the prevalence of metal weaponry and armor. Its applications in [[Artifice|artificing]] make it popular among smiths and crafters, though it doesn't replace traditional smithing. Enchanted weapons are often inscribed with protective runes to prevent metal manipulation during combat.
 ### Metal Spells Examples by Rank
-#### Apprentice
-##### Ferrokinesis
-Allows the caster to telekinetically manipulate metal objects. It can be used to lift and throw metallic items like coins or daggers. Skilled magi can overcharge this spell to move heavier objects, such as armored soldiers or large metal debris.
-##### Metallic Block
-Throws a loose piece of metal in the way to quickly block an attack. 
-#### Adept
-##### Quick Forge
-Temporarily reshapes metal into a desired form. Commonly used to create makeshift weapons or repairs. However, the shape is only maintained with a continuous flow of mana, meaning it is not a permanent replacement in smithing. 
-##### Detect Metal
-Senses the presence of metal within a certain radius. This spell is used for mining, prospecting, or even detecting hidden weapons or traps made of metal.
-##### Barricade
-Summons a solid metal wall or shield to block attacks. Though durable, it requires a moderate amount of mana to maintain, making it useful for short-term defense.
-#### Magus
-##### Hail of Nails
-Propels hundreds of small metal objects, such as nails, bolts, or shrapnel, at enemies with deadly precision. This spell can be cast over a wide area, making it highly effective for disrupting enemy formations.
-##### Magnetize
-Allows the caster to induce temporary magnetism on objects or opponents. This can be used to control the movement of metal or attract metallic items from the surroundings, disarming enemies or creating chaos in battles.
-#### High Magus
-##### Steelskin
-Covers the caster’s body with a layer of metallic armor that doesn't hinder movement, offering extraordinary protection against physical attacks. The armor also absorbs some magical energy, reducing the impact of incoming spells.
-#### Archmage
-##### Storm of Swords
-A devastating spell that allows the caster to control an array of metallic objects, often swords, spears and other weapons, simultaneously, striking with unparalleled precision. It's often used to wipe out groups of enemies in a single, sweeping assault.
+#### 
 ### Air Connected Creatures
 - **[[Ironspike Spider]]**: These formidable arachnids have bodies composed of metal, with spike-like legs they use to spear prey. They are rare and highly dangerous due to their reinforced exoskeletons and sharp metallic claws.
 ### Famous Ferromancers
 - **[[Dimmin]]**: A current member of the Ishyin Academy’s archmage council and the first artificer to join its ranks. Known for crafting complex prototypes and pushing the limits of ferromancy in both crafting and invention.
-- **[[Seiana]]**: A historical elven archmage who invented the infamous _Storm of Swords_ spell. Seiana is renowned for rebelling against the elven groves and engaging in a legendary siege that resulted in her death. She remains famous for having defeated three other archmages in combat.`,"../markdown/Lore/Magic/Aspects/Water - Aspect.md":`---
+- **[[Seiana]]**: A historical elven archmage who invented the infamous _Storm of Swords_ spell. Seiana is renowned for rebelling against the elven groves and engaging in a legendary siege that resulted in her death. She remains famous for having defeated three other archmages in combat.`,"../markdown/Lore/Magic/Aspects/Void - Aspect.md":`---
+aliases:
+  - void
+  - Void
+---
+### Overview
+Void has only recently been considered an aspect of magic and there are few void spells. Void is the opposite of [[Arcane - Aspect|arcane]] and often deals with antimagic and destroying auras and magical barriers. The [[Void Creatures]] that came from the breach are connected to void, and therefore the magic is often feared and restricted
+### Void Spells
+
+`,"../markdown/Lore/Magic/Aspects/Water - Aspect.md":`---
 aliases:
   - water
   - Water
@@ -1840,36 +1683,8 @@ aliases:
 Water is one of the four primal [[Aspects|aspects]] of magic. A spellcaster that primarily casts water-based spells is called a **hydromancer**. Water magic is known for its versatility, as it can be both defensive and offensive, offering fluid control over the battlefield. Hydromancers can manipulate water to deflect attacks, propel themselves or allies, and even heal wounds. However, water magic relies heavily on the presence of water, making it less useful in arid environments without preparation. Many hydromancers carry water skins when far away from natural water sources to ensure they can cast their spells effectively.
 
 In maritime regions and coastal areas, hydromancy is particularly valuable. Naval forces often employ hydromancers for both offense and defense, making them a key asset in naval warfare. Water spells also see frequent use in agriculture, trade, and public works, making hydromancy a practical discipline beyond combat.
-### Water Spells Examples by Rank
-#### Apprentice
-##### Water Push
-A basic offensive spell that creates a blast of water to knock back enemies or objects. While not lethal, it is useful for disarming or destabilizing foes and is often the first water spell learned by novice hydromancers.
-##### Control Water
-Allows the caster to shape and manipulate water, creating simple shapes or moving water around. While the spell doesn't offer permanent control, it can be used to redirect small rivers, create temporary barriers, or even form small tools made of water. The water returns to its natural state after the spell ends.
-##### Splash
-Splashes an object or creature with water. Can put out small non-magical fires. 
-#### Adept
-##### Sense Water
-A utility spell that allows the caster to sense nearby sources of water, even if they are hidden underground or behind obstacles. This spell is especially useful in desert environments or for finding hidden springs or wells.
-##### Water Walk
-Grants the caster the ability to walk on the surface of water or other liquids as if they were solid ground. This spell is highly favored by coastal cultures and is also used for quick escapes or traveling across bodies of water without a boat.
-##### Purify Water
-Removes pollutants, toxins, and harmful substances from a body of water. This spell can be cast over time, making it a valuable tool for ensuring clean drinking water or restoring poisoned water supplies. Its speed depends on the size of the water body being purified.
-#### Magus
-##### Wave
-Conjures a wave of water that sweeps across the battlefield, knocking over foes and displacing objects. While not inherently lethal, it is extremely effective for crowd control and battlefield disruption. The size and power of the wave depend on the caster's skill and mana reserves.  
-##### Water Jet
-Creates a highly focused stream of pressurized water that can cut through wood, stone, and even metal with enough concentration. This spell is often used for breaching defenses or in close combat for precision strikes.
-##### Whirlpool
-Summons a swirling vortex of water that can pull in ships, creatures, or objects caught in its current. It is particularly dangerous in maritime battles, as even small whirlpools can cause vessels to capsize or lose control. On land, the spell is more difficult to use, but hydromancers can still create localized whirlpools if there is sufficient water nearby.
-#### High Magus
-##### Waterspout
-Forms a towering column of water that can be used to lift objects, creatures, or even ships into the air. Hydromancers can maintain control over the spout, using it to transport allies or toss enemies high into the air. The spell is often used for both offensive and defensive purposes in naval combat, making ships difficult to hit or maneuver.
-##### Rainstorm
-Calls down a deluge of rain over a wide area, reducing visibility, soaking the battlefield, and making it difficult for enemies to use fire-based magic. The rainstorm can also replenish water sources, providing hydromancers with a constant supply of water to fuel their spells.
-#### Archmage
-##### Tsunami
-One of the four great destructive spells, Tsunami conjures an enormous wave of water that crashes down on everything in its path, wiping out armies, ships, and cities alike. The spell requires a vast body of water and enormous reserves of mana to cast, making it one of the most difficult and dangerous spells in existence. Its use is often restricted due to the widespread devastation it causes.
+### Water Spells 
+ 
 ### Water Connected Creatures
 - [[Aquamarine Ray]]: A magical variant of the common ray, the aquamarine ray has a natural affinity for water magic, able to form rays of pure water and control the flow of currents around them. These creatures are peaceful and often regarded as symbols of tranquility by coastal cultures.
 - [[Storm Wyrm]]: 
@@ -2159,18 +1974,17 @@ There are 10 known aspects of magic, discovered and mapped out by scholars and m
 There is also a large number of lesser aspects that cannot be attuned to, but may be incorporated into spells and artifice. 
 #### Fundamental Aspects
 - **[[Arcane - Aspect|Arcane]]** - Opposite: Void. Cannot be Attuned to.
-- Void - Opposite Arcane. Cannot be Attuned to.
+- [[Void - Aspect|Void]] - Opposite Arcane. Cannot be Attuned to.
 #### Primal Aspects
-- **[[Arcane - Aspect|Arcane]]** - No known opposite. Cannot be Attuned to.
-- **[[Fire - Aspect|Fire]]** --- Opposite: Water
-- **[[Water - Aspect|Water]]** --- Opposite: Fire
-- **[[Earth - Aspect|Earth]]** --- Opposite: Air
 - **[[Air - Aspect|Air]]** --- Opposite: Earth
+- **[[Fire - Aspect|Fire]]** --- Opposite: Water
+- **[[Earth - Aspect|Earth]]** --- Opposite: Air
+- **[[Water - Aspect|Water]]** --- Opposite: Fire
 #### Secondary Aspects
-- **[[Metal - Aspect|Metal]]** --- Opposite: Lightning
-- **[[Lightning - Aspect|Lightning]]** --- Opposite: Metal
 - **[[Darkness - Aspect|Darkness]]** --- Opposite: Light
 - **[[Light - Aspect|Light]]** --- Opposite: Darkness
+- **[[Lightning - Aspect|Lightning]]** --- Opposite: Metal
+- **[[Metal - Aspect|Metal]]** --- Opposite: Lightning
 #### Lesser Aspects
 - **Ice** --- Opposite: Magma 
 - **Magma** --- Opposite: Ice
@@ -2178,7 +1992,8 @@ There is also a large number of lesser aspects that cannot be attuned to, but ma
 - **Wood** --- Opposite: Bone
 - **Crystal** --- Opposite: Acid
 - **Acid** --- Opposite: Crystal
-- **Gravity** --- Opposite Unknown
+- **Gravity** --- Opposite Density
+- **Density** --- Opposite Gravity
 ### Applications and Implications
 #### Wizards
 Wizards often study aspects to refine their spellcasting. Understanding the nature of each aspect allows them to craft spells with greater precision and effectiveness. Many spells combine different aspects like using Fire and Water to create steam or Metal and Light to make metallic surfaces glow. Advanced spells might use three or more aspects.
@@ -5155,39 +4970,27 @@ One of the most notable aspects of brannur culture is the [[Spears Legacy]], a w
 ### Magic
 While not inherently magical, some brannur practice battle magic, using enchanted weapons and armor to enhance their combat abilities. Their magic is often focused on strength, endurance, and tactical advantage, reflecting their pragmatic and martial culture. Rituals to bless weapons and invoke the favor of their warrior deities are common before major battles.`,"../markdown/Lore/Species/Coatl.md":`---
 tags:
-  - update
 ---
-**Average Lifespan:** 200 years
+**Average Lifespan:** 300 years
 **Size:** 2-3 Meters
 **Rarity:** Very Rare
 ### Overview
-Coatls are rare magical creatures that inhabit jungles and forests. Resembling large serpents with shimmering feathered wings, they are renowned for their formidable magical power and profound intelligence. Revered as nature spirits in many cultures across Kastorix, coatls are seen as wise and just guardians of their domains. Although they cannot speak or understand languages in the traditional sense, they can, through an unknown magic, sense and transmit emotions and memories to nearby creatures. This form of communication often manifests as abstract images and vague proverbs, adding to their mystique.
+Coatls are rare magical creatures that inhabit jungles and forests. Resembling large serpents with shimmering feathered wings, they are renowned for their formidable magical power and profound intelligence. Revered as nature spirits in many cultures across Kastorix, coatls are seen as wise and just guardians of their domains. Coatls can learn to speak mortal languages and can also, through an unknown magic, sense and transmit emotions and memories to nearby creatures. This form of communication often manifests as abstract images and vague proverbs, adding to their mystique.
 ### Physical Characteristics
 Coatls are vibrant and colorful, with scales and feathers in hues of yellow, orange, and red on their front, while their backs often have a striking cyan or dark blue. Their birdlike wings, though not required for flight due to their magical nature, add to their majestic appearance. A few feathers also adorn the end of their tails. Coatls are slimmer than many large snakes, and despite their size, they are not particularly strong physically, relying more on their magical abilities for defense and movement.
 ### Habitat and Behavior
 Due to their highly magical nature, coatls need to reside near mana nodes to thrive. They prefer forests and jungle environments but can occasionally be found in other areas rich in mana. Typically solitary, coatls are nonetheless welcoming to travelers who respect their habitats. They are known to fiercely defend their territories from invaders and hostile species using a combination of magic, trickery, and strategy. Although they do not build structures, coatls often decorate their surroundings with inscribed stones, flower patches, and glowing lights, creating an enchanting environment.
 ### Society and Culture
 #### Community Structure
-TODO
+Coatls are generally solitary and sedentary creatures that are rarely found together. It is believed that they travel to meet to reproduce though not much is known about such events. 
 #### Settlements
 Due to their highly magical nature, coatls need to reside near mana nodes to thrive. They prefer forests and jungle environments but can occasionally be found in other areas rich in mana. Typically solitary, coatls are nonetheless welcoming to travelers who respect their habitats. They are known to fiercely defend their territories from invaders and hostile species using a combination of magic, trickery, and strategy. Although they do not build structures, coatls often decorate their surroundings with inscribed stones, flower patches, and glowing lights, creating an enchanting environment.
-### Economy and Craftsmanship
-TODO
-### Religion and Beliefs
-TODO
-### Daily Life and Practices
-#### Education
-TODO
-#### Art and Music
-TODO
 ### Diet
 Coatls are carnivorous, though they mainly subsist on mana. They consume small rodents and other wildlife but take care not to overhunt, often targeting invasive species to maintain ecological balance.
 ### Interaction with Other Species
 In many beliefs, especially among [[Naga|naga]] cultures, coatls are revered as wise nature spirits. They are generally friendly and nurturing, though often mysterious in their ways. The wisdom imparted by coatls can vary, as each one is an individual with unique experiences and perspectives.
 #### Soulbonds
 Coatls are capable of forming [[Soulbinding|soulbonds]] but are highly selective in choosing their partners. They seek individuals who share their values and demonstrate significant magical prowess, as a bonded coatl requires substantial mana if it is to be away from its node. Spellcasters who successfully form a soulbond with a coatl gain access to its powerful magic and profound wisdom, making such a bond immensely valuable and sought after.
-### Reproduction
-Little is known about coatl reproduction due to their enigmatic nature and solitary lifestyles. This aspect of their existence remains a mystery to scholars and adventurers alike.
 ### Magic
 Coatls are among the most magical creatures on Kastorix, intrinsically connected to the aspects of [[Light - Aspect|light]], [[Air - Aspect|air]] and [[Fire - Aspect|fire]]. This connection allows them to float effortlessly and illuminate dark environments. Over time, coatls appear to learn and master additional spells, showcasing their adaptability and intelligence. They are reputed to summon firestorms, rays of light, and hurricane winds to protect themselves and their habitats, further cementing their status as powerful and mystical beings.
 
@@ -5345,14 +5148,13 @@ aliases:
   - human
   - humans
 tags:
-  - update
   - PlayerSpecies
 ---
 **Average Lifespan:** 75 years
 **Size:** 1.5-2.1 meters
 **Rarity:** Uncommon
 ### Overview
-Humans used to be most common species in [[Kastorix]] before [[The Breach]], who lived in great numbers in countries and cities across Avijor. When those countries fell some made it to Meibor or Santsim, but many died. Humans are diverse in appearance, with a wide range of skin, hair, and eye colors. Known for their physical versatility and ability to adapt to various environments, humans have a remarkable endurance, allowing them to sustain prolonged physical activity longer than many other species.
+Humans used to be most common species in [[Kastorix]] before [[The Breach]], who lived in great numbers in countries and cities across Avijor. When those countries fell some made it to Meibor or Santsim, but many were lost. Humans are diverse in appearance, with a wide range of skin, hair, and eye colors. Known for their physical versatility and ability to adapt to various environments, humans have a remarkable endurance, allowing them to sustain prolonged physical activity longer than many other species.
 ### Physical Characteristics
 Humans are diverse, standing between 1.5-2.1 meters and with differing features.  
 ### History
@@ -5363,20 +5165,9 @@ Before The Breach, most humans lived in one of the central nations of Avijor, al
 #### Community Structure
 Humans have historically led many communities on all three continents, especially Avijor and Santsim. 
 #### Settlements
-TODO
+Humans settlements were found all throughout Avijor, in many different styles and constructions. 
 ### Economy and Craftsmanship
-TODO
-### Religion and Beliefs
-TODO
-### Daily Life and Practices
-#### Education
-TODO
-#### Art and Music
-TODO
-### Interaction with Other Species
-TODO
-### Military and Defense
-TODO
+Humans are great traders and many make great journeys to sell their wares. Before Avijor fell human merchants were the only link between the gnomish city states and the elven lands, and grew wealthy on the trade. 
 ### Magic
 While none of the human-founded magical academies were as large or famous as Ishyin Academy, several notable institutions existed. Many mages who escaped from these academies now teach at Ishyin. Humans practice all kinds of magic, including wizardry, alchemy and artifice. Though they may not be masters of any single discipline, their flexibility and adaptability are unparalleled.`,"../markdown/Lore/Species/Muunderlin.md":`---
 tags:
@@ -5511,7 +5302,13 @@ Population; Unknown, estimated to be around 600
 #### Elves
 Population; 0 (Believed extinct)  
 [[Elf]] are widely believed to have perished during The Breach, their once-remote communities disappearing into the void. Known for their expertise in wards, astronomy, and archery, elves were isolationist in nature, making it difficult to determine if any of their groves survive. However, rumors persist of isolated elven communities that may still endure in far north regions of the world.
-`,"../markdown/Lore/Species/Shyvarjarna.md":`**Average Lifespan:**  150 years
+`,"../markdown/Lore/Species/Shyvarjarna.md":`---
+aliases:
+  - shyvarjarna
+  - shyvarjarnan
+  - spiderfolk
+---
+**Average Lifespan:**  150 years
 **Size:** 2.5-3.5 Meters
 **Rarity:** Rare
 ### Overview
@@ -5593,7 +5390,6 @@ aliases:
   - vesper
   - vespers
 tags:
-  - update
   - PlayerSpecies
 ---
 **Average Lifespan**: 45 years
@@ -5602,14 +5398,14 @@ tags:
 ### Overview
 The subterranean vesper are a species of short humanoids with bat-like wings and claws. They primarily inhabit [[The Caverns Below]], the vast cave systems of [[Kastorix]]. Vespers have the shortest lifespan of the sentient species of Kastorix but are quick learners with excellent memories. Their are known for their agriculture, knowledge of the caverns and crystal [[Artifice|artifice]].
 ### Physical Characteristics
-Vespers might be distantly related to the [[Yirte]], but they have uniquely adapted to underground life, possessing rudimentary echolocation. Despite their subterranean nature, many Vespers dislike enclosed spaces, preferring open areas where they can stretch their wings. Vesper flight is silent and efficient, although their wings are on the same limb as their arms, making it difficult to fight while airborne
+Vespers might be distantly related to the [[Yirte]], but they have uniquely adapted to underground life, possessing rudimentary echolocation. Despite their subterranean nature, many vespers dislike enclosed spaces, preferring open areas where they can stretch their wings. Vesper flight is silent and versatile, although their wings are on the same limb as their arms, making it difficult to fight while airborne. Prolonged flights are exhausting for most vesper.
 ### Society and Culture
 #### Community Structure
-Vesper communities are heavily organized with many rules and rituals. They tend to be centralized with strong rulers that lead their communities. Vespers put high value on rank and status, but also elevate those with great accomplishments. Most vesper communities give tribute to one of the two strong vesper powers, the [[Emerald Empire]] and the [[Crimson Spire]]. These two nations and their tribute make up almost all vesper communities. 
+Vesper communities are heavily organized with many rules and rituals. They tend to be centralized with strong rulers that lead their communities. Vespers put high value on rank and status, but also elevate those with great accomplishments. Most vesper communities give tribute to one of the two strong vesper powers, the [[Emerald Empire]] and the [[Crimson Spire]]. These two nations and their tributaries make up almost all vesper communities. 
 #### Settlements
 Vesper settlements are often carved out of the caverns themselves and the vesper are great stone carvers. When in a hurry or that's not possible, vesper make their homes out of wood, though that's expensive in the caverns. Vesper homes take advantage of their ability to fly with many vertical designs. 
 ### Economy and Craftsmanship
-Vesper have much internal trade between the different caverns, though not between their nations Trade with surface world is rarer, as the Emerald Empire do not seem them worthy of trade. Despite living underground vespers rarely work metal, preferring to instead craft out of crystals and gemstones. Their **crystal artifice** makes advanced structures and devices rarely seen on the outside world.
+Vesper have much internal trade between the different caverns, though not between their nations. Trade with surface world is rarer, as the Emerald Empire do not seem them worthy of trade. Despite living underground vespers rarely work metal, preferring to instead craft out of crystals and gemstones. Their **crystal artifice** makes advanced structures and devices rarely seen on the outside world.
 
 The Vesper are also known for their specialized agriculture. Their cities features large plantations and farms where they grow fruits and mushrooms. These farms are lit by crystals and supplied with water from large aqueducts and canals.
 ### Religion and Beliefs
@@ -5618,13 +5414,13 @@ The emerald empire has a centralized belief system that worships the emperor and
 Belief is very strict in the central caverns though further out there are also signs of vesper folk beliefs and shamanism. Some vesper worship magical creatures like [[Xarlar]] as nature spirits. 
 ### Daily Life and Practices
 #### Education
-TODO
+Vesper youth are trained in centralized schools with strict discipline and standards. Due to their shorter lifespan, vesper education is designed to be shorter than other species.
 #### Art and Music
 Due to the vesper great sense of hearing and location their style of music is different from the species above. Their music is often quiet and delicate with subtle tones that can be hard to pick up on without practice. When it comes to art vespers often make arts inspired by their surroundings, sculptures and paintings from scenes and creatures in the caves. Abstract art is also common, following crystalline patterns and shapes. 
 ### Interaction with Other Species
 The vespers have little interaction with other species. The emerald empire sees itself as the center of Kastorix and rarely deals with other "lesser" nations, The crimson spire has some trade with the nations of the surface, but less than one might perhaps expect. Unlike the other species the Vesper where barely affected by [[The Breach]] as the [[Void Creatures]] that came through seem disinterested in navigating the underworld. They were forced to reinforce some caves to defend against magical creatures that fled the surface of Avijor. 
 
-Vespers have encountered another species in the deep reaches of the caverns, a mysterious insectoid species referred to as the **kilkaz**, but so far have found little way of communicating with them.
+Vesper nations do sometimes trade with the subterranean neighbors, the [[Shyvarjarna|shyvarjarnan]] webs. They have also encountered another species in the deep reaches of the caverns, a mysterious insectoid species referred to as the [[Kilkaz]], but so far have found little way of communicating with them.
 ### Military and Defense
 Vesper military combine physical combat and magic and use a large amount potions and artifice. While they can fly. they cannot fight very well while doing so, leading to agile fighting styles and little use of armor and shields. At the same time, the caves systems present unique challenges and options when fighting. Earth magic is highly valued for the ability to carve new routes on the battlefields.  
 

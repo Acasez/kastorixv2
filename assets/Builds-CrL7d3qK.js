@@ -1,4 +1,4 @@
-import{n as e,t}from"./jsx-runtime-BhAlOjtF.js";import{I as n,N as r,r as i,z as a}from"./choiceData-CgfdDQsf.js";import{f as o}from"./actions-Dy8jhRpV.js";import{r as s}from"./ActionBox-2_hFVRXk.js";import{_ as c}from"./index-3thYnFNK.js";import{n as l,t as u}from"./parseMarkdown-9U-nD-vn.js";import{t as d}from"./Section-HFqxAZfS.js";import{t as f}from"./ChoiceTooltip-CNhveIM4.js";var p=e(),m=`### Overview\r
+import{n as e,t}from"./jsx-runtime-BhAlOjtF.js";import{I as n,N as r,r as i,z as a}from"./choiceData-5Xdd3aEm.js";import{_ as o,n as s}from"./TraitComponent-d1rzEFqa.js";import{v as c}from"./index-CwltR__1.js";import{n as l,t as u}from"./parseMarkdown-yfQ7SFJW.js";import{t as d}from"./Section-HFqxAZfS.js";import{t as f}from"./ChoiceTooltip-Dzq9Op5P.js";var p=e(),m=`### Overview\r
 \r
 This is a list of builds or classes if you don't know where to start when creating your character. Kastorix doesn't have classes in the traditional sense, but these should give you some inspiration for where to start. These builds are just suggestions for where to start and by no means strict guidelines. Their intent is provide inspiration and help see how feats interact.\r
 \r
