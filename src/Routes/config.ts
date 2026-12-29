@@ -1,6 +1,7 @@
 // routes/config.js
 import { lazy } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
+import type { LoreDocument } from "../types/Lore";
 
 /** A lazy-loaded page component */
 export type LazyPage = LazyExoticComponent<ComponentType>;
@@ -44,24 +45,18 @@ export function flattenRoutes(nodes: RouteNode[]): RoutableRoute[] {
 }
 
 const lorePage = lazy(() => import("../pages/Lore"));
-const loreMarkdownFiles = import.meta.glob("../markdown/Lore/**/*.md", {
-  query: "?raw",
-  import: "default",
-});
 
 function loreRouteSegment(segment: string): string {
   return encodeURIComponent(segment.toLowerCase().replace(/\s+/g, "-"));
 }
 
-function createLoreNavigation(): RouteNode[] {
+export function createLoreNavigation(
+  loreDocuments: LoreDocument[],
+): RouteNode[] {
   const categories: RouteNode[] = [];
 
-  for (const filePath of Object.keys(loreMarkdownFiles)) {
-    const relativePath = filePath
-      .replace("../markdown/Lore/", "")
-      .replace(/\.md$/i, "");
-    const segments = relativePath.split("/");
-    const directorySegments = segments.slice(0, -1);
+  for (const document of loreDocuments) {
+    const directorySegments = document.directory.split("/").filter(Boolean);
     let currentNodes = categories;
     const routeSegments: string[] = [];
 
@@ -84,11 +79,10 @@ function createLoreNavigation(): RouteNode[] {
       currentNodes = category.children ?? [];
     }
 
-    const title = segments[segments.length - 1];
     currentNodes.push({
-      path: `/kastorixv2/lore/${segments.map(loreRouteSegment).join("/")}`,
+      path: `/kastorixv2/lore/${document.slug}`,
       component: lorePage,
-      header: title,
+      header: document.title,
     });
   }
 
@@ -137,7 +131,6 @@ export const routes: RouteNode[] = [
     component: lorePage,
     header: "Lore",
     createHeader: true,
-    children: createLoreNavigation(),
   },
   {
     path: "/kastorixv2/lore/*",

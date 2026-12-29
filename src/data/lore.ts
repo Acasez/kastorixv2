@@ -43,6 +43,41 @@ function extractInitialInfo(content: string): {
   };
 }
 
+function parseFrontmatterList(
+  frontmatter: string | undefined,
+  key: string,
+): string[] {
+  if (!frontmatter) return [];
+
+  const lines = frontmatter.split(/\r?\n/);
+  const keyIndex = lines.findIndex((line) => line.startsWith(`${key}:`));
+  if (keyIndex < 0) return [];
+
+  const inlineValue = lines[keyIndex].slice(key.length + 1).trim();
+  if (inlineValue) {
+    const values =
+      inlineValue.startsWith("[") && inlineValue.endsWith("]")
+        ? inlineValue.slice(1, -1).split(",")
+        : [inlineValue];
+    return values.map(cleanFrontmatterValue).filter(Boolean);
+  }
+
+  const values: string[] = [];
+  for (const line of lines.slice(keyIndex + 1)) {
+    const match = line.match(/^\s+-\s*(.+?)\s*$/);
+    if (match) {
+      values.push(cleanFrontmatterValue(match[1]));
+    } else if (line.trim()) {
+      break;
+    }
+  }
+  return values;
+}
+
+function cleanFrontmatterValue(value: string): string {
+  return value.trim().replace(/^["']|["']$/g, "");
+}
+
 function parseDocument(path: string, markdown: string): LoreDocument {
   const relativePath = path
     .replace("../markdown/Lore/", "")
@@ -50,14 +85,9 @@ function parseDocument(path: string, markdown: string): LoreDocument {
   const segments = relativePath.split("/");
   const title = segments[segments.length - 1];
   const frontmatter = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-  const aliasList = frontmatter?.[1].match(
-    /(?:^|\r?\n)aliases:\s*\r?\n((?:[ \t]+-\s*.*(?:\r?\n|$))*)/,
-  )?.[1];
-  const aliases =
-    aliasList?.split(/\r?\n/).flatMap((line) => {
-      const match = line.match(/^\s*-\s*(.+?)\s*$/);
-      return match ? [match[1].replace(/^["']|["']$/g, "")] : [];
-    }) ?? [];
+  const metadata = frontmatter?.[1];
+  const aliases = parseFrontmatterList(metadata, "aliases");
+  const tags = parseFrontmatterList(metadata, "tags");
   const { content, fields } = extractInitialInfo(
     frontmatter ? markdown.slice(frontmatter[0].length) : markdown,
   );
@@ -72,13 +102,16 @@ function parseDocument(path: string, markdown: string): LoreDocument {
     directory: segments.slice(0, -1).join("/"),
     content,
     aliases,
+    tags,
     infoFields: fields,
   };
 }
 
-export const loreDocuments = Object.entries(markdownFiles).map(
-  ([path, markdown]) => parseDocument(path, markdown),
-);
+export const loreDocuments = Object.entries(markdownFiles)
+  .map(([path, markdown]) => parseDocument(path, markdown))
+  .filter(
+    (document) => !document.tags.some((tag) => tag.toLowerCase() === "todo"),
+  );
 
 const documentsByName = new Map<string, LoreDocument>();
 for (const document of loreDocuments) {
@@ -111,7 +144,8 @@ export function loreDirectoryExists(path: string): boolean {
     loreDocuments.some((document) => {
       const directory = normalizeLorePath(document.directory);
       return (
-        directory === normalizedPath || directory.startsWith(`${normalizedPath}/`)
+        directory === normalizedPath ||
+        directory.startsWith(`${normalizedPath}/`)
       );
     })
   );

@@ -9,5 +9,6 @@ export interface LoreDocument {
   directory: string;
   content: string;
   aliases: string[];
+  tags: string[];
   infoFields: LoreInfoField[];
 }

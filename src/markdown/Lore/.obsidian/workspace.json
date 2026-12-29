@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Technology/War Walker.md",
+                "file": "People/Living/Father Flame.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "War Walker"
+              "title": "Father Flame"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Technology/War Walker.md",
+                "file": "People/Living/Father Flame.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Technology/War Walker.md",
+                "file": "People/Living/Father Flame.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Technology/War Walker.md",
+                "file": "People/Living/Father Flame.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,6 +190,12 @@
   },
   "active": "c42e40da7b5d68e8",
   "lastOpenFiles": [
+    "People/Living/Goderei.md",
+    "People/Living/Invriex.md",
+    "People/Living/Sariyuu.md",
+    "People/Living/Salizar.md",
+    "People/Living/Kroy Wem.md",
+    "Technology/War Walker.md",
     "Technology/Runegun.md",
     "Technology/Golems.md",
     "Technology/Airships.md",
@@ -210,12 +216,6 @@
     "Species/Sapients.md",
     "Species/Null Gnomes.md",
     "Species/Naga.md",
-    "Species/Muunderlin.md",
-    "Species/Human.md",
-    "Species/Gnome.md",
-    "Species/Elf.md",
-    "Species/Dragonkin.md",
-    "Species/Dragon.md",
     "Magic/Spells & Techniques/Untitled.base",
     "Magic/Natural Phenomenon/Untitled 1.base",
     "Magic/Natural Phenomenon/Untitled.base"

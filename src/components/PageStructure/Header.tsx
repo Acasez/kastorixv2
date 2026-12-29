@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { routes } from "../../routes/config";
+import { createLoreNavigation, routes } from "../../routes/config";
 import type { RouteNode } from "../../routes/config";
 
 function isVisible(node: RouteNode): boolean {
@@ -12,9 +13,26 @@ interface NavItemProps {
 }
 
 function NavItem({ item, depth }: NavItemProps) {
-  const visibleChildren = (item.children ?? []).filter(isVisible);
-  const hasChildren = visibleChildren.length > 0;
+  const isLoreItem = item.path === "/kastorixv2/lore" && depth === 0;
+  const [loreChildren, setLoreChildren] = useState<RouteNode[]>();
+  const [isLoadingLore, setIsLoadingLore] = useState(false);
+  const children = isLoreItem ? loreChildren ?? [] : item.children ?? [];
+  const visibleChildren = children.filter(isVisible);
+  const hasChildren = isLoreItem || visibleChildren.length > 0;
   const header = item.header || "Dashboard";
+  const loadLoreNavigation = async () => {
+    if (!isLoreItem || loreChildren || isLoadingLore) return;
+
+    setIsLoadingLore(true);
+    try {
+      const { loreDocuments } = await import("../../data/lore");
+      setLoreChildren(createLoreNavigation(loreDocuments));
+    } catch (error) {
+      console.error("Failed to load Lore navigation", error);
+    } finally {
+      setIsLoadingLore(false);
+    }
+  };
   const linkClassName = `block text-text-light no-underline whitespace-nowrap overflow-hidden text-ellipsis transition-all duration-300 hover:text-gray-300 [&.active]:font-bold ${
     depth === 0 ? "" : "px-4 py-2 hover:bg-gray-800"
   }`;
@@ -26,6 +44,8 @@ function NavItem({ item, depth }: NavItemProps) {
           ? "grow text-center px-4 py-2.5 text-xl max-md:w-full max-md:text-left md:max-[1080px]:flex-initial md:max-[1080px]:min-w-30 md:max-[1080px]:text-base md:max-[1080px]:px-2.5 md:max-[1080px]:py-2"
           : "w-full text-left text-base"
       } ${hasChildren ? "[&:hover>ul]:block [&:focus-within>ul]:block" : ""}`}
+      onMouseEnter={loadLoreNavigation}
+      onFocus={loadLoreNavigation}
     >
       {hasChildren ? (
         <div className="flex items-center justify-center gap-1 max-md:justify-start">
@@ -76,6 +96,9 @@ function NavItem({ item, depth }: NavItemProps) {
               depth={depth + 1}
             />
           ))}
+          {isLoreItem && isLoadingLore && visibleChildren.length === 0 && (
+            <li className="px-4 py-2 text-sm">Loading lore…</li>
+          )}
         </ul>
       ) : null}
     </li>
