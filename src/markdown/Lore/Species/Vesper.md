@@ -4,7 +4,6 @@ aliases:
   - vesper
   - vespers
 tags:
-  - update
   - PlayerSpecies
 ---
 **Average Lifespan**: 45 years
