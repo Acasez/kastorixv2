@@ -1,6 +1,6 @@
 **Location:** Central Jadiar
 **Size:** Large
-**Government:**  Arcane Conclave
+**Government:** Arcane Conclave
 **Species:** Mostly nagas
 **History:** Old, founded in 254 PD
 ### Overview

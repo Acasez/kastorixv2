@@ -4,7 +4,7 @@ aliases:
   - battlemages
 ---
 ### Overview
-Battlemages are fundamentally spellcasters employed in warfare. This most often [[Adept|adepts]] and [[Magus|magi]] as apprentice level magic is too weak to be efficient in combat and [[Archmage|archmages]] are rare. Battlemages have been part of battlefields for as long as they have existed, though their roles has shifted as new spells, tactics and technologies have been developed. 
+Battlemages are fundamentally spellcasters employed in warfare. These are most often [[Adept|adepts]] and [[Magus|magi]] as apprentice level magic is too weak to be efficient in combat and [[Archmage|archmages]] are rare. Battlemages have been part of battlefields for as long as they have existed, though their roles has shifted as new spells, tactics and technologies have been developed. 
 ### Artillery
 One of the main purposes of battlemages has often been to stand in the backlines and cast powerful spells, serving a similar role to artillery pieces. This marks them as important targets for the enemy to take out via sharpshooters and assassins. 
 

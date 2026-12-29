@@ -1,5 +1,5 @@
 ### Overview
-The **Cobalt Wave** is the brainchild of eccentric industrialist and renowned artficer Enrike Thalsen, who dedicated much of his later life and vast fortune to its creation. Unlike many of his contemporaries who focused on the skies and built airships, Thalsen envisioned a different frontier—the depths of the ocean.
+The **Cobalt Wave** is the brainchild of eccentric industrialist and renowned artificer Enrike Thalsen, who dedicated much of his later life and vast fortune to its creation. Unlike many of his contemporaries who focused on the skies and built airships, Thalsen envisioned a different frontier—the depths of the ocean.
 ### Design and Construction
 Cobalt Wave stands as one of the first, and certainly the grandest, submarine on Kastorix, capable of traveling both under and on the sea. This technological marvel features:
 - **Adamantium-Reinforced Hull:** Providing unmatched durability and strength, ensuring the vessel's safety even under the most challenging conditions.

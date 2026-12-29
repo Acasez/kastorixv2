@@ -3,6 +3,8 @@ aliases:
   - dragonkin
   - dragonkins
   - Dragonkins
+tags:
+  - PlayerSpecies
 ---
 **Average Lifespan:** 70 years  
 **Size:** 1.6-2.2 meters  

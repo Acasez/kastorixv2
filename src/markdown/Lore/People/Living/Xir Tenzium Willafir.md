@@ -1,3 +1,7 @@
+---
+tags:
+  - Hidden
+---
 **Species:** Lich (Previously Human)
 **Occupation:** Cult Leader/Archmage
 **Birthplace:** 

@@ -7,6 +7,3 @@ Revonia is more rural and less industrialized than the rest of the Draconium. Wh
 ### **Notable Regions**
 - **Valadir**: The regional capital, located on the western coast, famed for its port and festivals.
 - Drasinia: The northern forest, a national park of largely uninhabited land with some rare creatures, especially now after the Breach. 
-### Biodiversity
-- Fauna: 
-- Flora: 

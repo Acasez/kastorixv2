@@ -1,7 +1,7 @@
 ---
 tags:
   - Naga
-  - ToWrite
+  - todo
 ---
 **Species:** [[Naga]]
 **Occupation:** High king of [[Theze]]

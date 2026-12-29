@@ -1,6 +1,7 @@
 ---
 aliases:
   - brannur
+  - playable
 ---
 **Average Lifespan:** 70 years
 **Size:** 1.7-2.3 meters

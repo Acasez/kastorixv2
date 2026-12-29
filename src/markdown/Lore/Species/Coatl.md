@@ -1,3 +1,7 @@
+---
+tags:
+  - update
+---
 **Average Lifespan:** 200 years
 **Size:** 2-3 Meters
 **Rarity:** Very Rare

@@ -36,7 +36,7 @@ Summons a towering wall of fire that blocks passage and burns any enemies that a
 ##### Inferno
 One of the four great destructive spells, Inferno engulfs a massive area in a raging firestorm. The spell creates an unrelenting blaze that consumes everything in its path, leaving only scorched land behind. Casting Inferno requires immense mana and control, and its use is often restricted due to the level of destruction it causes.
 ### Air Connected Creatures
-- **[[Phoenix]]**: 
+- **[[Phoenix]]**: Phoenixes are powerful magical birds with a strong connection to fire and the ability to reincarnate into an egg upon dying.
 - **Nessarim**: Small fire elementals common in **the ashen lands** in central Santsim. These mischievous creatures take on various shapes, often resembling small animals made of living flame. While they are not overtly hostile, they have a penchant for setting things on fire, making them troublesome in populated areas. They can be warded off with water or trapped in magic circles, though they will flee if faced with a serious threat.
 ### Famous Pyromancers
 - **[[Reitul]], the phoenix**: One of the archmages on Ishyin's council, Reitul is a brannur who is soulbonded with a phoenix. Known for his unparalleled mastery of fire magic, he has a reputation for devastating combat spells, though he also excels in using fire’s regenerative properties. His affinity with the phoenix makes him a symbol of rebirth and resilience.

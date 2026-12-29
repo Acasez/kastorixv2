@@ -1,7 +1,6 @@
 ---
 tags:
   - Nation
-  - Regional Power
   - Monarchy
 ---
 **Location:** Central [[Santsim]]

@@ -13,4 +13,3 @@ Nessarim are small fire elementals common in [[Ashen Lands]] in central Santsim.
 [[Shades]] are enigmatic elementals made from the aspect of shadow. They appear to have a connection to memories of the dead and secrets long gone. Shades often behave erratically and may attack some, and help others. They are known to whisper secrets in earie voices, making them one of the few elementals that can speak, though they are not coherent enough to hold conversations.   
 #### Elder Elementals
 Elder Elementals are not a single species, but a class for old, powerful elementals.  Those often gain greater intelligence than common elementals, but their way of acting is different than mortals. It's unclear weather or not elementals can die of old age. Certain elder elementals bind themselves to geographic areas, and gain a measure of control in their region. [[Father Flame]] of mount Ranoz is an example
-### Interaction with Other Species

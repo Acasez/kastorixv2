@@ -1,3 +1,7 @@
+---
+tags:
+  - todo
+---
 **Location:** Western Avijor
 **Size:** Medium
 **Military Strength:** Moderate

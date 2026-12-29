@@ -17,7 +17,7 @@ Summons a cool breeze that refreshes or soothes. A common spell in hot climates 
 ##### Wind Wall
 Creates a solid barrier of whirling wind that deflects arrows, small projectiles, and slows down those who attempt to cross it.
 ##### Levitate
-Allows a mid-sized object or creature to float freely, moving slowly through the air. Popular among the [[Aruna|aruna]] since its allow them to fly with their wings.
+Allows a mid-sized object or creature to float freely, moving slowly through the air. Popular among the [[Aruna|aruna]] since its allows them to fly with their wings.
 ##### Tailwind
 Summons a burst of wind behind the caster or target, greatly enhancing movement speed in the direction of the wind. Often used in travel or to outmaneuver foes in combat.
 ##### Air Bubble

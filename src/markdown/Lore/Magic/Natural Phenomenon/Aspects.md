@@ -4,9 +4,14 @@ aliases:
   - aspects
 ---
 ### Aspects of Magic
-There are 15 known aspects of magic, discovered and mapped out by scholars and mages. Aspects are fundamental to all magic, though their theoretical knowledge is most useful for [[Wizardry|wizards]]. Many [[Artifice|artificers]] and [[Alchemy|alchemy]] also utilize knowledge of aspects when experimenting and testing. All aspects, besides Arcane, are tangible, physical things.
+There are 10 known aspects of magic, discovered and mapped out by scholars and mages. Aspects are fundamental to all magic, though their theoretical knowledge is most useful for [[Wizardry|wizards]]. Many [[Artifice|artificers]] and [[Alchemy|alchemy]] also utilize knowledge of aspects when experimenting and testing. All aspects, besides Arcane and void, are tangible, physical things.
 
 [[Sorcery|Sorcerers]] don't need theoretical knowledge of magic to cast it, but are bound to the aspect they are attuned to. Therefore, knowledge of the aspects and their connected magic can be very useful for them. A Sorcerer's attunement also prevents them from casting any magic connected to their opposite aspect should they learn wizardry. [[Soulbinding|Soulbound]] individuals will find that their connection to a magical creature influences their magic and makes channeling an aspect opposite their bound creature difficult.
+
+There is also a large number of lesser aspects that cannot be attuned to, but may be incorporated into spells and artifice. 
+#### Fundamental Aspects
+- **[[Arcane - Aspect|Arcane]]** - Opposite: Void. Cannot be Attuned to.
+- Void - Opposite Arcane. Cannot be Attuned to.
 #### Primal Aspects
 - **[[Arcane - Aspect|Arcane]]** - No known opposite. Cannot be Attuned to.
 - **[[Fire - Aspect|Fire]]** --- Opposite: Water
@@ -19,13 +24,13 @@ There are 15 known aspects of magic, discovered and mapped out by scholars and m
 - **[[Darkness - Aspect|Darkness]]** --- Opposite: Light
 - **[[Light - Aspect|Light]]** --- Opposite: Darkness
 #### Lesser Aspects
-- **[[Ice - Aspect|Ice]]** --- Opposite: Magma 
+- **Ice** --- Opposite: Magma 
 - **Magma** --- Opposite: Ice
-- **[[Bone - Aspect|Bone]]** --- Opposite: Wood 
+- **Bone** --- Opposite: Wood 
 - **Wood** --- Opposite: Bone
 - **Crystal** --- Opposite: Acid
 - **Acid** --- Opposite: Crystal
-Some scholars theorize that the [[Void Creatures]] are connected to a previously unknown Void aspect, which would be the opposite of Arcane.
+- **Gravity** --- Opposite Unknown
 ### Applications and Implications
 #### Wizards
 Wizards often study aspects to refine their spellcasting. Understanding the nature of each aspect allows them to craft spells with greater precision and effectiveness. Many spells combine different aspects like using Fire and Water to create steam or Metal and Light to make metallic surfaces glow. Advanced spells might use three or more aspects.

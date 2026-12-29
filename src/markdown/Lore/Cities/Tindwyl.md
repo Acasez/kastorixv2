@@ -1,10 +1,10 @@
 **City State**
-**Location:** Northwestern [[Meibor]], previously southern [[Avijor]]  
+**Location:** Northwestern Meibor, previously southern Avijor
 **Size:** Small, densely populated  
 **Military Strength:** Powerful  
 **Government:** City council  
 **Trade:** Trades in magical artifacts  
-**Species:** Mainly [[Gnome]], now [[Null Gnomes]]  
+**Species:** Mainly Gnome, now Null Gnomes  
 **History:** Fairly old
 ### Overview
 Tindwyl is a unique case; a surviving gnomish city state now located in Meibor. When the breach came, Tindwyls citizens attempted something no other city could and teleported the center of the city across the ocean to Meibor. This teleportation, while successful, drained the magic of all its gnomish inhabitants, turning them into Null Gnomes.

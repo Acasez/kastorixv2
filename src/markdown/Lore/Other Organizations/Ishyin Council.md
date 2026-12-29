@@ -4,6 +4,8 @@ aliases:
   - Council
   - ishyin council
   - Ishyin council
+tags:
+  - todo
 ---
 **Location:** Ishyin Academy
 **Size:** Very Small, 5 people.

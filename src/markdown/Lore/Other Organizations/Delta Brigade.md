@@ -1,3 +1,7 @@
+---
+tags:
+  - todo
+---
 **Location:** 
 **Size:** Small
 **Military Strength:** Medium

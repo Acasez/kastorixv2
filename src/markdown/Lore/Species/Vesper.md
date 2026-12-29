@@ -3,6 +3,9 @@ aliases:
   - Vesper
   - vesper
   - vespers
+tags:
+  - update
+  - PlayerSpecies
 ---
 **Average Lifespan**: 45 years
 **Size:** 1.3 - 1.6 meters

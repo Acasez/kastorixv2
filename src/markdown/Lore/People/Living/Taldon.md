@@ -1,3 +1,7 @@
+---
+tags:
+  - todo
+---
 **Species:** Yirte
 **Occupation:** Archmage, Skyreach council advisor
 **Birthplace:** [[Skyreach]]

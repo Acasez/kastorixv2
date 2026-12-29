@@ -1,3 +1,7 @@
+---
+tags:
+  - todo
+---
 **Constructed:** Staged for 1382, initially set for 1375
 **Size:** 350 Meters
 **Purpose:** Capital ship, dreadnaught

@@ -1,5 +1,3 @@
-
-![[Kastorix 2.6.png]]
 ### Overview
 Kastorix is a large, blue moon with multiple continents, orbiting the gas giant of [[Teivis]]. Kastorix is home to many sapient [[Sapients|species]] and civilizations, the most advanced of which who are in the middle of a industrial revolution. Kastorix is smaller than most planets, but has a dense core of [[Adamantium|adamantium]] that gives it gravity similar to many terrestrial planets. It is one of the largest moons of the many orbiting Teivis. 
 

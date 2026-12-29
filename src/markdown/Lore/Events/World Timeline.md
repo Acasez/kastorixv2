@@ -1,11 +1,10 @@
 ---
 aliases:
   - world timeline
----
----
 tags:
-  - timeline
+  - todo
 ---
+
 ```timeline
 [line-3, body-2]
 

@@ -1,4 +1,4 @@
-**Size:** 10, 308 775 km²
+**Size:** 10 308 775 km²
 ### Overview
 **Avijor** is the northernmost and largest of the continents on [[Kastorix]]. Historically it was composed of many different nations, however after [[The Breach]], only [[The Draconium]] remains standing. Before the breach Avijor had a majority [[Human|human]] population, with a significant amount of [[Gnome|gnomes]], [[Brannur|brannur]], [[Dragonkin|dragonkin]] and [[Yirte|yirte]]. It also had all of Kastorix's [[Elf|elves]] before they vanished in the breach. 
 ### Geography

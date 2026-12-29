@@ -3,6 +3,8 @@ aliases:
   - troll
   - Trolls
   - trolls
+tags:
+  - PlayerSpecies
 ---
 **Average Lifespan:** 95 years 
 **Size:** 1.6-2.1 Meters

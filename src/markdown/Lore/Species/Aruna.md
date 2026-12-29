@@ -3,6 +3,8 @@ aliases:
   - Arunas
   - aruna
   - arunan
+tags:
+  - PlayerSpecies
 ---
 **Average Lifespan:** 70 years  
 **Size:** 1.4-1.7 meters  

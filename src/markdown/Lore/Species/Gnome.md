@@ -5,6 +5,8 @@ aliases:
   - gnome
   - gnomic
   - gnomes
+tags:
+  - PlayerSpecies
 ---
 **Average Lifespan:** 135 years  
 **Size:** 0.9-1.3 meters  

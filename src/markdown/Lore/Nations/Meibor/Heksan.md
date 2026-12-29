@@ -1,4 +1,4 @@
-C**Location:** Northeastern [[Meibor]]
+**Location:** Northeastern [[Meibor]]
 **Size:** 541 000 km²
 **Population:** 18 Million
 **Military Strength:** Moderate, with a focus on defensive strategies

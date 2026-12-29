@@ -3,6 +3,9 @@ aliases:
   - Human
   - human
   - humans
+tags:
+  - update
+  - PlayerSpecies
 ---
 **Average Lifespan:** 75 years
 **Size:** 1.5-2.1 meters

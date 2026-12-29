@@ -1,4 +1,7 @@
-**Mercenary Company**
+---
+tags:
+---
+**Type**: Mercenary Company
 **Location:** Previously central [[Avijor]]. [[Delta Brigade]] based in [[Santsim]]
 **Size:** Small
 **Military Strength:** Powerful

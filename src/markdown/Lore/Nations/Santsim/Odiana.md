@@ -1,8 +1,8 @@
 ---
 tags:
   - Nation
-  - Regional Power
   - Monarchy
+  - RegionalPower
 ---
 **Location:** Southeast [[Santsim]]
 **Size:** 186 000 km²

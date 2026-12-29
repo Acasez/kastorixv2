@@ -1,3 +1,7 @@
+---
+tags:
+  - todo
+---
 **Location:** Renue
 **Size:** Small
 **Military Strength:** Some house guards

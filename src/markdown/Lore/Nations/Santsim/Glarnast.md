@@ -1,8 +1,8 @@
 ---
 tags:
   - Nation
-  - World Power
   - Democracy
+  - WorldPower
 ---
 **Location:** Eastern [[Santsim]]
 **Size:** 337 000 km²

@@ -1,3 +1,7 @@
+---
+tags:
+  - todo
+---
 **Location:** Southwest Avijor
 **Size:** Small
 **Military Strength:** Weak

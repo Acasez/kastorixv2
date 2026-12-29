@@ -1,5 +1,4 @@
-**City**
-**Location:** Northern [[Theze]]
+**Location:** Northern Theze
 **Size:** Medium
 **Government:** City Council
 **Exports:** Fish, coral

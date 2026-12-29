@@ -1,4 +1,3 @@
-![[Meibor 1.0.png]]
 **Size:** 7, 200, 112km2
 ### Overview
 **Meibor** is the southernmost continent of [[Kastorix]] and home to a wide variety of nations and species. It is located south of [[Avijor]] and east of [[Santsim]]. The most populous species on Meibor are [[Naga|nagas]], who thrive in the continent's jungles and deserts. Meibor also has a significant [[Yirte|yirte]] community, primarily inhabiting the continent's southern forests and hills. The continent has minority populations of humans, gnomes and brannur which have grown considerably since [[The Breach]].

@@ -1,3 +1,7 @@
+---
+tags:
+  - todo
+---
 **Species:** Dragonkin
 **Occupation:** Archmage
 **Birthplace:** [[Revonia]], [[The Draconium]]

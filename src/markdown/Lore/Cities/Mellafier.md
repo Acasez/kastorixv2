@@ -1,4 +1,3 @@
-**City**
 **Location:** Central Draconium, Eastern Avijor
 **Size:** Large
 **Exports:** 

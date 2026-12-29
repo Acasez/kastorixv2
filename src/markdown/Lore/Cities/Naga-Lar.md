@@ -1,13 +1,12 @@
-**City**
-**Location:** [[Theze]], Northern Meibor  
+**Location:** Theze, Northern Meibor  
 **Size:** Large, densely populated   
 **Government:** City council  
 **Exports:** Fish, artifice
 **Imports:** Food, 
-**Species:** Mainly [[Naga|Naga]]
+**Species:** Mainly Naga
 **History:** Fairly old
 ### Overview
-Naga-Lar is the second largest city in Theze, located at the mouth of the river [[The Yearning]], which flows through the jungle from [[Lake Yatinue]]. It's a bustling port city renowned for its harbors and trade, serving as a key stopping point for ships before they head upriver to trade with the nations of [[Ellios]] and [[Narrei]]. Naga-Lar is also strategically important as the closest city to **Shadewatch**, the military keep that monitors the island of shadows on the other side of the bay. With the advent of airships, Naga-Lar's traditional port has seen a decline in its former importance, but the city remains a vital economic hub.
+Naga-Lar is the second largest city in [[Theze]], located at the mouth of the river [[The Yearning]], which flows through the jungle from [[Lake Yatinue]]. It's a bustling port city renowned for its harbors and trade, serving as a key stopping point for ships before they head upriver to trade with the nations of [[Ellios]] and [[Narrei]]. Naga-Lar is also strategically important as the closest city to **Shadewatch**, the military keep that monitors the island of shadows on the other side of the bay. With the advent of airships, Naga-Lar's traditional port has seen a decline in its former importance, but the city remains a vital economic hub.
 ### History
 Naga-Lar is an ancient city, founded by a long lost nation. As the name implies it was built by [[Naga]], potentially as a defensive stronghold against other species. It has a strategic position at the mouth of river and is defensible due to the hilly terrain that surrounds it. For a long time it was an independent trade city, before the kingdom of Theze conquered it. 
 

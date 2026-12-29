@@ -1,6 +1,7 @@
 ---
 tags:
-  - Brannur, Human
+  - Brannur
+  - Human
 ---
 **Species:** Half [[Brannur]], Half [[Human|Human]]  
 **Occupation:** Battlemage on [[The Cobalt Wave]], Teacher at [[Ishyin Academy]]  

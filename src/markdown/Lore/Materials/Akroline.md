@@ -22,7 +22,7 @@ Akroline has been used for several hundred years as a means to counter spellcast
 Akroline is highly valued for its unique properties and commands high prices on the market. Its rarity and effectiveness make it a sought-after commodity, both legally and on the black market. Criminal organizations and gangs sometimes use akroline in their operations, leading to stringent regulations and high demand in underground trade.
 ### Variants and Rarity
 There are several known variants of Akroline, each with slightly different properties:
-- **Pure Akroline:** The most potent form, found in the deepest and most mana-devoid caves. It is highly effective but extremely rare.
+- **Pure Akroline:** The most potent form, found in the deep and mana-devoid caves. It is highly effective but extremely rare.
 - **Lesser Akroline:** More common and less potent, found in caves with some ambient mana. It is still effective but it doesn't fully prevent skilled spellcasters from spellshaping.
 - **Synthetic Akroline:** Attempts to grow akroline in laboratories have had limited success. Grown akroline is so far more expensive than natural akroline, but perhaps over time it will become cheaper.
 ### Research and Development

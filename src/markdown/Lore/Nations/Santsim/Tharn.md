@@ -1,7 +1,6 @@
 ---
 tags:
   - Nation
-  - Regional Power
   - Commune
 ---
 **Location:** Northern [[Santsim]]

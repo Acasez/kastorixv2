@@ -1,3 +1,8 @@
+---
+tags:
+  - stub
+  - Elemental
+---
 **Species:** Elder fire elemental
 **Birthplace:** Unknown
 **Age:** Unknown

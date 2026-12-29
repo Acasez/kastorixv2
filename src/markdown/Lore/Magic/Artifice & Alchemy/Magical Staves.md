@@ -4,6 +4,8 @@ aliases:
   - magical staves
   - channeling staff
   - battlestaff
+tags:
+  - update
 ---
 ### Overview
 Magical staves, or staffs, have long been an iconic weapon of choice for [[Wizardry|wizards]] and other spellcasters throughout the history of Kastorix. Despite their iconic status, magical staves are actually rarely used in everyday spellcasting. Most spellcasters prefer to keep their hands free, as staves offer few practical benefits for general use. However, when employed, staves serve specialized and significant roles. The two primary types of magical staves are **channelling staves** and **battlestaves**, each designed for specific magical purposes.

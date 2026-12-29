@@ -3,6 +3,8 @@ aliases:
   - Naga
   - naga
   - nagas
+tags:
+  - PlayerSpecies
 ---
 **Average Lifespan:** 100 years  
 **Size:** 1.5-2.1 meters  

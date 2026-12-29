@@ -1,4 +1,8 @@
-**Outlaw Group**
+---
+tags:
+  - todo
+---
+**Type**: Outlaw Group
 **Location:** The [[Mistlands]], Meibor
 **Military Strength:** Weak
 **Government:**  

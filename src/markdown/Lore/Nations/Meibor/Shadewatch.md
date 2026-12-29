@@ -1,3 +1,7 @@
+---
+tags:
+  - todo
+---
 **Location:** [[Island of Shadows]], north of Meibor
 **Size:** Small
 **Military Strength:** Weak, but defended
