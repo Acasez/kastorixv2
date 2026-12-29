@@ -57,7 +57,7 @@ export function LoreInfobox({ population, document }: LoreInfoboxProps) {
         <section className="mx-5 border-t-2 border-blue-600 py-4">
           <dl className="space-y-2 text-center">
             <div>
-              <dt className="inline font-semibold">Playable size: </dt>
+              <dt className="inline font-semibold">Size: </dt>
               <dd className="inline">{playableSpecies.size}</dd>
             </div>
             <div>

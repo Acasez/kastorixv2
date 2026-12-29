@@ -1,3 +1,9 @@
+---
+aliases:
+  - shyvarjarna
+  - shyvarjarnan
+  - spiderfolk
+---
 **Average Lifespan:**  150 years
 **Size:** 2.5-3.5 Meters
 **Rarity:** Rare

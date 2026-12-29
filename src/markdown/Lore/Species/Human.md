@@ -4,14 +4,13 @@ aliases:
   - human
   - humans
 tags:
-  - update
   - PlayerSpecies
 ---
 **Average Lifespan:** 75 years
 **Size:** 1.5-2.1 meters
 **Rarity:** Uncommon
 ### Overview
-Humans used to be most common species in [[Kastorix]] before [[The Breach]], who lived in great numbers in countries and cities across Avijor. When those countries fell some made it to Meibor or Santsim, but many died. Humans are diverse in appearance, with a wide range of skin, hair, and eye colors. Known for their physical versatility and ability to adapt to various environments, humans have a remarkable endurance, allowing them to sustain prolonged physical activity longer than many other species.
+Humans used to be most common species in [[Kastorix]] before [[The Breach]], who lived in great numbers in countries and cities across Avijor. When those countries fell some made it to Meibor or Santsim, but many were lost. Humans are diverse in appearance, with a wide range of skin, hair, and eye colors. Known for their physical versatility and ability to adapt to various environments, humans have a remarkable endurance, allowing them to sustain prolonged physical activity longer than many other species.
 ### Physical Characteristics
 Humans are diverse, standing between 1.5-2.1 meters and with differing features.  
 ### History
@@ -22,19 +21,8 @@ Before The Breach, most humans lived in one of the central nations of Avijor, al
 #### Community Structure
 Humans have historically led many communities on all three continents, especially Avijor and Santsim. 
 #### Settlements
-TODO
+Humans settlements were found all throughout Avijor, in many different styles and constructions. 
 ### Economy and Craftsmanship
-TODO
-### Religion and Beliefs
-TODO
-### Daily Life and Practices
-#### Education
-TODO
-#### Art and Music
-TODO
-### Interaction with Other Species
-TODO
-### Military and Defense
-TODO
+Humans are great traders and many make great journeys to sell their wares. Before Avijor fell human merchants were the only link between the gnomish city states and the elven lands, and grew wealthy on the trade. 
 ### Magic
 While none of the human-founded magical academies were as large or famous as Ishyin Academy, several notable institutions existed. Many mages who escaped from these academies now teach at Ishyin. Humans practice all kinds of magic, including wizardry, alchemy and artifice. Though they may not be masters of any single discipline, their flexibility and adaptability are unparalleled.
