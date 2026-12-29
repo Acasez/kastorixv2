@@ -99,7 +99,7 @@ export default function SpellsSection() {
             attunedBonus={attunedBonus}
             selectedSpells={spells.filter(
               (spell) =>
-                spell.rank === `(${rank.rank}) ${rank.name}` &&
+                spell.rank === rank.name &&
                 character.knownSpells.includes(spell.name),
             )}
             onAddSpell={(rankName) => openSpellModal(rankName)}
