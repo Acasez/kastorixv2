@@ -1,0 +1,18 @@
+### Overview
+The Shattered Isles is a large archipelago located to the northeast of [[Meibor]] in [[Kastorix]]. Known for its breathtaking landscapes, volatile environment, and the unique avian species known as the [[Aruna]], who live in decentralized flocks united by  [[The Windsong Conclave]], these islands are both a mystery and a marvel to the wider world. 
+### Geography
+The Shattered Isles are a collection of hundreds of islands of varying sizes, seemingly formed by intense volcanic activity and geological upheavals. The islands are characterized by their dramatic cliffs, jagged rock formations, and lush greenery. Volcanic activity is a constant presence, with active volcanoes frequently altering the landscape and contributing to the rich mineral deposits found throughout the region. The seas around the isles are notoriously stormy and unpredictable, making navigation treacherous for outsiders.
+
+The islands are also known for their unique and often extreme weather patterns. Strong winds and updrafts are common, which the native aruna have adapted to for gliding. These conditions also support a diverse range of flora and fauna, many of which are endemic to the Shattered Isles. The volcanic soil is incredibly fertile, supporting a variety of plant life, while the surrounding waters teem with marine life, providing abundant resources for the aruna.
+### Inhabitants: The Aruna
+The primary inhabitants of the Shattered Isles are the aruna, an intelligent avian species with colorful feathers and bird-like features. They live in small nations or clans, known as flocks, each typically occupying its own island or group of islands. The aruna are highly adapted to their environment, using their wings to glide between islands and their webbed feet to swim efficiently.
+
+The aruna have a rich culture and society, with settlements characterized by vertical architecture designed for gliding. Their buildings, made from the basalt-like rock and materials derived from processed seaweed and coral, often feature spires and towers. 
+### Ruins and Ancient Mysteries
+Scattered across the Shattered Isles are mysterious ruins, remnants of a long-lost civilization with unique technology and artifice not seen elsewhere. These ruins include crumbling towers, ancient structures, and intricate carvings, hinting at a once-great culture. While there are some of these [[The Remnant|remnant]] ruins all over Kastorix, they are far more concentrated on the Shattered Isles. 
+
+The Aruna, who possess the most knowledge about these ruins, incorporate some of their architectural styles into their own buildings. They hold numerous theories about the original builders, seeing the ruins as a testament to the grandeur of their predecessors. Some believe the much of the archipelago itself was once one island that shattered in some grand event.
+### Challenges and Isolation
+Living in the Shattered Isles is not without its challenges. The volatile environment, with its frequent volcanic eruptions and unpredictable weather, demands constant vigilance and adaptation. The rough seas of [[The Galeward]] to the west of the isles further isolate the Aruna from the rest of Kastorix, limiting their interaction with other species and slowing technological and magical advancements.
+
+Despite these challenges, the Aruna have developed a rich and resilient society, thriving in harmony with their unique environment. They maintain a cautious but generally peaceful relationship with other species, preferring to stay out of world affairs.

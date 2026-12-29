@@ -1,0 +1,6 @@
+### Overview
+War Walkers are a designation for [[Golems|golems]] made for war larger than 5 meters. War walkers size and protective runework make them true terrors on the battlefield, that can charge through formations and shrug off spells and bombardment. Rich nations often make use of war walkers as elite vanguards to shatter armies and deal with monsters. 
+
+While their is no concrete definition of War Walkers they tend to be made of hard metal, either treated steel or magical metals like [[Adamantium|adamantium]], [[Orichalcum|orichalcum]] or even [[Mithril|mithril]]. They require huge mana cores and high quality runes to sustain them, making them extremely costly and valuable. Many war walkers are further reinforced with anti magic runes. 
+### Weaknesses
+War Walkers while tough, aren't impenetrable, and their central golem core is an obvious weak point. While it's often given extra protection, disabling a golem core will disable the golem. Another weak point is the golems artificer or overseer, as war walkers cannot operate independently. During the Thezan wars of expansion, three golem overseers were assassinated, causing their walkers to be disabled on the battlefield.    

@@ -1,0 +1,25 @@
+---
+aliases:
+  - attunement
+  - sorcerer
+  - sorcerers
+  - sorcery
+---
+### Overview
+Sorcery, also known as **attuned casting**, is a form of spellcasting that uses individual's connection to a specific [[Aspects|aspect]]. This connection is called an attunement, and is a link via their [[Souls|soul]] to one of the aspects of magic. Roughly 1 in 10 sapients are born attuned to an aspect, making them special but still relatively common. This ratio varies by species; for instance, all [[Dragon|dragons]] are attuned to an element, while no [[Gnome|gnomes]] are born attuned. Some claim that it is possible to artificially gain attunement through certain rituals, but there is little proof of this. A small number of individuals have also become attuned by absorbing high amounts of elemental energy, though this method is risky and can lead to mana poisoning or death.
+### Types of Attunements
+Sorcery is linked to one specific magical aspect, which differs for each sorcerer. The four primal aspects—**earth**, **air**, **water**, and **fire**—are the most common attunements, with roughly two-thirds of all attuned individuals connected to one of these. Other attunements are connected to secondary aspects such as metal, darkness, ice, light, or wood.
+### Powers and Abilities
+Attuned individuals can innately channel a small amount of power, such as lifting a bit of earth or intensifying a flame, allowing them to use their aspect as if they were an apprentice mage. More powerful sorcery requires practice and intense training, though their connection to their aspect means sorcerers don't need to understand the magical theory. Sorcerers that train can reach the level of adept or magi in their field of magic, and there are very rare examples of sorcerers casting archmage rank spells. Training to use an attunement does not require formal education or deep magical theory, unlike wizardry, making it more accessible, especially in rural regions.
+
+Although all types of magic can be performed through wizardry, sorcerers channel their connected aspect more efficiently due to their attunement. This allows them to cast more powerful spells and continue fighting for longer periods. In contemporary times, many attuned also study wizardry and learn magic beyond their attunement. Historically, individuals who did this were referred to as **arcanists** and were known for their great power. Today, with the expansion of magical academies and advancements in spellcraft, most attuned who aspire to be spellcasters practice wizardry, as limiting oneself to one aspect of magic is generally a bad idea. 
+### Limitations
+Attunements come with the downside of preventing the attuned from casting any magic related to their aspect's opposite. For example, a fire-attuned individual can never cast water magic. 
+### Societal Impact
+The role and perception of attuned individuals vary between species and cultures. Generally, attuned are often praised in society. Earth-attuned individuals help build roads, while fire and metal attuned make excellent smiths. Throughout history, groups of sorcerers have been used as powerful army units, as battlemages are often costly to hire. However, with the expansion of institutions like [[Ishyin Academy]], wizardry has become more common and influential. Recent advances in [[Artifice|artifice]] and the development of [[Runegun|runeguns]] have also changed military strategies and the roles of sorcerers within them.
+### Cultural Significance
+In many cultures, attuned individuals hold a significant place of honor. They are sometimes seen as gifts from the gods or as individuals with a special destiny. Ceremonies and rites of passage for attuned individuals are common, marking their entry into their roles as defenders, builders, and leaders within their communities. The presence of attuned individuals can also influence local economies and social structures, as their unique abilities are integrated into various aspects of daily life and industry.
+### Integration with Modern Magic
+With the proliferation of magical academies and the integration of wizardry into many aspects of society, the traditional roles of attuned individuals are evolving. The ability to combine the innate power of sorcery with the versatility of wizardry has led to new forms of magical practice and innovation. This blending of disciplines is fostering a new generation of spellcasters who are redefining the boundaries of what is possible with magic.
+### Future Prospects
+As magical research continues to advance, the understanding and utilization of attunements are likely to evolve. Efforts to artificially induce attunements or enhance existing ones through technological means are areas of active research. Additionally, the ongoing development of magical tools and weapons, such as runeguns, will continue to shape the role of sorcery in both civilian and military contexts. 

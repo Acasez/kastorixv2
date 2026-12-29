@@ -1,0 +1,17 @@
+### Overview
+The Galeward is a tumultuous region of seas southeast of [[Avijor]], northeast of [[Meibor]], and west and north of [[The Shattered Isles]]. It's notorious for its frequent magical storms and dangerous wildlife, which severely disrupt travel and limit contact with the Shattered Isles.
+### Storms
+While fierce storms are common across the seas of [[Kastorix]], the Galeward's tempests are supernatural in nature. These storms are intensely charged with [[Mana|mana]], creating an unpredictable and hazardous environment. The exact cause of these storms remains a mystery, but their intensity is unmatched, often producing violent winds, torrential rains, and lethal lightning. Few ships, whether maritime or airships, have successfully navigated through these storms. Some daring scavengers have managed to loot old wrecks at the edges of the Galeward during brief periods of relative calm, but the weather is never truly still.
+### Magical Creatures
+The Galeward is home to many magical creatures, some of which are unique to its waters. Among these are:
+- **Sea Serpents:** Massive, serpentine creatures that can coil around smaller ships and crush them with ease. Their scales are resistant to both physical and magical attacks.
+- **Aquatic Hydras:** The aquatic variants of the common [[Hydra]] are larger and more serpentine. With multiple heads and potent regeneration they are very dangerous
+- **[[Storm Wyrm]]:** Legendary creatures that seem to be born from the storms themselves. These wyrms can harness the power of the tempest, striking with lightning and controlling winds. They are incredibly rare and feared by all who sail the Galeward.
+### Impact on the shattered isles
+The Galeward effectively isolates the [[The Shattered Isles]] from most directions, cutting off regular travel and trade routes. This isolation has preserved many unique cultures and species on the Isles but has also limited their access to resources and technologies from the mainland.
+
+In recent times, the nation of [[Deshir]] on the easternmost part of Meibor has grown wealthy by establishing a risky but profitable trade route to the Shattered Isles, importing rare goods and materials that are highly sought after in [[Meibor]] and beyond. Deshir's traders and navigators have become experts at navigating the periphery of the Galeward, timing their voyages to coincide with the rare periods of relative calm.
+### Theories and Research
+Scholars and mages have long been fascinated by the Galeward, proposing various theories to explain its supernatural storms. Some believe the region sits atop a series of powerful mana nodes or ancient magical artifact buried deep beneath the ocean floor, perhaps to do with [[The Remnant]]. Expeditions have been launched to uncover the truth, but few have returned with conclusive evidence, and many have not returned at all.
+### Exploration and Scavenging
+Despite the dangers, the potential riches hidden within the Galeward attract adventurers and scavengers. Wrecked ships from various eras, laden with valuable cargo, lie scattered across the seabed. These sunken treasures include enchanted artifacts, precious metals, and rare alchemical ingredients. Scavengers who brave the perils can make fortunes, but many lose their lives to the storms or the creatures that inhabit the waters.

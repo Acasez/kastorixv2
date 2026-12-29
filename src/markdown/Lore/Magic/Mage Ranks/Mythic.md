@@ -1,0 +1,6 @@
+### Overview
+While the [[Archmage]] rank is typically regarded as the pinnacle of magical power, scholars have sometimes found cause to theorize a rank beyond for true mythical feats. This includes events such as [[Sideros Worldskeeper]] sinking an entire island into the sea or [[Seiana]] holding off multiple other archmages at once. These are often referred to as Mythic Level Spellcasters, and wield magic beyond any other.
+
+Mythic level is not a rank one can achieve like the other mage ranks, but rather a designation placed on such individuals. Generally this refers to historical mages, but some modern mages have been discussed too. [[Hezeroth]] one of the draconic champions, who sacrificed himself to take down a Void Colossi, has been theorized to have been at that level due to sheer scale of magic present during the battle. [[Uxima]] of colors, due to her mastery of the Simulacra spell has also been theorize to be at or at least be able to reach Mythic rank.
+
+Mythic level has also been discussed in regards to possible immortals. While no confirmed immortals exists, there has always been rumors of Liches and True Potions of Aging. Immortality would most certainly bring enough time to reach ranks beyond even archmages, and would therefore be at mythic levels.

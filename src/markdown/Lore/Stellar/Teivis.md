@@ -1,0 +1,2 @@
+### Overview
+Teivis is the great orb in the night, the gas giant that [[Kastorix]] orbits. The shadebringer and source of [[The Breach]]. It can be seen both day and night for the people of Kastorix who are used to it's presence. 

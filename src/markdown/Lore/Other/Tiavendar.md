@@ -1,0 +1,4 @@
+### Overview
+Tiavendar is a martial art developed by the [[Aruna|aruna]] of the [[The Windsong Conclave]]. It mixes hand to hand combat with magic, and focused on speed, agility and powerful attacks. At higher levels it uses [[Air - Aspect|air]] magic to enhance the users speed, and [[Compressed Spells|compressed spells]] to damage powerful opponents. Tiavendar is one of the most well known martial arts on Kastorix its techniques have been studied by many. 
+
+Tiavendar is effective at fighting against other mages and creatures with powerful [[Auras|auras]] as its physical contact magic can negate much of defensive impact of auras. Tiavendar masters have defeated [[Magus|magi]] and on rare occasions [[Archmage|archmages]] in duels, and many [[Magical Academies|magical academies]] have looked to begun teaching it. While powerful, its less effective in battle against armies or powerful magical creatures and rarely seen in warfare.  

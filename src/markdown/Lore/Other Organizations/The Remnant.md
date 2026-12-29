@@ -1,0 +1,12 @@
+### Overview
+The Remnant is the common name for the precursor civilization that lived on [[Kastorix]] around 2,500 years ago. Despite having settlements across all the continents and advanced technology, little is known about them. Remnant ruins, made of an extremely tough, unknown black stone, are particularly dense on [[The Shattered Isles]]. The island nation of [[Horizon]] is renowned for its use of Remnant technology.
+### Ruins
+Remnant ruins can be found throughout Kastorix, primarily near mountains and coasts. These structures are made from a black rock-like material that is extraordinarily tough and resistant to physical damage, magic, and the elements. Exploration of the ruins has been limited due to their isolated locations and nearly impassable walls. Some ruins have been breached using heavy explosives and powerful spells, but this is rare due to the high cost, required skills, and potential damage to the structures.
+
+The ruins are particularly concentrated on The Shattered Isles, leading some to believe this area may have been the Remnant's homeland. The structures are often blocky and oddly shaped, with large towers and square rooms at strange angles. They appear to lack decoration, but some feature fading green symbols, often in circular or geometric patterns. It's believed these symbols were once more common but have faded over time.
+### The Remnant
+Very little is known about the Remnant, including their identity and fate. It is unclear whether they were an ancient species currently on Kastorix or some other unknown species. Due to the size of corridors and doors, they are believed to have been humanoid and similar in size to contemporary species on Kastorix.
+
+Horizon is known for its knowledge about the Remnant, but they are very secretive. Similarly, the legendary mercenary company [[Spears Legacy]] is thought to have a possible connection to the Remnant, but their vault and leadership were lost after [[The Breach]]. Other's believe that the archmages of [[Ishyin Academy]] have some information about the remnant that keep hidden from the world.
+### Relics
+Some missions to explore the ruins have uncovered strange and powerful relics and devices. These relics are highly valued by scholars and various factions, often fetching high prices. Some relics are kept in vaults of different nations, while others have been lost or destroyed. The discovered relics have inspired multiple technologies and spells, though much of the Remnant's technology remains unknown to the world.

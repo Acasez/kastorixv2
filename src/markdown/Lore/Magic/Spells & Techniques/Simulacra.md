@@ -1,0 +1,10 @@
+### Overview
+Simulacra is the a famous [[Archmage|archmage]]-rank arcane spell that allows the caster to form a copy of them of condensed mana. Simulacra is known to be a very complex spell, requiring extremely high skill at mana shaping, and knowledge of a variety of fields including soul and mind magic. 
+
+The copies created with the spell are generally designed to resemble the caster, and if perfectly shaped can be hard to differentiate from it. Creating a simulacra often takes multiple hours of intense concentration, though experience users of the spell can speed up the process. The process of making a simulacra creates a magical copy of the casters mind which controls it, allowing them to act autonomously from the caster. Simulacras can act in many ways their caster can, but lack their own [[Mana Well|mana well]], draining their casters mana well for both their upkeep and any spells they cast. This makes them quite costly to maintain, even for archmages with large mana wells. 
+
+Despite their costs and downsides, simulacras are still very useful. They can allow a caster to enter dangerous places without risk, or to be at two places at once. While they don't form a true hivemind with their creator, the link via the soul, allows for effective communication spells, making simulacras excellent scouts. Simulacras also allows for the casting of multiple spells at the same time in battle, though their large mana cost makes this strategy less effective. 
+
+As they don't have souls, [[Souls|soulsight]] is a common way to spot simulacra's. As with many mana constructs, they fall apart when heavily damaged. They can also unravel their own spell, to quickly disappear. Simulacras can repair themselves when damaged, but this requires even more mana from their casters. As they don't bleed, some armies have been known to hurt suspicious mages, in a way to check for simulacras. 
+### Famous users
+- [[Uxima]] of Colors. Perhaps the most powerful archmage alive, Uxima gets her name from her mastery with the spell. She can somehow maintain over five simulacra's at once. 

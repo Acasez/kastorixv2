@@ -1,0 +1,11 @@
+**Size:** 10, 308 775 km²
+### Overview
+**Avijor** is the northernmost and largest of the continents on [[Kastorix]]. Historically it was composed of many different nations, however after [[The Breach]], only [[The Draconium]] remains standing. Before the breach Avijor had a majority [[Human|human]] population, with a significant amount of [[Gnome|gnomes]], [[Brannur|brannur]], [[Dragonkin|dragonkin]] and [[Yirte|yirte]]. It also had all of Kastorix's [[Elf|elves]] before they vanished in the breach. 
+### Geography
+The northwesternmost part of Avijor is covered in a freezing tundra, cut in half by a narrow, rocky strait called **Giant's Cut**, with the large island of [[Neihalor]]. East of that lies the former **elven lands** which were said to be filled with beautiful groves and heated by magical hot springs. South of that lies a vast forest named the **Larienian Woods**, which was sparsely populated and had many magical creatures. In the years leading up to the breach endeavours to explore and settle the forest were made to harness rare resources and expanding nearby nations. The Larienian Woods stretches to the **central highlands** which had a large population of brannur before the breach, including the legendary [[Spears Legacy]] mercenary group. 
+
+West of the highlands and south of the woods is a fertile grassland which housed many kingdoms and nations. In the central part of the grasslands one can also find the mystical **Saryo Forest** which held many giant mushrooms and magical creatures. The grassland stretches to the south part of the continent were the climate grows warmer and hillier again. Before the breach the southern part of Avijor was dominated by a group of powerful city states organized into [[The Silverleaf League]], primarily populated by gnomes which was the center of [[Artifice|artifice]] before the breach.
+
+On the eastern part Avijor, beyond Spear's Legacy sits the only surviving nation on the continent, the Draconium. Home to almost all the worlds [[Dragon|dragons]] they hold back the darkness that has befallen the rest of the continent. South of the Draconium lies the **The Charged Lands**, a rocky area known for its lightning magic after a magical comet hit it a many hundred years ago. The charged lands is known for its magical flora and fauna that adapted for life there. 
+
+

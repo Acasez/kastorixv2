@@ -1,0 +1,13 @@
+![[Meibor 1.0.png]]
+**Size:** 7, 200, 112km2
+### Overview
+**Meibor** is the southernmost continent of [[Kastorix]] and home to a wide variety of nations and species. It is located south of [[Avijor]] and east of [[Santsim]]. The most populous species on Meibor are [[Naga|nagas]], who thrive in the continent's jungles and deserts. Meibor also has a significant [[Yirte|yirte]] community, primarily inhabiting the continent's southern forests and hills. The continent has minority populations of humans, gnomes and brannur which have grown considerably since [[The Breach]].
+### Geography
+The western part of Meibor features the largest desert in the world, the [[Jadieran Desert]], where the nation of [[Jadiar]] is located. To the north of the desert lies the Diavar Bay, home to several small but wealthy nations. This area is also adjacent to [[Ishyin Academy]], the most prominent magical school in Kastorix, known for educating many of the world's best mages.
+
+Southeast of Ishyin, the expansive nation of [[Theze]] spans most of the continent's northern coast. The central region of Theze and much of central Meibor is covered by the vast [[Najanova Jungle]], rich in biodiversity and magical flora. This jungle is cut in a half by [[The Yearning]], one of Kastorix's largest rivers which forms from [[Lake Yatinue]] and ends in the central ocean. Moving eastward, the United Duchies of [[Heksan]] and various smaller Yirte communities are situated within the vast **Greenspan Forest**, which covers most of eastern Meibor. On the eastern edge of the continent, the jagged **Thousand Spires** mountains stretch inland from the coast, presenting a dramatic landscape. Here the historically isolated nation of [[Deshir]] lives, which trades with [[The Shattered Isles]] of the coast.
+
+Meibor is horizontally bisected in the lower middle by the [[Everglow Mountains]], which separate the lush northern jungles from the darker, temperate forests of southern Meibor. Southeastern Meibor is characterized by the [[Mistlands]], a sparsely populated region shrouded in an ever-present mist, creating a mysterious and eerie environment.
+
+The southern part of Meibor, although smaller and less populated than the northern regions, hosts ancient Yirte communities and some new, post-breach nations. This area is less favored by Nagas due to its cooler climate. Finally, the southwestern part of Meibor is a mountainous and rocky region with many fjords, where with newer nation of [[Straix]] on its southmost tip.
+### Biodiversity
