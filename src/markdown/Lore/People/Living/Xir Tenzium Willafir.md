@@ -1,6 +1,7 @@
 ---
 tags:
   - Hidden
+  - todo
 ---
 **Species:** Lich (Previously Human)
 **Occupation:** Cult Leader/Archmage
