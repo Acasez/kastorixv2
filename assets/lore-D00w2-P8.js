@@ -1,7 +1,5 @@
 var e=Object.assign({"../markdown/Lore/Cities/Mellafier.md":`**Location:** Central Draconium, Eastern Avijor
 **Size:** Large
-**Exports:**\xA0
-**Imports:**\xA0
 **Species:** Mostly Drakes
 **History:**\xA0Found 123 BD
 ### Overview
@@ -23,7 +21,7 @@ The unification monument is said to have been constructed where the Draconium wa
 **Species:** Mainly Naga
 **History:** Fairly old
 ### Overview
-Naga-Lar is the second largest city in [[Theze]], located at the mouth of the river [[The Yearning]], which flows through the jungle from [[Lake Yatinue]]. It's a bustling port city renowned for its harbors and trade, serving as a key stopping point for ships before they head upriver to trade with the nations of [[Ellios]] and [[Narrei]]. Naga-Lar is also strategically important as the closest city to **Shadewatch**, the military keep that monitors the island of shadows on the other side of the bay. With the advent of airships, Naga-Lar's traditional port has seen a decline in its former importance, but the city remains a vital economic hub.
+Naga-Lar is the second largest city in [[Theze]], located at the mouth of the river [[The Yearning]], which flows through the jungle from [[Lake Yatinue]]. It's a bustling port city renowned for its harbors and trade, serving as a key stopping point for ships before they head upriver to trade with the nations of [[Ellios]] and [[Narrei]]. Naga-Lar is also strategically important as the closest city to [[Shadewatch]], the military keep that monitors the island of shadows on the other side of the bay. With the advent of airships, Naga-Lar's traditional port has seen a decline in its former importance, but the city remains a vital economic hub.
 ### History
 Naga-Lar is an ancient city, founded by a long lost nation. As the name implies it was built by [[Naga]], potentially as a defensive stronghold against other species. It has a strategic position at the mouth of river and is defensible due to the hilly terrain that surrounds it. For a long time it was an independent trade city, before the kingdom of Theze conquered it. 
 
@@ -90,8 +88,7 @@ Shanar is governed by the Arcane Conclave, a council of powerful mages represent
 ### Economy and Exports
 Shanar's economy is driven by the production and export of magical products, particularly to southern regions where competition from other magical schools is less intense. The city's artificers and alchemists create a wide range of artifice and potions, contributing significantly to its economic prosperity. The city also manages several mines in the deserts harvesting rare materials and gemstones such as ember dust and jade.
 ### Imports
-Due to the challenges of growing crops in the desert, Shanar imports a substantial amount of foodstuffs to sustain its population. This reliance on imports highlights the city's need for robust trade networks and diplomatic relations with neighboring regions. To combat this the conclave is looking into alternate ways of growing food, either via cooling wards or large underground farms.`,"../markdown/Lore/Cities/Tindwyl.md":`**City State**
-**Location:** Northwestern Meibor, previously southern Avijor
+Due to the challenges of growing crops in the desert, Shanar imports a substantial amount of foodstuffs to sustain its population. This reliance on imports highlights the city's need for robust trade networks and diplomatic relations with neighboring regions. To combat this the conclave is looking into alternate ways of growing food, either via cooling wards or large underground farms.`,"../markdown/Lore/Cities/Tindwyl.md":`**Location:** Northwestern Meibor, previously southern Avijor
 **Size:** Small, densely populated  
 **Military Strength:** Powerful  
 **Government:** City council  
@@ -206,24 +203,22 @@ tags:
   - todo
 ---
 **Average Lifespan:** 60 years
-**Size:** Large, 3-6 meters
+**Size:** Large, 3-4 meters
 **Rarity:** Very Rare
 ### Overview
-Ceyanara are large magical sharks with a rare ability to phase through matter. They use this to set up ambushes. [[Kroy Wem]] of the Wem family is known to have a Ceyanara soulbonded.  
+Ceyanara are large magical sharks with a rare ability to phase through matter. They use this to set up ambushes and navigate underwater caverns. [[Kroy Wem]] of the Wem family is known to have a Ceyanara as a soulbonded familiar. 
 ### Physical Characteristics
-TODO
+Ceyanara appear similar to mundane great white sharks, though white with a yellowish coloration. 
 ### Magic
-TODO
+Ceyanara are believed to use some form of innate density magic to phase through matter. They can use this ability phase through cavern walls, coral reefs and to escape larger predators such as Krakens and Storm Wyrms. It is unclear how ceyanara detect which walls to phase through, some think they might also have some form of perception ability to aid them.
 ### Habitat and Behavior
-TODO
+Ceyanara live in tropical waters at low to medium depths. They 
 ### Diet
-TODO
+Ceyanara hunt fish and other sealife. As magical creatures they also require a high supply of mana to use their magic.  
 ### Interaction with Other Species
 TODO
-### Reproduction
-TODO
 ### Uses of parts
-TODO`,"../markdown/Lore/Creatures/Diratheen.md":`**Average Lifespan:** 15 years, possibly longer  
+Ceyanara scales can be used in alchemy and artifice for items to do with density magic.   `,"../markdown/Lore/Creatures/Diratheen.md":`**Average Lifespan:** 15 years, possibly longer  
 **Size:** 15 centimeters  
 **Rarity:** Uncommon
 ### Overview
