@@ -264,7 +264,7 @@ export default function CreatureEditor({
             />
           ))}
           <TraitPicker
-            traitCategory="Creatures"
+            traitCategories={["Creatures", "Species"]}
             compact
             existingTraits={parseWeaponTraits(creature.traits)}
             onChange={(selectedTraits) =>
@@ -360,7 +360,8 @@ export default function CreatureEditor({
               }`}
               onClick={() => setShowGadgets((visible) => !visible)}
             >
-              Gadgets{creature.gadgets.length > 0 && ` (${creature.gadgets.length})`}
+              Gadgets
+              {creature.gadgets.length > 0 && ` (${creature.gadgets.length})`}
             </button>
             <button
               type="button"

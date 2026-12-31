@@ -30,4 +30,10 @@ export type RawTrait = {
   spellshapingDCChange: number;
 };
 
-export type TraitCategory = "Weapons" | "Spells" | "Actions" | "Creatures";
+export type TraitCategory =
+  | "Weapons"
+  | "Spells"
+  | "Actions"
+  | "Creatures"
+  | "Species"
+  | "Progression";

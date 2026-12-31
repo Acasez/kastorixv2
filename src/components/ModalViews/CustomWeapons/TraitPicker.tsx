@@ -9,30 +9,34 @@ import traits from "../../../data/traits";
 type TraitPickerProps = {
   existingTraits: Trait[];
   onChange: (traits: Trait[]) => void;
-  traitCategory?: TraitCategory;
+  traitCategories?: TraitCategory[];
   compact?: boolean;
 };
 
 export default function TraitPicker({
   existingTraits,
   onChange,
-  traitCategory = "Weapons",
+  traitCategories = ["Weapons"],
   compact = false,
 }: TraitPickerProps) {
   const [query, setQuery] = useState("");
   // The trait currently awaiting a parameter value, e.g. the "Volley (X)" definition
   const [pendingTrait, setPendingTrait] = useState<Trait | null>(null);
   const [parameterInput, setParameterInput] = useState("");
+  const hasWeaponCategory = traitCategories.includes("Weapons");
+  const categoryLabel = traitCategories.join(" or ");
 
   const matchingTraits = useMemo(() => {
     const base = query.trim().split("(")[0].trim().toLowerCase();
     return traits.filter(
       (trait) =>
         trait.name.toLowerCase().includes(base) &&
-        trait.appliesTo.includes(traitCategory) &&
+        traitCategories.some((category) =>
+          trait.appliesTo.includes(category),
+        ) &&
         !existingTraits.some((selected) => selected.name === trait.name),
     );
-  }, [query, existingTraits, traitCategory]);
+  }, [query, existingTraits, traitCategories]);
 
   const isParameterized = (trait: Trait) => trait.parameter === "X";
 
@@ -83,7 +87,7 @@ export default function TraitPicker({
   };
 
   const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (traitCategory !== "Weapons" || event.key !== "Enter" || !query.trim()) {
+    if (!hasWeaponCategory || event.key !== "Enter" || !query.trim()) {
       return;
     }
     event.preventDefault();
@@ -107,11 +111,11 @@ export default function TraitPicker({
           placeholder={
             compact
               ? "Search..."
-              : traitCategory === "Weapons"
+              : hasWeaponCategory
                 ? "Search or type a trait, then press Enter"
-                : `Search ${traitCategory.toLowerCase()} traits`
+                : `Search traits for ${categoryLabel}`
           }
-          aria-label={`Search ${traitCategory.toLowerCase()} traits`}
+          aria-label={`Search traits for ${categoryLabel}`}
           className={
             compact
               ? "w-full min-w-0 rounded-xs border border-[#5b554d] bg-[#242321] px-[0.55rem] py-[0.45rem] font-normal text-[#f5eee4]"
@@ -155,7 +159,7 @@ export default function TraitPicker({
 
       {!pendingTrait && query.trim() && (
         <div
-          aria-label={`Matching ${traitCategory.toLowerCase()} traits`}
+          aria-label={`Matching traits for ${categoryLabel}`}
           className="max-h-40 overflow-y-auto rounded border border-stone-500 bg-stone-900"
         >
           {matchingTraits.map((trait) => (
@@ -168,7 +172,7 @@ export default function TraitPicker({
               {traitLabel(trait)}
             </button>
           ))}
-          {traitCategory === "Weapons" &&
+          {hasWeaponCategory &&
             !matchingTraits.some(
               (trait) =>
                 traitLabel(trait).toLowerCase() === query.trim().toLowerCase(),
@@ -181,7 +185,7 @@ export default function TraitPicker({
                 Add custom trait: {query.trim()}
               </button>
             )}
-          {traitCategory !== "Weapons" && matchingTraits.length === 0 && (
+          {!hasWeaponCategory && matchingTraits.length === 0 && (
             <p className="px-3 py-2 text-sm text-gray-400">
               No matching traits.
             </p>
