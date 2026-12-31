@@ -1,4 +1,3 @@
-**City State**
 **Location:** Northwestern Meibor, previously southern Avijor
 **Size:** Small, densely populated  
 **Military Strength:** Powerful  

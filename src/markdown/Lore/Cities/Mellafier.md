@@ -1,7 +1,5 @@
 **Location:** Central Draconium, Eastern Avijor
 **Size:** Large
-**Exports:** 
-**Imports:** 
 **Species:** Mostly Drakes
 **History:** Found 123 BD
 ### Overview
