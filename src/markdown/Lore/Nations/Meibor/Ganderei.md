@@ -15,7 +15,7 @@ Founded by a coalition of emigrants from [[Deshir]] seeking freedom from monarch
 Ganderei occupies a hilly, forested region dominated by [[Glademeet]], a vast lake that spans its northern border with [[Heksan]] The lake serves as both a natural barrier and a vital resource for fishing and transportation.
 - **Mistlands Edge:** To the south, the Mistlands loom with their ever-present fog, creating a mysterious borderland that few dare to venture into without purpose.
 - **Western Highlands:** In the west, Ganderei shares a border with [[Ellios]], marked by rugged terrain and dense forests on the edge of the Everglow Mountains. These regions are rich in minerals and provide the metals that are Ganderei’s main export.
-- **Forested Lowlands:** The northern parts of Ganderei merge into the northernmost fringes of the [[Heksan Forests]], a region teeming with wildlife and known for its challenging terrain.
+- **Forested Lowlands:** The northern parts of Ganderei merge into the northernmost fringes of the [[Greenspan]], a region teeming with wildlife and known for its challenging terrain.
 
 Despite its natural beauty, Ganderei’s rough roads and scattered settlements make internal travel difficult, further decentralizing its governance.
 ### Government

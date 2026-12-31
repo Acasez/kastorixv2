@@ -3,7 +3,7 @@ tags:
   - stub
 ---
 **Species:** Troll
-**Occupation:** Mob Boss
+**Occupation:** Mob Boss/Merchant
 **Birthplace:** 
 **Age:** 54
 **Gender:** Male
