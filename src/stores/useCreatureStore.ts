@@ -34,6 +34,7 @@ export type CreaturePassive = {
 export type Creature = {
   name: string;
   traits: string;
+  aspects: string;
   skills: Partial<Record<string, ProficiencyTierName>>;
   languages: string;
   size: string;
@@ -70,6 +71,7 @@ type MultiCreatureStore = {
 const defaultCreature: Creature = {
   name: "",
   traits: "",
+  aspects: "",
   skills: {},
   languages: "",
   size: "Medium",

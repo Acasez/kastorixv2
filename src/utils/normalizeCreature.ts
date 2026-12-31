@@ -227,6 +227,7 @@ export function normalizeCreature(input: unknown): Creature {
   return {
     name: str(src.name),
     traits: str(src.traits),
+    aspects: str(src.aspects),
     skills: tierRecord(src.skills),
     languages: str(src.languages),
     size: str(src.size, "Medium"),

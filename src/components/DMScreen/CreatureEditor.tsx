@@ -27,6 +27,7 @@ import { toast } from "react-toastify";
 import CreatureGadgetList from "./CreatureGadgetList";
 import CreatureTechniqueList from "./CreatureTechniqueList";
 import { parseWeaponTraits } from "../../data/weapons";
+import CreatureAspectPicker from "./CreatureAspectPicker";
 import TraitPicker from "../ModalViews/CustomWeapons/TraitPicker";
 
 export type CreatureSize = (typeof CREATURE_SIZES)[number];
@@ -275,6 +276,10 @@ export default function CreatureEditor({
                   .join(", "),
               })
             }
+          />
+          <CreatureAspectPicker
+            value={creature.aspects}
+            onChange={(aspects) => updateCreature({ aspects })}
           />
 
           <CreatureArmorSelector blockId={blockId} />
