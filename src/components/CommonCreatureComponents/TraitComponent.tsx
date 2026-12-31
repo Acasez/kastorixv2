@@ -4,11 +4,13 @@ import Tooltip from "../Tooltip";
 type TraitComponentProps = {
   trait: Trait;
   className?: string;
+  compact?: boolean;
 };
 
 export default function TraitComponent({
   trait,
   className,
+  compact = false,
 }: TraitComponentProps) {
   const effectWithParameter = trait.parameter
     ? trait.effect.replace(/X/g, trait.parameter)
@@ -23,7 +25,9 @@ export default function TraitComponent({
     : trait.name;
   const badge = (
     <span
-      className={`rounded border border-sky-700 bg-sky-950/60 px-1.5 py-0.5 text-xs text-sky-100 ${className}`}
+      className={`rounded border border-sky-700 bg-sky-950/60 ${
+        compact ? "px-1 py-0 text-[11px]" : "px-1.5 py-0.5 text-xs"
+      } text-sky-100 ${className}`}
     >
       {traitLabel}
     </span>

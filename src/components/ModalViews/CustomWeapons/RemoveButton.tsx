@@ -4,16 +4,23 @@ export const INPUT_CLASS =
 type RemoveButtonProps = {
   label: string;
   onClick: () => void;
+  compact?: boolean;
 };
 
-export function RemoveButton({ label, onClick }: RemoveButtonProps) {
+export function RemoveButton({
+  label,
+  onClick,
+  compact = false,
+}: RemoveButtonProps) {
   return (
     <button
       type="button"
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="flex size-4 items-center justify-center rounded-full bg-stone-600 text-xs text-white hover:bg-red-700"
+      className={`flex ${
+        compact ? "size-3 text-[10px]" : "size-4 text-xs"
+      } items-center justify-center rounded-full bg-stone-600 text-white hover:bg-red-700`}
     >
       ×
     </button>

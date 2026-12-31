@@ -26,15 +26,14 @@ import CreatureSectionHeader from "./CreatureSectionHeader";
 import { toast } from "react-toastify";
 import CreatureGadgetList from "./CreatureGadgetList";
 import CreatureTechniqueList from "./CreatureTechniqueList";
+import { parseWeaponTraits } from "../../data/weapons";
+import TraitPicker from "../ModalViews/CustomWeapons/TraitPicker";
 
 export type CreatureSize = (typeof CREATURE_SIZES)[number];
 
 const DAMAGE_TYPE_NAMES = damageTypes.map(({ name }) => name);
 const RESISTANCE_OPTIONS = [...DAMAGE_TYPE_NAMES];
-const textFields = [
-  ["traits", "Traits"],
-  ["languages", "Languages"],
-] as const;
+const textFields = [["languages", "Languages"]] as const;
 
 type ResourceKey = "health" | "aura" | "mana";
 
@@ -263,6 +262,20 @@ export default function CreatureEditor({
               onChange={(value) => updateCreature({ [key]: value })}
             />
           ))}
+          <TraitPicker
+            traitCategory="Creatures"
+            compact
+            existingTraits={parseWeaponTraits(creature.traits)}
+            onChange={(selectedTraits) =>
+              updateCreature({
+                traits: selectedTraits
+                  .map(({ name, parameter }) =>
+                    parameter ? `${name} (${parameter})` : name,
+                  )
+                  .join(", "),
+              })
+            }
+          />
 
           <CreatureArmorSelector blockId={blockId} />
         </div>

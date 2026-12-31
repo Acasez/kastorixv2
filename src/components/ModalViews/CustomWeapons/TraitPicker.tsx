@@ -3,17 +3,21 @@ import { parseWeaponTrait } from "../../../data/weapons";
 import TraitComponent from "../../CommonCreatureComponents/TraitComponent";
 import { RemoveButton, INPUT_CLASS } from "./RemoveButton";
 import { traitLabel } from "./TraitLabel";
-import type { Trait } from "../../../types/Trait";
+import type { Trait, TraitCategory } from "../../../types/Trait";
 import traits from "../../../data/traits";
 
 type TraitPickerProps = {
   existingTraits: Trait[];
   onChange: (traits: Trait[]) => void;
+  traitCategory?: TraitCategory;
+  compact?: boolean;
 };
 
 export default function TraitPicker({
   existingTraits,
   onChange,
+  traitCategory = "Weapons",
+  compact = false,
 }: TraitPickerProps) {
   const [query, setQuery] = useState("");
   // The trait currently awaiting a parameter value, e.g. the "Volley (X)" definition
@@ -25,10 +29,10 @@ export default function TraitPicker({
     return traits.filter(
       (trait) =>
         trait.name.toLowerCase().includes(base) &&
-        trait.appliesTo.includes("Weapons") &&
+        trait.appliesTo.includes(traitCategory) &&
         !existingTraits.some((selected) => selected.name === trait.name),
     );
-  }, [query, existingTraits]);
+  }, [query, existingTraits, traitCategory]);
 
   const isParameterized = (trait: Trait) => trait.parameter === "X";
 
@@ -79,22 +83,40 @@ export default function TraitPicker({
   };
 
   const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key !== "Enter" || !query.trim()) return;
+    if (traitCategory !== "Weapons" || event.key !== "Enter" || !query.trim()) {
+      return;
+    }
     event.preventDefault();
     addTrait(query);
   };
 
   return (
-    <div className="space-y-2">
-      <label className="flex flex-col gap-1 font-semibold text-white">
+    <div className={compact ? "flex min-w-0 flex-col gap-1" : "space-y-2"}>
+      <label
+        className={
+          compact
+            ? "flex min-w-0 flex-col gap-1 text-sm font-semibold leading-5 text-stone-200"
+            : "flex flex-col gap-1 font-semibold text-white"
+        }
+      >
         <span>Traits</span>
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleSearchKeyDown}
-          placeholder="Search or type a trait, then press Enter"
-          aria-label="Search weapon traits"
-          className={`${INPUT_CLASS} h-11`}
+          placeholder={
+            compact
+              ? "Search..."
+              : traitCategory === "Weapons"
+                ? "Search or type a trait, then press Enter"
+                : `Search ${traitCategory.toLowerCase()} traits`
+          }
+          aria-label={`Search ${traitCategory.toLowerCase()} traits`}
+          className={
+            compact
+              ? "w-full min-w-0 rounded-xs border border-[#5b554d] bg-[#242321] px-[0.55rem] py-[0.45rem] font-normal text-[#f5eee4]"
+              : `${INPUT_CLASS} h-11`
+          }
         />
       </label>
 
@@ -133,7 +155,7 @@ export default function TraitPicker({
 
       {!pendingTrait && query.trim() && (
         <div
-          aria-label="Matching weapon traits"
+          aria-label={`Matching ${traitCategory.toLowerCase()} traits`}
           className="max-h-40 overflow-y-auto rounded border border-stone-500 bg-stone-900"
         >
           {matchingTraits.map((trait) => (
@@ -146,31 +168,46 @@ export default function TraitPicker({
               {traitLabel(trait)}
             </button>
           ))}
-          {!matchingTraits.some(
-            (trait) =>
-              traitLabel(trait).toLowerCase() === query.trim().toLowerCase(),
-          ) && (
-            <button
-              type="button"
-              onClick={() => addTrait(query)}
-              className="block w-full border-t border-stone-700 px-3 py-2 text-left text-sm text-orange-200 hover:bg-stone-700"
-            >
-              Add custom trait: {query.trim()}
-            </button>
+          {traitCategory === "Weapons" &&
+            !matchingTraits.some(
+              (trait) =>
+                traitLabel(trait).toLowerCase() === query.trim().toLowerCase(),
+            ) && (
+              <button
+                type="button"
+                onClick={() => addTrait(query)}
+                className="block w-full border-t border-stone-700 px-3 py-2 text-left text-sm text-orange-200 hover:bg-stone-700"
+              >
+                Add custom trait: {query.trim()}
+              </button>
+            )}
+          {traitCategory !== "Weapons" && matchingTraits.length === 0 && (
+            <p className="px-3 py-2 text-sm text-gray-400">
+              No matching traits.
+            </p>
           )}
         </div>
       )}
 
       {existingTraits.length > 0 && (
-        <div className="flex flex-wrap gap-2 rounded border border-stone-600 bg-stone-900 p-2">
+        <div
+          className={
+            compact
+              ? "flex min-w-0 flex-nowrap gap-1 overflow-x-auto"
+              : "flex flex-row gap-2 rounded border border-stone-600 bg-stone-900 p-2"
+          }
+        >
           {existingTraits.map((trait, index) => (
             <span
               key={`${trait.name}-${trait.parameter ?? ""}-${index}`}
-              className="inline-flex items-center gap-1"
+              className={`inline-flex items-center ${
+                compact ? "shrink-0 gap-0.5" : "gap-1"
+              }`}
             >
-              <TraitComponent trait={trait} />
+              <TraitComponent trait={trait} compact={compact} />
               <RemoveButton
                 label={`Remove ${traitLabel(trait)} trait`}
+                compact={compact}
                 onClick={() =>
                   onChange(existingTraits.filter((_, i) => i !== index))
                 }

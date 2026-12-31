@@ -20,8 +20,10 @@ export function parseWeaponTrait(traitString: string): Trait {
   const baseName = match ? match[1].trim() : traitString.trim();
   const parameter = match ? match[2]?.trim() : undefined;
 
-  const baseTrait = traitsByName[baseName] || {
+  const baseTrait: Trait = traitsByName[baseName] || {
     name: baseName,
+    appliesTo: ["Weapons"],
+    flavor: "",
     effect: "",
     specialAction: null,
     type: "",
@@ -29,6 +31,7 @@ export function parseWeaponTrait(traitString: string): Trait {
     attackStat: null,
     damageStat: null,
     MAPChange: null,
+    spellshapingDCChange: 0,
   };
   return { ...baseTrait, parameter: parameter || baseTrait.parameter };
 }
