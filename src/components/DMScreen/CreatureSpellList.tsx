@@ -43,14 +43,9 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
         ? creature.stats.DEX
         : 0;
   const spellshapingBonus =
-    (verbal === "Standard"
-      ? creature.stats.INT
-      : verbal === "Attuned"
-        ? creature.stats.WIL
-        : 0) + somaticSpellshapingBonus;
+    (verbal === "Standard" ? creature.stats.INT : 0) + somaticSpellshapingBonus;
   const attunedSpellshapingBonus =
-    (verbal === "None" ? 0 : creature.stats.WIL) +
-    somaticSpellshapingBonus;
+    (verbal === "None" ? 0 : creature.stats.WIL) + somaticSpellshapingBonus;
   const creatureAspects = new Set(
     creature.aspects
       .split(",")
@@ -162,9 +157,9 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
         addLabel="Add spell"
       />
       {creature.spells.length > 0 && (
-        <div className="mb-2 flex flex-wrap gap-2 items-center mt-1">
+        <div className="mb-2 flex flex-row gap-1 items-center mt-1">
           <MultiOptionSwitch<VerbalComponent>
-            options={["None", "Standard", "Attuned"]}
+            options={["None", "Standard"]}
             value={verbal}
             onChange={(nextVerbal) =>
               updateCreature({
@@ -174,6 +169,7 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
                 },
               })
             }
+            smallerFont
           />
           <MultiOptionSwitch<SomaticComponent>
             options={["None", "One Handed", "Two Handed"]}
@@ -186,6 +182,7 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
                 },
               })
             }
+            smallerFont
           />
         </div>
       )}

@@ -4,6 +4,7 @@ type Props<T extends string> = {
   onChange: (next: T) => void;
   labels?: Partial<Record<T, string>>;
   disabled?: boolean;
+  smallerFont?: boolean;
 };
 
 export function MultiOptionSwitch<T extends string>({
@@ -12,6 +13,7 @@ export function MultiOptionSwitch<T extends string>({
   onChange,
   labels,
   disabled,
+  smallerFont,
 }: Props<T>) {
   const activeIndex = Math.max(options.indexOf(value), 0);
   const numOptions = options.length;
@@ -34,13 +36,13 @@ export function MultiOptionSwitch<T extends string>({
           disabled={disabled}
           aria-pressed={value === option}
           onClick={() => onChange(option)}
-          className={`relative z-10 flex-1 px-4 py-1 text-sm whitespace-nowrap rounded-full transition-colors ${
+          className={`relative z-10 flex-1 px-4 py-1 whitespace-nowrap rounded-full transition-colors ${
             disabled
               ? "opacity-50 cursor-not-allowed"
               : value === option
                 ? "text-purple-700 font-semibold"
                 : "text-gray-500 hover:text-gray-700"
-          }`}
+          } ${smallerFont ? "text-xs" : "text-md"}`}
         >
           {labels?.[option] ?? option}
         </button>
