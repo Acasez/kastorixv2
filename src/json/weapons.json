@@ -588,6 +588,18 @@
         "weaponGroup": "Bow"
     },
     {
+        "name": "Recurve Bow",
+        "dice": "1d8",
+        "damageType": "piercing",
+        "hands": "2",
+        "range": "10",
+        "traits": "Precision, Propulsive, Ranged, Volley (1)",
+        "description": "",
+        "price": "2 gp",
+        "type": "Martial",
+        "weaponGroup": ""
+    },
+    {
         "name": "Sling",
         "dice": "1d6",
         "damageType": "bludgeoning",
