@@ -67,7 +67,7 @@ export default function SpellRankSection({
               spell.aspects.some(
                 (aspect) => aspect.name === character.attunement,
               )
-                ? attunedBonus
+                ? Math.max(baseSpellshapingBonus, attunedBonus)
                 : baseSpellshapingBonus
             }
             attuned={spell.aspects.some(
