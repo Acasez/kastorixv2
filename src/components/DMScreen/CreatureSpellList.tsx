@@ -36,17 +36,27 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
     null,
   );
   const { verbal, somatic } = creature.spellShaping;
+  const somaticSpellshapingBonus =
+    somatic === "One Handed"
+      ? Math.floor(creature.stats.DEX / 2)
+      : somatic === "Two Handed"
+        ? creature.stats.DEX
+        : 0;
   const spellshapingBonus =
     (verbal === "Standard"
       ? creature.stats.INT
       : verbal === "Attuned"
         ? creature.stats.WIL
-        : 0) +
-    (somatic === "One Handed"
-      ? Math.floor(creature.stats.DEX / 2)
-      : somatic === "Two Handed"
-        ? creature.stats.DEX
-        : 0);
+        : 0) + somaticSpellshapingBonus;
+  const attunedSpellshapingBonus =
+    (verbal === "None" ? 0 : creature.stats.WIL) +
+    somaticSpellshapingBonus;
+  const creatureAspects = new Set(
+    creature.aspects
+      .split(",")
+      .map((aspect) => aspect.trim().toLowerCase())
+      .filter(Boolean),
+  );
   const selectedSpells = spells.filter((spell) =>
     creature.spells.includes(spell.name),
   );
@@ -180,20 +190,35 @@ export default function CreatureSpellList({ blockId }: CreatureSkillListProps) {
         </div>
       )}
       <div className="flex flex-wrap gap-2">
-        {selectedSpells.map((spell) => (
-          <SpellComponent
-            key={spell.name}
-            spell={spell}
-            onReplaceSpell={(_rankName, spellName) => openSpellModal(spellName)}
-            onRemoveSpell={removeSpell}
-            baseSpellshapingBonus={spellshapingBonus}
-            rankName={spell.rank}
-            proficiency={creature.spellProficiencies?.[spell.name] ?? "Trained"}
-            onProficiencyChange={(proficiency) =>
-              setSpellProficiency(spell.name, proficiency)
-            }
-          />
-        ))}
+        {selectedSpells.map((spell) => {
+          const attuned = spell.aspects.some((aspect) =>
+            creatureAspects.has(aspect.name.toLowerCase()),
+          );
+
+          return (
+            <SpellComponent
+              key={spell.name}
+              spell={spell}
+              onReplaceSpell={(_rankName, spellName) =>
+                openSpellModal(spellName)
+              }
+              onRemoveSpell={removeSpell}
+              baseSpellshapingBonus={
+                attuned
+                  ? Math.max(spellshapingBonus, attunedSpellshapingBonus)
+                  : spellshapingBonus
+              }
+              attuned={attuned}
+              rankName={spell.rank}
+              proficiency={
+                creature.spellProficiencies?.[spell.name] ?? "Trained"
+              }
+              onProficiencyChange={(proficiency) =>
+                setSpellProficiency(spell.name, proficiency)
+              }
+            />
+          );
+        })}
       </div>
 
       {creature.spells.length > 0 && (
