@@ -200,7 +200,6 @@ The people of Te-Ohuvi have a revered relationship with aquamarine rays, particu
 Aquamarine rays reproduce through a process similar to their mundane counterparts. During the breeding season, which aligns with peak mana flow periods along leylines, rays gather in specific, safe breeding grounds. Females give live birth to a small number of well-developed pups, usually one to three at a time. The pups are capable of swimming and feeding almost immediately after birth, staying close to their mother and the shoal for protection. As they grow, they gradually start to absorb mana from their surroundings, developing their magical abilities over time.
 `,"../markdown/Lore/Creatures/Ceyanara.md":`---
 tags:
-  - todo
 ---
 **Average Lifespan:** 60 years
 **Size:** Large, 3-4 meters
@@ -212,11 +211,11 @@ Ceyanara appear similar to mundane great white sharks, though white with a yello
 ### Magic
 Ceyanara are believed to use some form of innate density magic to phase through matter. They can use this ability phase through cavern walls, coral reefs and to escape larger predators such as Krakens and Storm Wyrms. It is unclear how ceyanara detect which walls to phase through, some think they might also have some form of perception ability to aid them.
 ### Habitat and Behavior
-Ceyanara live in tropical waters at low to medium depths. They 
+Ceyanara live in tropical waters at low to medium depths. They generally live in mana dense regions. 
 ### Diet
 Ceyanara hunt fish and other sealife. As magical creatures they also require a high supply of mana to use their magic.  
 ### Interaction with Other Species
-TODO
+Ceyanara rarely interact with humanoid species, and killings by them are rare. One rare exception is the merchant leader Kroy Wem, who found and adopted a ceyanara as a personal familiar and soulbond. 
 ### Uses of parts
 Ceyanara scales can be used in alchemy and artifice for items to do with density magic.   `,"../markdown/Lore/Creatures/Diratheen.md":`**Average Lifespan:** 15 years, possibly longer  
 **Size:** 15 centimeters  
@@ -1100,13 +1099,16 @@ While there are no large nations within the Everglow Mountains themselves, sever
 The Everglow Mountains have significant economic and cultural value:
 - **Resources:** The mountains are rich in minerals and other natural resources, making them a focal point for mining operations. Rare herbs and magical plants also draw herbalists and alchemists.
 - **Cultural Impact:** The mountains hold a place of reverence and mystery in local folklore and mythology. They are often seen as a place of trials, home to spirits, and a source of magical power.`,"../markdown/Lore/Geography/Meibor/Glademeet.md":`### Overview
-Glademeet is a large lake in eastern [[Meibor]], on the border of [[Heksan]] and [[Ganderei]]. `,"../markdown/Lore/Geography/Meibor/Heksan Forests.md":`---
+Glademeet is a large lake in eastern [[Meibor]], on the border of [[Heksan]] and [[Ganderei]]. `,"../markdown/Lore/Geography/Meibor/Greenspan.md":`---
 tags:
   - todo
 ---
 ### Overview
-The Heksan Forests are a group of forests in northeast [[Meibor]] covering most the nation of [[Heksan]] and the western part of [[Deshir]]. The large lake of [[Glademeet]] lies in the southern part of the forest.
+The Greenspan are a group of forests in northeast [[Meibor]] covering most the nation of [[Heksan]] and the western part of [[Deshir]]. The large lake of [[Glademeet]] lies in the southern part of the forest. The forest is known for it's old trees and mystical groves. 
+
+Today some of the northern parts of the forest is being harvested and replaced with managed plantations and pastures. 
 ### Geography
+The Greenspan borders the [[Najanova Jungle]] in the west, near the border to [[Ellios]]. It stretches' through most of country of Heksan except the northeastern part. The southeast part of forest reaches into Deshir
 
 ### **Notable Regions**
 - Location1: 
@@ -3327,7 +3329,7 @@ Founded by a coalition of emigrants from [[Deshir]] seeking freedom from monarch
 Ganderei occupies a hilly, forested region dominated by [[Glademeet]], a vast lake that spans its northern border with [[Heksan]] The lake serves as both a natural barrier and a vital resource for fishing and transportation.
 - **Mistlands Edge:** To the south, the Mistlands loom with their ever-present fog, creating a mysterious borderland that few dare to venture into without purpose.
 - **Western Highlands:** In the west, Ganderei shares a border with [[Ellios]], marked by rugged terrain and dense forests on the edge of the Everglow Mountains. These regions are rich in minerals and provide the metals that are Ganderei’s main export.
-- **Forested Lowlands:** The northern parts of Ganderei merge into the northernmost fringes of the [[Heksan Forests]], a region teeming with wildlife and known for its challenging terrain.
+- **Forested Lowlands:** The northern parts of Ganderei merge into the northernmost fringes of the [[Greenspan]], a region teeming with wildlife and known for its challenging terrain.
 
 Despite its natural beauty, Ganderei’s rough roads and scattered settlements make internal travel difficult, further decentralizing its governance.
 ### Government
@@ -4091,25 +4093,23 @@ Tiavendar is a martial art developed by the [[Aruna|aruna]] of the [[The Windson
 Tiavendar is effective at fighting against other mages and creatures with powerful [[Auras|auras]] as its physical contact magic can negate much of defensive impact of auras. Tiavendar masters have defeated [[Magus|magi]] and on rare occasions [[Archmage|archmages]] in duels, and many [[Magical Academies|magical academies]] have looked to begun teaching it. While powerful, its less effective in battle against armies or powerful magical creatures and rarely seen in warfare.  
 `,"../markdown/Lore/Other Organizations/Delta Brigade.md":`---
 tags:
-  - todo
 ---
-**Location:** 
+**Location:** Renue/The Blue Sea
 **Size:** Small
 **Military Strength:** Medium
-**History:** 
 **Leader:** Strategist Remul
 ### Overview
 Delta Brigade is one the six original brigades that composed [[Spears Legacy]] and the only one remaining. It's currently controlled by strategist Remul. 
 
 Parts of Delta brigades current goal is attempting to make a beachhead on [[Avijor]] with [[The Cobalt Wave]]. 
 ### Leadership
-
+Delta Brigade is led by Strategist Remul, a Brannur strategist who served as it's leader since the breach. 
 ### History
 When [[The Breach|the breach]] emerged Delta brigade was too far away to reinforce the rest of Spear's Legacy. Instead they defended the city of Rennax for a week, allowing its citizens to escape. In recognition of their valor, they were awarded the prototype submarine [[The Cobalt Wave]], which they now use for scouting missions against the void creatures.
 ### Connections
 Delta brigade is occasionally reinforced by mages that support its goal. Most commonly is [[Uldana Frosthammer]] who joins most of its attempts.   
 ### Military
-As a former brigade of Spear's Legacy, Delta Brigade still hold considerable military power. `,"../markdown/Lore/Other Organizations/Draconic Champions.md":`---
+As a former brigade of Spear's Legacy, Delta Brigade still hold considerable military power. It's soldier are experience and wield high quality arms and armor. `,"../markdown/Lore/Other Organizations/Draconic Champions.md":`---
 tags:
   - todo
 ---
@@ -4579,7 +4579,7 @@ tags:
   - stub
 ---
 **Species:** Troll
-**Occupation:** Mob Boss
+**Occupation:** Mob Boss/Merchant
 **Birthplace:** 
 **Age:** 54
 **Gender:** Male
